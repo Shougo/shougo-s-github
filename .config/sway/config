@@ -156,6 +156,10 @@ bindsym Print exec grim -t png ~/Pictures/$(date +%Y-%m-%d_%H-%M-%S).png
 bindsym $mod+Print exec grim -t png -g "$(slurp)" \
     ~/Pictures/$(date +%Y-%m-%d_%H-%M-%S).png
 
+# Record video
+bindsym $mod+Next exec pkill -INT -x wf-recorder || \
+    wf-recorder -g "$(slurp)" -f ~/Videos/rec-$(date +%Y%m%d-%H%M%S).mp4
+
 # Application switcher
 bindsym $mod+Tab exec rofi -i -show window
 

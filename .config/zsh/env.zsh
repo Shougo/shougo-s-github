@@ -33,13 +33,15 @@ export WORDCHARS
 
 
 # Improved less option
-export LESS=(
+less_options=(
   '--tabs=4'
   '--no-init'
   '--LONG-PROMPT'
   '--quit-if-one-screen'
   '--RAW-CONTROL-CHARS'
+  '--chop-long-lines'
 )
+export LESS="${less_options[*]}"
 
 # Print core files?
 #unlimit
