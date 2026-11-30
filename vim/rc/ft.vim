@@ -44,7 +44,7 @@ call matchadd('goErr', '\<err\>')
 function! s:run(cmd, lines) abort
   let out = job#system(a:cmd, a:lines)
   if job#status()
-    echohl ErrorMsg | echomsg out->join(' | ') | echohl None
+    echohl ErrorMsg | echomsg out->split("\n")->join(' | ') | echohl None
     return v:null
   endif
   return out

@@ -16,7 +16,6 @@ for [key, dir] in items(#{
 endfor
 
 nnoremap <buffer> <Space> <Cmd>call goda_rogue#do('attack')<CR>
-" Face an enemy next to the player (again: the next one).
 nnoremap <buffer> t <Cmd>call goda_rogue#do('turn')<CR>
 nnoremap <buffer> . <Cmd>call goda_rogue#do('wait')<CR>
 nnoremap <buffer> > <Cmd>call goda_rogue#do('stairs')<CR>
@@ -37,6 +36,8 @@ nnoremap <buffer> q <Cmd>call goda_rogue#suspend()<CR>
 
 nnoremap <buffer> d <Cmd>call goda_rogue#do('debug')<CR>
 
+" A bot plays the run on; again (or any key), the player again.
+nnoremap <buffer> a <Cmd>call goda_rogue#bot_play()<CR>
 " Watching a replay or a bot: pause, step, ten steps, to the end.
 nnoremap <buffer> p <Cmd>call goda_rogue#replay_pause()<CR>
 nnoremap <buffer> ] <Cmd>call goda_rogue#replay_step()<CR>
