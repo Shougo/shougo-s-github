@@ -34,7 +34,7 @@ ZSH_THEME_GIT_PROMPT_STAGED="%{$fg[green]%}O"
 ZSH_THEME_GIT_PROMPT_UNSTAGED="%{$fg[red]%}+"
 ZSH_THEME_GIT_PROMPT_UNTRACKED="…"
 ZSH_THEME_GIT_PROMPT_STASHED="%{$fg[blue]%}⚑"
-ZSH_THEME_GIT_PROMPT_CLEAN="%{$fg_bold[green]%}✔"
+ZSH_THEME_GIT_PROMPT_CLEAN="%{$fg_bold[green]%}✓"
 
 # ============================================================================
 # Prompt Construction

@@ -29,9 +29,13 @@ nnoremap sD  <Cmd>call goda_term#ui#kill_editor()<CR>
 
 " hook_source {{{
 " The git status of the prompt, as git-prompt.zsh (woefe/git-prompt.zsh)
-" with the theme of prompt.zsh: " main↓1↑2|X1O2+3…4", " main|✔", " :1a2b3c4|✔"
-" (detached). Then a line of each unsaved buffer of the repository.
-function! GodaShellGitStatus() abort
+" with the theme of prompt.zsh: " main↓1↑2|X1O2+3…4", " main|✓", " :1a2b3c4|✓"
+" (detached); then the files changed, as "git status --short" ("|  M
+" path"), and a line of each unsaved buffer of the repository.
+" As git-prompt.zsh, asynchronous: what is known at once (nothing the first
+" time in a repository), and the prompt drawn again when git status ends
+" (goda_term#ui#shell#redraw_user_prompt()). With {sync}, it waits for git.
+function! GodaShellGitStatus(sync = v:false) abort
   const gitdir = '.git'->finddir(';')
   if gitdir ==# ''
     return ''
@@ -42,39 +46,120 @@ function! GodaShellGitStatus() abort
   endif
 
   const full_gitdir = gitdir->fnamemodify(':p')
+  const root = full_gitdir->fnamemodify(':h:h')
   const gitdir_time = full_gitdir->getftime()
-  const now = localtime()
-  if !s:cached_status->has_key(full_gitdir)
-        \ || gitdir_time > s:cached_status[full_gitdir].timestamp
-        \ || now > s:cached_status[full_gitdir].check + 1
-    " Synchronous: the first git status of a directory not seen for a while
-    " can take seconds. --no-optional-locks: as git-prompt.zsh
-    " (GIT_OPTIONAL_LOCKS=0), not to lock the index of the user's git.
-    let lines = systemlist(
-          \ 'git --no-optional-locks status --branch --porcelain=v2')
-    let status = v:shell_error ? '' : GodaShellGitPrompt(lines)
-
-    " Detect unsaved buffers
-    const root = full_gitdir->fnamemodify(':h:h')
-    for buf in #{ buflisted: 1 }->getbufinfo()
-      if buf.changed && buf.name !=# '' && buf.name->stridx(root .. '/') == 0
-        let status .= "\n"
-        let status .= printf('|    %s (unsaved)', buf.name->fnamemodify(':.'))
-      endif
-    endfor
-
-    let s:cached_status[full_gitdir] = #{
-          \   check: now,
-          \   timestamp: gitdir_time,
-          \   status: status,
-          \ }
+  const cache = s:cached_status->get(full_gitdir, {})
+  if cache->empty()
+        \ || gitdir_time > cache.timestamp
+        \ || localtime() > cache.check + 1
+    if a:sync
+      let lines = systemlist(
+            \ 'git --no-optional-locks status --branch --porcelain=v2')
+      call GodaShellGitDone(#{ gitdir: full_gitdir, time: gitdir_time,
+            \ out: v:shell_error ? [] : lines }, v:shell_error, v:false)
+    else
+      call GodaShellGitStart(full_gitdir, root, gitdir_time)
+    endif
   endif
 
-  return s:cached_status[full_gitdir].status
+  let status = s:cached_status->get(full_gitdir, #{ status: '' }).status
+
+  " Detect unsaved buffers
+  for buf in #{ buflisted: 1 }->getbufinfo()
+    if buf.changed && buf.name !=# '' && buf.name->stridx(root .. '/') == 0
+      let status .= "\n"
+      let status .= printf('|    %s (unsaved)', buf.name->fnamemodify(':.'))
+    endif
+  endfor
+
+  return status
 endfunction
 
-" The prompt of the lines of "git status --branch --porcelain=v2", as the awk
-" of git-prompt.zsh.
+" git status of the repository {gitdir} in a job, once at a time.
+" --no-optional-locks: as git-prompt.zsh (GIT_OPTIONAL_LOCKS=0), not to
+" lock the index of the git of the user (nor to change {gitdir}).
+" (In the current directory: the paths of the files are relative to it.)
+function! GodaShellGitStart(gitdir, root, time) abort
+  if !'s:git_jobs'->exists()
+    let s:git_jobs = {}
+  endif
+  if s:git_jobs->has_key(a:gitdir)
+    return
+  endif
+
+  let state = #{ gitdir: a:gitdir, time: a:time, out: [] }
+  let s:git_jobs[a:gitdir] = { has('nvim') ? 'job#nvim#' : 'job#vim#' }start(
+        \ [
+        \   'git',
+        \   '--no-optional-locks',
+        \   'status',
+        \   '--branch',
+        \   '--porcelain=v2',
+        \ ], #{
+        \   cwd: getcwd(),
+        \   on_stdout: { data -> GodaShellGitOut(state, data) },
+        \   on_exit: { code -> GodaShellGitDone(state, code, v:true) },
+        \ })
+endfunction
+
+" The output of the job: {data} as the lines of a channel (the first goes
+" on with the last of before).
+function! GodaShellGitOut(state, data) abort
+  if a:state.out->empty()
+    let a:state.out = a:data->copy()
+  else
+    let a:state.out[-1] ..= a:data[0]
+    let a:state.out += a:data[1:]
+  endif
+endfunction
+
+function! GodaShellGitDone(state, code, redraw) abort
+  if 's:git_jobs'->exists() && s:git_jobs->has_key(a:state.gitdir)
+    call remove(s:git_jobs, a:state.gitdir)
+  endif
+  let s:cached_status[a:state.gitdir] = #{
+        \   check: localtime(),
+        \   timestamp: a:state.time,
+        \   status: a:code == 0
+        \     ? ([a:state.out->filter({ _, l -> l !=# '' })
+        \         ->GodaShellGitPrompt()]
+        \        + a:state.out->GodaShellGitFiles())->join("\n")
+        \     : '',
+        \ }
+  " (Its autoload file is loaded: the prompt was drawn.)
+  if a:redraw && '*goda_term#ui#shell#redraw_user_prompt'->exists()
+    call goda_term#ui#shell#redraw_user_prompt()
+  endif
+endfunction
+
+" The files of the lines of "git status --porcelain=v2", as those of "git
+" status --short": "|  M path", "| R  old -> new", "| ?? path".
+function! GodaShellGitFiles(lines) abort
+  let files = []
+  for line in a:lines
+    let type = line[0]
+    if type ==# '1'
+      " 1 XY sub mH mI mW hH hI path
+      let [xy, path] = [line[2 : 3], line->matchstr('^\%(\S\+ \)\{8}\zs.*')]
+    elseif type ==# '2'
+      " 2 XY sub mH mI mW hH hI Xscore path<Tab>origPath
+      let paths = line->matchstr('^\%(\S\+ \)\{9}\zs.*')->split('\t', 1)
+      let [xy, path] = [line[2 : 3], paths->get(1, '') .. ' -> ' .. paths[0]]
+    elseif type ==# 'u'
+      " u XY sub m1 m2 m3 mW h1 h2 h3 path
+      let [xy, path] = [line[2 : 3], line->matchstr('^\%(\S\+ \)\{10}\zs.*')]
+    elseif type ==# '?'
+      let [xy, path] = ['??', line[2 :]]
+    else
+      continue
+    endif
+    call add(files, '| ' .. xy->tr('.', ' ') .. ' ' .. path)
+  endfor
+  return files
+endfunction
+
+" The prompt of the lines of "git status --branch --porcelain=v2", as the
+" awk of git-prompt.zsh.
 function! GodaShellGitPrompt(lines) abort
   let oid = ''
   let head = ''
@@ -110,16 +195,12 @@ function! GodaShellGitPrompt(lines) abort
   let prompt ..= behind > 0 ? '↓' .. behind : ''
   let prompt ..= ahead > 0 ? '↑' .. ahead : ''
   let prompt ..= '|'
-  for [symbol, n] in [
-        \   ['X', unmerged],
-        \   ['O', staged],
-        \   ['+', unstaged],
-        \   ['…', untracked],
-        \ ]
+  for [symbol, n] in [['X', unmerged], ['O', staged], ['+', unstaged],
+        \ ['…', untracked]]
     let prompt ..= n > 0 ? symbol .. n : ''
   endfor
   if unmerged + staged + unstaged + untracked == 0
-    let prompt ..= '✔'
+    let prompt ..= '✓'
   endif
   return prompt
 endfunction
@@ -267,7 +348,7 @@ function! GodaShellGitStatusAll() abort
     let dir = gitdir->fnamemodify(':h')
     noautocmd let prev = chdir(dir)
     try
-      let status = GodaShellGitStatus()->split("\n")
+      let status = GodaShellGitStatus(v:true)->split("\n")
     finally
       noautocmd call chdir(prev)
     endtry
