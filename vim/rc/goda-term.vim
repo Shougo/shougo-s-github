@@ -253,11 +253,22 @@ tnoremap <C-o>    <Cmd>call pum#map#confirm()<CR>
 " as things are now (as on BufEnter in a shell buffer).
 augroup goda-term-ui-shell-focus
   autocmd!
-  autocmd FocusGained *
-        \ : if '*goda_term#ui#shell#redraw_user_prompt'->exists()
-        \ |   call goda_term#ui#shell#redraw_user_prompt()
-        \ | endif
+  autocmd FocusGained * call GodaShellRedrawPrompts()
 augroup END
+function! GodaShellRedrawPrompts() abort
+  " (Not to load the autoload file of the UI before a shell buffer.)
+  if '*goda_term#ui#shell#redraw_user_prompt'->exists()
+    call goda_term#ui#shell#redraw_user_prompt()
+  endif
+endfunction
+
+" :cd in a terminal or a shell buffer: the shell goes there too.
+function! GodaTermDirChanged() abort
+  if v:event->has_key('cwd')
+        \ && t:->get('goda_term_ui_last_directory') !=# v:event.cwd
+    call goda_term#ui#do_action('cd', #{ directory: v:event.cwd })
+  endif
+endfunction
 " }}}
 
 " goda-term-terminal {{{
@@ -296,13 +307,7 @@ augroup goda-term-ui-terminal
   " Of this buffer only: "autocmd!" would remove those of the other
   " terminal buffers.
   autocmd! * <buffer>
-  autocmd DirChanged <buffer>
-        \ : if (v:event->has_key('cwd') &&
-        \       t:->get('goda_term_ui_last_directory') !=# v:event.cwd)
-        \ |   call goda_term#ui#do_action('cd', #{
-        \       directory: v:event.cwd,
-        \     })
-        \ | endif
+  autocmd DirChanged <buffer> call GodaTermDirChanged()
 augroup END
 " }}}
 
@@ -386,13 +391,7 @@ augroup goda-term-ui-shell
   " Of this buffer only: "autocmd!" would remove those of the other shell
   " buffers.
   autocmd! * <buffer>
-  autocmd DirChanged <buffer>
-        \ : if (v:event->has_key('cwd') &&
-        \       t:->get('goda_term_ui_last_directory') !=# v:event.cwd)
-        \ |   call goda_term#ui#do_action('cd', #{
-        \       directory: v:event.cwd,
-        \     })
-        \ | endif
+  autocmd DirChanged <buffer> call GodaTermDirChanged()
   " Back in the buffer: the prompt as things are now (what was done
   " elsewhere; git status runs again when its result is older than 2s).
   autocmd BufEnter <buffer>
