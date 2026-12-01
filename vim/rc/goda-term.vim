@@ -34,7 +34,10 @@ nnoremap sD  <Cmd>call goda_term#ui#kill_editor()<CR>
 " path"), and a line of each unsaved buffer of the repository.
 " As git-prompt.zsh, asynchronous: what is known at once (nothing the first
 " time in a repository), and the prompt drawn again when git status ends
-" (goda_term#ui#shell#redraw_user_prompt()). With {sync}, it waits for git.
+" (goda_term#ui#shell#redraw_user_prompt()). git status runs for each
+" prompt: what a command did is not in the files of {gitdir} (git apply,
+" an edit), nor is when (a command of less than 2s after the last status).
+" With {sync}, it waits for git (and runs once in 2s at most).
 function! GodaShellGitStatus(sync = v:false) abort
   const gitdir = '.git'->finddir(';')
   if gitdir ==# ''
@@ -49,17 +52,19 @@ function! GodaShellGitStatus(sync = v:false) abort
   const root = full_gitdir->fnamemodify(':h:h')
   const gitdir_time = full_gitdir->getftime()
   const cache = s:cached_status->get(full_gitdir, {})
-  if cache->empty()
-        \ || gitdir_time > cache.timestamp
-        \ || localtime() > cache.check + 1
-    if a:sync
-      let lines = systemlist(
-            \ 'git --no-optional-locks status --branch --porcelain=v2')
-      call GodaShellGitDone(#{ gitdir: full_gitdir, time: gitdir_time,
-            \ out: v:shell_error ? [] : lines }, v:shell_error, v:false)
-    else
+  if !a:sync
+    " Not for the prompt drawn again when git status ends: it would run
+    " again, and again.
+    if !s:->get('git_redrawing', v:false)
       call GodaShellGitStart(full_gitdir, root, gitdir_time)
     endif
+  elseif cache->empty()
+        \ || gitdir_time > cache.timestamp
+        \ || localtime() > cache.check + 1
+    let lines = systemlist(
+          \ 'git --no-optional-locks status --branch --porcelain=v2')
+    call GodaShellGitDone(#{ gitdir: full_gitdir, time: gitdir_time,
+          \ out: v:shell_error ? [] : lines }, v:shell_error, v:false)
   endif
 
   let status = s:cached_status->get(full_gitdir, #{ status: '' }).status
@@ -75,7 +80,9 @@ function! GodaShellGitStatus(sync = v:false) abort
   return status
 endfunction
 
-" git status of the repository {gitdir} in a job, once at a time.
+" git status of the repository {gitdir} in a job, once at a time: asked
+" while one runs, it runs again when that one ends (which may have read the
+" files before the last command changed them).
 " --no-optional-locks: as git-prompt.zsh (GIT_OPTIONAL_LOCKS=0), not to
 " lock the index of the git of the user (nor to change {gitdir}).
 " (In the current directory: the paths of the files are relative to it.)
@@ -84,11 +91,16 @@ function! GodaShellGitStart(gitdir, root, time) abort
     let s:git_jobs = {}
   endif
   if s:git_jobs->has_key(a:gitdir)
+    let s:git_jobs[a:gitdir].again = [a:root, a:time, getcwd()]
     return
   endif
+  call GodaShellGitRun(a:gitdir, a:time, getcwd())
+endfunction
 
+function! GodaShellGitRun(gitdir, time, cwd) abort
   let state = #{ gitdir: a:gitdir, time: a:time, out: [] }
-  let s:git_jobs[a:gitdir] = { has('nvim') ? 'job#nvim#' : 'job#vim#' }start(
+  let s:git_jobs[a:gitdir] = #{ again: [] }
+  let s:git_jobs[a:gitdir].job = { has('nvim') ? 'job#nvim#' : 'job#vim#' }start(
         \ [
         \   'git',
         \   '--no-optional-locks',
@@ -96,7 +108,7 @@ function! GodaShellGitStart(gitdir, root, time) abort
         \   '--branch',
         \   '--porcelain=v2',
         \ ], #{
-        \   cwd: getcwd(),
+        \   cwd: a:cwd,
         \   on_stdout: { data -> GodaShellGitOut(state, data) },
         \   on_exit: { code -> GodaShellGitDone(state, code, v:true) },
         \ })
@@ -114,7 +126,9 @@ function! GodaShellGitOut(state, data) abort
 endfunction
 
 function! GodaShellGitDone(state, code, redraw) abort
+  let again = []
   if 's:git_jobs'->exists() && s:git_jobs->has_key(a:state.gitdir)
+    let again = s:git_jobs[a:state.gitdir].again
     call remove(s:git_jobs, a:state.gitdir)
   endif
   let s:cached_status[a:state.gitdir] = #{
@@ -128,7 +142,15 @@ function! GodaShellGitDone(state, code, redraw) abort
         \ }
   " (Its autoload file is loaded: the prompt was drawn.)
   if a:redraw && '*goda_term#ui#shell#redraw_user_prompt'->exists()
-    call goda_term#ui#shell#redraw_user_prompt()
+    let s:git_redrawing = v:true
+    try
+      call goda_term#ui#shell#redraw_user_prompt()
+    finally
+      let s:git_redrawing = v:false
+    endtry
+  endif
+  if !again->empty()
+    call GodaShellGitRun(a:state.gitdir, again[1], again[2])
   endif
 endfunction
 
