@@ -248,6 +248,16 @@ tnoremap <expr> <C-y>
       \ ? '<Cmd>call pum#map#confirm()<CR>'
       \ : ''
 tnoremap <C-o>    <Cmd>call pum#map#confirm()<CR>
+
+" Back from another application: the prompts of the shell buffers shown,
+" as things are now (as on BufEnter in a shell buffer).
+augroup goda-term-ui-shell-focus
+  autocmd!
+  autocmd FocusGained *
+        \ : if '*goda_term#ui#shell#redraw_user_prompt'->exists()
+        \ |   call goda_term#ui#shell#redraw_user_prompt()
+        \ | endif
+augroup END
 " }}}
 
 " goda-term-terminal {{{
@@ -283,7 +293,9 @@ xnoremap <CR>
       \ })<CR>
 
 augroup goda-term-ui-terminal
-  autocmd!
+  " Of this buffer only: "autocmd!" would remove those of the other
+  " terminal buffers.
+  autocmd! * <buffer>
   autocmd DirChanged <buffer>
         \ : if (v:event->has_key('cwd') &&
         \       t:->get('goda_term_ui_last_directory') !=# v:event.cwd)
@@ -371,7 +383,9 @@ function! GodaShellGitStatusAll() abort
 endfunction
 
 augroup goda-term-ui-shell
-  autocmd!
+  " Of this buffer only: "autocmd!" would remove those of the other shell
+  " buffers.
+  autocmd! * <buffer>
   autocmd DirChanged <buffer>
         \ : if (v:event->has_key('cwd') &&
         \       t:->get('goda_term_ui_last_directory') !=# v:event.cwd)
@@ -379,5 +393,9 @@ augroup goda-term-ui-shell
         \       directory: v:event.cwd,
         \     })
         \ | endif
+  " Back in the buffer: the prompt as things are now (what was done
+  " elsewhere; git status runs again when its result is older than 2s).
+  autocmd BufEnter <buffer>
+        \ call goda_term#ui#shell#redraw_user_prompt(bufnr())
 augroup END
 " }}}
