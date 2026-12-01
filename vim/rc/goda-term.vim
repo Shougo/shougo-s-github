@@ -28,7 +28,10 @@ nnoremap sD  <Cmd>call goda_term#ui#kill_editor()<CR>
 " }}}
 
 " hook_source {{{
-function! GodaShellGitStatus()
+" The git status of the prompt, as git-prompt.zsh (woefe/git-prompt.zsh)
+" with the theme of prompt.zsh: " main↓1↑2|X1O2+3…4", " main|✔", " :1a2b3c4|✔"
+" (detached). Then a line of each unsaved buffer of the repository.
+function! GodaShellGitStatus() abort
   const gitdir = '.git'->finddir(';')
   if gitdir ==# ''
     return ''
@@ -44,42 +47,17 @@ function! GodaShellGitStatus()
   if !s:cached_status->has_key(full_gitdir)
         \ || gitdir_time > s:cached_status[full_gitdir].timestamp
         \ || now > s:cached_status[full_gitdir].check + 1
-    " Get normal git status
-    let lines = [
-          \   'git',
-          \   'status',
-          \   '--short',
-          \   '--branch',
-          \   '--ignore-submodules=all',
-          \ ]->job#system()->split('\n')
-    if lines->empty()
-      let status = ''
-    else
-      " "## main...origin/main [ahead 1, behind 2]" /
-      " "## No commits yet on main" /
-      " "## HEAD (no branch)"
-      let head = lines[0]
-      let branch = head
-            \ ->substitute(
-            \   '^## \%(No commits yet on \|Initial commit on \)\=', '', '')
-            \ ->substitute('\.\.\..*$', '', '')
-      let ahead = head->matchstr('\[.*\<ahead \zs\d\+')
-      let behind = head->matchstr('\[.*\<behind \zs\d\+')
-      if ahead !=# ''
-        let branch ..= '↑' .. ahead
-      endif
-      if behind !=# ''
-        let branch ..= '↓' .. behind
-      endif
-      let status = ([' ' .. branch] + lines[1:]
-            \       ->map({ _, val -> '| ' .. val }))->join("\n")
-    endif
+    " Synchronous: the first git status of a directory not seen for a while
+    " can take seconds. --no-optional-locks: as git-prompt.zsh
+    " (GIT_OPTIONAL_LOCKS=0), not to lock the index of the user's git.
+    let lines = systemlist(
+          \ 'git --no-optional-locks status --branch --porcelain=v2')
+    let status = v:shell_error ? '' : GodaShellGitPrompt(lines)
 
     " Detect unsaved buffers
     const root = full_gitdir->fnamemodify(':h:h')
     for buf in #{ buflisted: 1 }->getbufinfo()
       if buf.changed && buf.name !=# '' && buf.name->stridx(root .. '/') == 0
-        " Check if the file is tracked by git
         let status .= "\n"
         let status .= printf('|    %s (unsaved)', buf.name->fnamemodify(':.'))
       endif
@@ -93,6 +71,57 @@ function! GodaShellGitStatus()
   endif
 
   return s:cached_status[full_gitdir].status
+endfunction
+
+" The prompt of the lines of "git status --branch --porcelain=v2", as the awk
+" of git-prompt.zsh.
+function! GodaShellGitPrompt(lines) abort
+  let oid = ''
+  let head = ''
+  let ahead = 0
+  let behind = 0
+  let [unmerged, staged, unstaged, untracked] = [0, 0, 0, 0]
+  for line in a:lines
+    let f = line->split(' ')
+    if f->empty()
+      continue
+    elseif f[0] ==# '#' && f->len() >= 3
+      if f[1] ==# 'branch.oid'
+        let oid = f[2]
+      elseif f[1] ==# 'branch.head'
+        let head = f[2]
+      elseif f[1] ==# 'branch.ab' && f->len() >= 4
+        let ahead = f[2]->str2nr()
+        let behind = -f[3]->str2nr()
+      endif
+    elseif f[0] ==# '?'
+      let untracked += 1
+    elseif f[0] ==# 'u'
+      let unmerged += 1
+    elseif (f[0] ==# '1' || f[0] ==# '2') && f->len() >= 2
+      let staged += f[1][0] !=# '.'
+      let unstaged += f[1][1] !=# '.'
+    endif
+  endfor
+
+  " PREFIX, the branch (":" and the commit when detached), BEHIND, AHEAD,
+  " SEPARATOR, UNMERGED, STAGED, UNSTAGED, UNTRACKED, or CLEAN.
+  let prompt = ' ' .. (head ==# '(detached)' ? ':' .. oid[: 6] : head)
+  let prompt ..= behind > 0 ? '↓' .. behind : ''
+  let prompt ..= ahead > 0 ? '↑' .. ahead : ''
+  let prompt ..= '|'
+  for [symbol, n] in [
+        \   ['X', unmerged],
+        \   ['O', staged],
+        \   ['+', unstaged],
+        \   ['…', untracked],
+        \ ]
+    let prompt ..= n > 0 ? symbol .. n : ''
+  endfor
+  if unmerged + staged + unstaged + untracked == 0
+    let prompt ..= '✔'
+  endif
+  return prompt
 endfunction
 
 " Set terminal colors
