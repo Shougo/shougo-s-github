@@ -151,8 +151,8 @@ set fileformats=unix,dos,mac
 " Disable editorconfig
 let g:editorconfig = v:false
 
-" Disable clipboard support
-set clipboard=
+" Enable clipboard support
+set clipboard=unnamedplus
 
 
 "---------------------------------------------------------------------------
