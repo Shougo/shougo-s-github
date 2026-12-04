@@ -4,7 +4,8 @@
 # Load default config
 include /etc/sway/config.d/*
 
-set $mod Mod1
+# Use super key
+set $mod Mod4
 
 # Use foot terminal
 #set $term footclient
@@ -190,6 +191,9 @@ input type:keyboard {
 
     # Use ctrl caps keymap
     xkb_options ctrl:nocaps
+
+    # Swap left Alt and left Super (so $mod Mod4 is on the Alt key)
+    xkb_options ctrl:nocaps,altwin:swap_lalt_lwin
 }
 
 # Theme colors
