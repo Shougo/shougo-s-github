@@ -163,6 +163,13 @@ bindsym $mod+Next exec pkill -INT -x wf-recorder || \
 # Application switcher
 bindsym $mod+Tab exec rofi -i -show window
 
+# Network manager
+bindsym $mod+n exec $term -e nmtui
+
+# Presentation
+bindsym $mod+p exec swaymsg focus output right && wl-mirror eDP-1
+for_window [app_id="at.yrlf.wl_mirror"] fullscreen enable
+
 # For popup menu
 for_window [app_id="^$" title="^$"] floating enable, move position cursor
 
