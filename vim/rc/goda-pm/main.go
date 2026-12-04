@@ -2,7 +2,9 @@ package main
 
 import (
 	"context"
+	"maps"
 	"path/filepath"
+	"strings"
 
 	"github.com/Shougo/goda-pm-ext-lazy.vim/ext/lazy"
 	"github.com/Shougo/goda-pm-ext/ext/installer"
@@ -107,7 +109,7 @@ func config(ctx context.Context, c *pm.ConfigArgs) (*pm.ConfigReturn, error) {
 			return nil, err
 		}
 		for _, p := range t.Plugins {
-			record(p)
+			record(ownDefaults(p))
 		}
 		pm.MergeFtplugins(ftplugins, t.Ftplugins)
 		multipleHooks = append(multipleHooks, t.MultipleHooks...)
@@ -165,4 +167,28 @@ func config(ctx context.Context, c *pm.ConfigArgs) (*pm.ConfigReturn, error) {
 		Plugins:       lazyResult.Plugins,
 		StateLines:    lazyResult.StateLines,
 	}, nil
+}
+
+// ownDefaults is p with the defaults of the plugins of Shougo: the
+// installer takes their latest commit (installerMinCommitDays 0), unless
+// the TOML file says otherwise. The default options of a TOML file would
+// not do: they are for its other plugins too, and the extAttrs of a plugin
+// replace them as a whole (pm.Merge is shallow).
+func ownDefaults(p pm.Plugin) pm.Plugin {
+	repo, _ := p["repo"].(string)
+	if !strings.HasPrefix(repo, "Shougo/") {
+		return p
+	}
+	attrs, _ := p["extAttrs"].(map[string]any)
+	if _, ok := attrs["installerMinCommitDays"]; ok {
+		return p
+	}
+	attrs = maps.Clone(attrs)
+	if attrs == nil {
+		attrs = map[string]any{}
+	}
+	attrs["installerMinCommitDays"] = 0
+	p = p.Clone()
+	p["extAttrs"] = attrs
+	return p
 }
