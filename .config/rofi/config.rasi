@@ -1,0 +1,3 @@
+configuration {
+  font: "Noto Sans Mono 12";
+}
