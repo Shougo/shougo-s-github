@@ -36,7 +36,9 @@ import (
 
 	"github.com/Shougo/goda-skk.vim/cmp/source/skk"
 	"github.com/Shougo/goda-skk.vim/cmp/source/skkokuri"
-	"github.com/Shougo/goda-skk.vim/dictionary/karukan"
+
+	//"github.com/Shougo/goda-skk.vim/dictionary/karukan"
+	"github.com/Shougo/goda-skk.vim/dictionary/convserver"
 	"github.com/Shougo/goda-skk.vim/engine"
 )
 
@@ -66,13 +68,25 @@ func main() {
 	p, err := engine.New(engine.Config{
 		Dictionaries: []engine.Dictionary{
 			engine.NewJisyo(jisyo, ""),
+
 			// https://github.com/NI57721/skk-verb-adjective-dictionary
 			engine.NewJisyo(
 				"~/.config/skk/SKK-JISYO.verb-adjective",
 				"utf-8",
 			),
+
+			// karukan
+			//	engine.Fallback(engine.NoLearn(
+			//		karukan.New(karukan.Params{
+			//			Candidates: 10,
+			//			OkuriAri:   false,
+			//		}),
+			//	)),
+
+			// sweet-ime
 			engine.Fallback(engine.NoLearn(
-				karukan.New(karukan.Params{
+				convserver.New(convserver.Params{
+					URL:        "http://127.0.0.1:3001",
 					Candidates: 10,
 					OkuriAri:   false,
 				}),
@@ -86,7 +100,8 @@ func main() {
 		EggLikeNewline:        true,
 		RegisterConvertResult: true,
 		MaxLearnLength:        10,
-		//ConvertLog:            "~/.cache/goda-skk-convert.log",
+
+		ConvertLog: "~/.cache/goda-skk-convert.log",
 
 		KanaTable: engine.RomTable.With(
 			engine.Rule{From: "jj", Func: "escape"},
