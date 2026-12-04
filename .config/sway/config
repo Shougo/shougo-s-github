@@ -44,7 +44,7 @@ bindsym $mod+g exec cd ~/work && ~/bin/ng
 bindsym $mod+q kill
 
 # start dmenu (a program launcher)
-bindsym $mod+d exec wofi --show drun
+bindsym $mod+d exec wofi --show drun --allow-images
 
 # change focus
 bindsym $mod+j focus right
