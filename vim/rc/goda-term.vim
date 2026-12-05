@@ -100,7 +100,8 @@ endfunction
 function! GodaShellGitRun(gitdir, time, cwd) abort
   let state = #{ gitdir: a:gitdir, time: a:time, out: [] }
   let s:git_jobs[a:gitdir] = #{ again: [] }
-  let s:git_jobs[a:gitdir].job = { has('nvim') ? 'job#nvim#' : 'job#vim#' }start(
+  let s:git_jobs[a:gitdir].job =
+        \ { has('nvim') ? 'job#nvim#' : 'job#vim#' }start(
         \ [
         \   'git',
         \   '--no-optional-locks',
@@ -214,8 +215,8 @@ function! GodaShellGitPrompt(lines) abort
   " PREFIX, the branch (":" and the commit when detached), BEHIND, AHEAD,
   " SEPARATOR, UNMERGED, STAGED, UNSTAGED, UNTRACKED, or CLEAN.
   let prompt = ' ' .. (head ==# '(detached)' ? ':' .. oid[: 6] : head)
-  let prompt ..= behind > 0 ? '▼' .. behind : ''
-  let prompt ..= ahead > 0 ? '▲' .. ahead : ''
+  let prompt ..= behind > 0 ? '↓' .. behind : ''
+  let prompt ..= ahead > 0 ? '↑' .. ahead : ''
   let prompt ..= '|'
   for [symbol, n] in [['X', unmerged], ['O', staged], ['+', unstaged],
         \ ['…', untracked]]

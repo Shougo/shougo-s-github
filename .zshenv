@@ -30,7 +30,6 @@ PATH_ENTRIES=(
 IFS=":" PATH="${PATH_ENTRIES[*]}" IFS=" "
 export PATH
 
-export GOPATH="$HOME/.go"
 export XDG_CONFIG_HOME=$HOME/.config
 
 export NEXTWORD_DATA_PATH=$HOME/Downloads/nextword-data-large
