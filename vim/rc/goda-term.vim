@@ -214,8 +214,8 @@ function! GodaShellGitPrompt(lines) abort
   " PREFIX, the branch (":" and the commit when detached), BEHIND, AHEAD,
   " SEPARATOR, UNMERGED, STAGED, UNSTAGED, UNTRACKED, or CLEAN.
   let prompt = ' ' .. (head ==# '(detached)' ? ':' .. oid[: 6] : head)
-  let prompt ..= behind > 0 ? '↓' .. behind : ''
-  let prompt ..= ahead > 0 ? '↑' .. ahead : ''
+  let prompt ..= behind > 0 ? '▲' .. behind : ''
+  let prompt ..= ahead > 0 ? '▼' .. ahead : ''
   let prompt ..= '|'
   for [symbol, n] in [['X', unmerged], ['O', staged], ['+', unstaged],
         \ ['…', untracked]]
