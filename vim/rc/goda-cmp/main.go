@@ -38,7 +38,7 @@ import (
 	"github.com/Shougo/goda-skk.vim/cmp/source/skkokuri"
 
 	//"github.com/Shougo/goda-skk.vim/dictionary/karukan"
-	"github.com/Shougo/goda-skk.vim/dictionary/convserver"
+	"github.com/Shougo/goda-skk.vim/dictionary/sweet"
 	"github.com/Shougo/goda-skk.vim/engine"
 )
 
@@ -85,8 +85,7 @@ func main() {
 
 			// sweet-ime
 			engine.Fallback(engine.NoLearn(
-				convserver.New(convserver.Params{
-					URL:        "http://127.0.0.1:3001",
+				sweet.New(sweet.Params{
 					Candidates: 10,
 					OkuriAri:   false,
 				}),
