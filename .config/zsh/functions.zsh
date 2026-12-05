@@ -11,3 +11,12 @@ bindkey "^y" x-yank
 rtab() {
     grep -v '^#' "$1" | tennis -d tab "${@:2}";
 }
+
+# Minimal Neovim
+unalias nvim 2>/dev/null
+nvim() {
+  local pipe=$HOME/.cache/nvim/server.pipe
+  local -a opts=(-V0 -n --noplugin -u $HOME/.config/nvim/init.vim)
+  [[ -e $pipe ]] || opts+=(--listen $pipe)
+  command nvim "${opts[@]}" "$@"
+}

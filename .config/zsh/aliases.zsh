@@ -10,9 +10,3 @@ alias df='df -h'
 # Improve od for hexdump
 alias od='od -Ax -tx1z'
 alias hexdump='hexdump -C'
-
-# Minimal Neovim
-alias nvim='nvim \
-    -V0 -n --noplugin -u $HOME/.config/nvim/init.vim \
-    $( [ ! -e $HOME/.cache/nvim/server.pipe ] && \
-      echo "--listen $HOME/.cache/nvim/server.pipe" )'
