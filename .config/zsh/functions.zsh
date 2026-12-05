@@ -17,6 +17,16 @@ unalias nvim 2>/dev/null
 nvim() {
   local pipe=$HOME/.cache/nvim/server.pipe
   local -a opts=(-V0 -n --noplugin -u $HOME/.config/nvim/init.vim)
-  [[ -e $pipe ]] || opts+=(--listen $pipe)
+  if [[ ! -e $pipe ]]; then
+    opts+=(--listen $pipe)
+  elif [[ -S $pipe ]]; then
+    zmodload zsh/net/socket
+    if zsocket $pipe 2>/dev/null; then
+      exec {REPLY}>&-
+    else
+      rm -f -- $pipe
+      opts+=(--listen $pipe)
+    fi
+  fi
   command nvim "${opts[@]}" "$@"
 }
