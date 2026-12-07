@@ -144,7 +144,7 @@ bindsym $mod+g exec ~/bin/ng
 
 # Application launcher
 #bindsym $mod+d exec --no-startup-id i3-dmenu-desktop
-bindsym $mod+d exec --no-startup-id i3-dmenu-desktop --dmenu='rofi -i -dmenu'
+bindsym $mod+d exec --no-startup-id rofi -show drun -show-icons
 
 # Lock screen
 bindsym $mod+Shift+l exec --no-startup-id i3lock-fancy
