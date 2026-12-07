@@ -31,7 +31,7 @@ font-size = 15
 font-feature = -dlig
 font-thicken = true
 
-copy-on-select = true
+copy-on-select = primary
 clipboard-read = allow
 clipboard-write = allow
 mouse-hide-while-typing = true
