@@ -116,20 +116,12 @@ func configure(b *cmp.Builder) {
 				Sorters:               []string{},
 				MaxAutoCompleteLength: new(6),
 			},
-			"skkokuri": {
-				Mark:                  "skk",
-				Matchers:              []string{},
-				Sorters:               []string{},
-				MaxAutoCompleteLength: new(6),
-			},
 			"vim": {Mark: "vim", IsVolatile: new(true)},
 		},
 		SourceParams: map[string]cmp.Params{
 			"skk": {
 				"showReading": true,
-			},
-			"skkokuri": {
-				"showReading": true,
+				"okuri": true,
 			},
 		},
 		PostFilters: []string{"sorterhead"},

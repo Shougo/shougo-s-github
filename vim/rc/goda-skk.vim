@@ -143,10 +143,10 @@ function! s:skk_pre_cmp() abort
 
   call goda_cmp#patch_buffer(#{
         \   cmdlineSources: {
-        \     ':': ['skk', 'skkokuri'],
-        \     '@': ['skk', 'skkokuri'],
+        \     ':': ['skk'],
+        \     '@': ['skk'],
         \   },
-        \   sources: ['around', 'skk', 'skkokuri', 'line'],
+        \   sources: ['around', 'skk', 'line'],
         \   sourceOptions: #{
         \     _: #{
         \       keywordPattern: '[ァ-ヮア-ンー]+',

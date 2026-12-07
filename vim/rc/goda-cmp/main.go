@@ -35,7 +35,6 @@ import (
 	"github.com/Shougo/goda-cmp.vim/cmp"
 
 	"github.com/Shougo/goda-skk.vim/cmp/source/skk"
-	"github.com/Shougo/goda-skk.vim/cmp/source/skkokuri"
 
 	//"github.com/Shougo/goda-skk.vim/dictionary/karukan"
 	"github.com/Shougo/goda-skk.vim/dictionary/sweet"
@@ -156,7 +155,6 @@ func main() {
 		RootMarkers: []string{"go.work", "go.mod", ".git"},
 	}))
 	b.AddSource(skk.New(p))      // skkeleton
-	b.AddSource(skkokuri.New(p)) // skkeleton_okuri
 
 	b.AddFilter(matcherhead.New(matcherhead.Params{}))
 	b.AddFilter(matcherprefix.New(matcherprefix.Params{}))
