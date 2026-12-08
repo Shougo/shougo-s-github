@@ -415,9 +415,5 @@ augroup goda-term-ui-shell
   " buffers.
   autocmd! * <buffer>
   autocmd DirChanged <buffer> call GodaTermDirChanged()
-  " Back in the buffer: the prompt as things are now (what was done
-  " elsewhere; git status runs again when its result is older than 2s).
-  autocmd BufEnter <buffer>
-        \ call goda_term#ui#shell#redraw_user_prompt(bufnr())
 augroup END
 " }}}
