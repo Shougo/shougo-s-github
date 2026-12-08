@@ -100,6 +100,8 @@ func main() {
 		MaxLearnLength:        10,
 
 		ConvertLog: "~/.cache/goda-skk-convert.log",
+		StudyFile:  "~/.cache/goda-skk-jisyo.study",
+		UserDictionary:      "~/.cache/goda-skk-jisyo",
 
 		KanaTable: engine.RomTable.With(
 			engine.Rule{From: "jj", Func: "escape"},
