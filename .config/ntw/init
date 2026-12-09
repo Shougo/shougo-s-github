@@ -1,0 +1,85 @@
+#!/bin/sh
+# Example ~/.config/ntw/init. ntw runs it at startup, and again on
+# "ntwctl reload" with NTW_RELOAD=1. Make it executable (chmod +x).
+#
+# Each ntwctl call sends one command to ntw. A failing command prints an
+# error and exits non-zero; set -e is not used so that one bad line does
+# not drop the rest of the bindings.
+
+c() { ntwctl "$@"; }
+
+# Input, from the sway config. These apply to keyboards and touchpads that
+# are already there and to those plugged in later.
+c keyboard xkb layout us options ctrl:nocaps,altwin:swap_lalt_lwin
+c keyboard repeat 50 180
+c touchpad accel 0.5 tap on dwt on natural-scroll off
+
+c set mod super
+
+# Status on the right of the bottom bar, like swaybar's status_command.
+# The same command keeps running across reloads; another command replaces
+# it, and "bar status-command" alone stops it.
+c bar status-command i3status-rs
+
+c bind mod+Return       spawn ghostty
+c bind mod+q            close
+c bind mod+j            tab next
+c bind mod+k            tab prev
+c bind mod+Left         tab prev
+c bind mod+Right        tab next
+c bind mod+Shift+Left   tab move left
+c bind mod+Shift+Right  tab move right
+
+# Workspaces 1-10 (mod+0 is 10), as in the sway config.
+for i in 1 2 3 4 5 6 7 8 9 0; do
+	n=$i
+	[ "$i" = 0 ] && n=10
+	c bind "mod+$i"       workspace "$n"
+	c bind "mod+Shift+$i" tab move workspace "$n"
+done
+
+c bind mod+l workspace next
+c bind mod+h workspace prev
+# Hide the bottom bar; while hidden, holding mod shows it over the window.
+c bind mod+m bar mode toggle
+# Lock the screen (ext-session-lock). Key bindings do not run while locked.
+# c bind mod+Escape spawn swaylock -f
+c bind mod+f fullscreen toggle
+c bind mod+Shift+space floating toggle
+# A VM viewer or remote desktop may take all keys (shortcuts inhibit);
+# this binding still works then, and gives the bindings back or takes
+# them away again.
+c bind --inhibited mod+Shift+Escape shortcuts-inhibitor toggle
+
+# Window rules, like sway's for_window and assign. They are cleared and
+# set again on every reload. From the sway config: windows with neither
+# app_id nor title (splash screens, helpers) float.
+c rule app_id=^$ title=^$ floating
+# c rule app_id=^firefox$ workspace 2
+# c workspace 2 name web
+
+# Outputs. Names come from "ntwctl output".
+# c output eDP-1 scale 1.25
+# Show the tabs on an external monitor whenever it is plugged in:
+# c output HDMI-A-1 primary
+# Stop using the laptop screen while the lid is closed. Disabling the
+# last output in use is refused, so without a monitor nothing happens.
+# c bindswitch lid:on output eDP-1 disable
+# c bindswitch lid:off output eDP-1 enable
+
+c bind mod+Shift+c      reload
+c bind mod+Shift+e      exit
+
+c bind XF86AudioMute    spawn 'pactl set-mute @DEFAULT_AUDIO_SINK@ toggle'
+c bind XF86AudioRaiseVolume spawn 'pactl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+'
+c bind XF86AudioLowerVolume spawn 'pactl set-volume @DEFAULT_AUDIO_SINK@ 5%-'
+
+# Start programs only once, not on every reload.
+if [ -z "$NTW_RELOAD" ]; then
+	# Let systemd user services and D-Bus activated programs (portals,
+	# mako) reach this session, as sway's 50-systemd-user.conf does.
+	systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP NTW_SOCK
+	dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP NTW_SOCK
+
+	mako &
+fi
