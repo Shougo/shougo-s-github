@@ -117,6 +117,7 @@ function! vimrc#on_filetype() abort
     endif
 
     if has('nvim') && bufnr()->bufloaded()
+          \ && g:->get('treesitter_filetypes', [])->index(&l:filetype) >= 0
       lua <<END
       if vim.treesitter.get_parser(nil, nil, { error = false }) then
         vim.treesitter.start()

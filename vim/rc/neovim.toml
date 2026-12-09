@@ -18,13 +18,7 @@ lua_source = '''
 
   -- Enable highlight
   vim.api.nvim_create_autocmd('FileType', {
-    pattern = {
-      'c',
-      'python',
-      'rust',
-      'typescript',
-      'vim',
-    },
+    pattern = vim.g.treesitter_filetypes,
     callback = function()
       vim.treesitter.start()
     end,

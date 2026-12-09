@@ -24,7 +24,7 @@ highlight GodaSkkHenkanSelect
 
 autocmd MyAutoCmd User goda-skk-enable-pre call s:skk_pre()
 function! s:skk_pre() abort
-  if (!has('nvim') || $DISPLAY !=# '') && has('clipboard')
+  if has('clipboard')
     " Copy to clipboard to use Vim as IME
     autocmd MyAutoCmd ModeChanged *:n ++once
       \ let @* = '.'->getline() | let @+ = @*

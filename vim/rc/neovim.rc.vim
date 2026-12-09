@@ -35,6 +35,15 @@ let g:terminal_scrollback_buffer_size = 3000
 autocmd MyAutoCmd TextYankPost *
       \ lua vim.hl.hl_op { higroup='IncSearch', timeout=200 }
 
+" The filetypes highlighted by treesitter (on_filetype() and nvim-treesitter)
+let g:treesitter_filetypes = [
+      \   'c',
+      \   'python',
+      \   'rust',
+      \   'typescript',
+      \   'vim',
+      \ ]
+
 " Opt-out for specific filetypes and huge files
 " https://github.com/neovim/neovim/pull/26347#issuecomment-1837508178
 function! s:config_treesitter() abort
@@ -69,7 +78,9 @@ function! s:config_treesitter() abort
   end)(vim.treesitter.start)
 END
 endfunction
-autocmd MyAutoCmd Syntax * ++once call s:config_treesitter()
+" NOTE: FileType, not Syntax: vim.treesitter.start() sets "syntax" to empty
+" and the Syntax event comes after the start.
+autocmd MyAutoCmd FileType * ++once call s:config_treesitter()
 
 " NOTE: vim.lsp takes long to load: it is loaded after the first screen,
 " not in the FileType of the files of the arguments.
