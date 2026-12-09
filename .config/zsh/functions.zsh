@@ -30,3 +30,13 @@ nvim() {
   fi
   command nvim "${opts[@]}" "$@"
 }
+
+# Replace ssh command to set $TERM
+ssh() {
+  case "$TERM" in
+    xterm-ghostty|alacritty)
+      TERM=xterm-256color command ssh "$@" ;;
+    *)
+      command ssh "$@" ;;
+  esac
+}
