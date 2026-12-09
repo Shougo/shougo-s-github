@@ -6,7 +6,11 @@
 # error and exits non-zero; set -e is not used so that one bad line does
 # not drop the rest of the bindings.
 
-c() { ntwctl "$@"; }
+errs=""
+c() {
+    out=$(ntwctl "$@" 2>&1) || errs="$errs$*: $out
+"
+}
 
 # Input, from the sway config. These apply to keyboards and touchpads that
 # are already there and to those plugged in later.
@@ -21,7 +25,9 @@ c set mod super
 # it, and "bar status-command" alone stops it.
 c bar status-command i3status-rs
 
+# Start a terminal
 c bind mod+Return       spawn ghostty
+
 c bind mod+q            close
 c bind mod+j            tab next
 c bind mod+k            tab prev
@@ -32,10 +38,10 @@ c bind mod+Shift+Right  tab move right
 
 # Workspaces 1-10 (mod+0 is 10), as in the sway config.
 for i in 1 2 3 4 5 6 7 8 9 0; do
-	n=$i
-	[ "$i" = 0 ] && n=10
-	c bind "mod+$i"       workspace "$n"
-	c bind "mod+Shift+$i" tab move workspace "$n"
+    n=$i
+    [ "$i" = 0 ] && n=10
+    c bind "mod+$i"       workspace "$n"
+    c bind "mod+Shift+$i" tab move workspace "$n"
 done
 
 c bind mod+l workspace next
@@ -43,13 +49,34 @@ c bind mod+h workspace prev
 # Hide the bottom bar; while hidden, holding mod shows it over the window.
 c bind mod+m bar mode toggle
 # Lock the screen (ext-session-lock). Key bindings do not run while locked.
-# c bind mod+Escape spawn swaylock -f
+c bind mod+Shift+l spawn 'swaylock -f -c 1e1e2e'
 c bind mod+f fullscreen toggle
 c bind mod+Shift+space floating toggle
 # A VM viewer or remote desktop may take all keys (shortcuts inhibit);
 # this binding still works then, and gives the bindings back or takes
 # them away again.
 c bind --inhibited mod+Shift+Escape shortcuts-inhibitor toggle
+
+# Start ng
+c bind mod+g spawn 'cd ~/work && ~/go/bin/ng'
+
+# Application switcher
+c bind mod+Tab spawn rofi -i -show window
+
+# Start dmenu (a program launcher)
+c bind mod+d spawn wofi --show drun --allow-images
+
+## Screenshot
+# Take a screenshot with all output and save it into screenshots
+c bind Print spawn \
+    'grim -t png ~/Pictures/$(date +%Y-%m-%d_%H-%M-%S).png'
+# Take a Screenshot with the region select
+c bind mod+Print spawn \
+    'grim -t png -g "$(slurp)" ~/Pictures/$(date +%Y-%m-%d_%H-%M-%S).png'
+
+# Record video
+#c bind mod+Next spawn \
+#    'pkill -INT -x wf-recorder || wf-recorder -g "$(slurp)" -f ~/Videos/rec-$(date +%Y%m%d-%H%M%S).mp4'
 
 # Window rules, like sway's for_window and assign. They are cleared and
 # set again on every reload. From the sway config: windows with neither
@@ -67,19 +94,27 @@ c rule app_id=^$ title=^$ floating
 # c bindswitch lid:on output eDP-1 disable
 # c bindswitch lid:off output eDP-1 enable
 
-c bind mod+Shift+c      reload
-c bind mod+Shift+e      exit
+c bind mod+Shift+c reload
+c bind mod+Shift+e exit
 
-c bind XF86AudioMute    spawn 'pactl set-mute @DEFAULT_AUDIO_SINK@ toggle'
-c bind XF86AudioRaiseVolume spawn 'pactl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+'
-c bind XF86AudioLowerVolume spawn 'pactl set-volume @DEFAULT_AUDIO_SINK@ 5%-'
+# Special keys
+c bind XF86MonBrightnessDown spawn 'brightnessctl set 5%-'
+c bind XF86MonBrightnessUp spawn 'brightnessctl set +5%'
 
 # Start programs only once, not on every reload.
 if [ -z "$NTW_RELOAD" ]; then
-	# Let systemd user services and D-Bus activated programs (portals,
-	# mako) reach this session, as sway's 50-systemd-user.conf does.
-	systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP NTW_SOCK
-	dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP NTW_SOCK
+    # Let systemd user services and D-Bus activated programs (portals,
+    # mako) reach this session, as sway's 50-systemd-user.conf does.
+    systemctl --user import-environment \
+        WAYLAND_DISPLAY XDG_CURRENT_DESKTOP NTW_SOCK
+    dbus-update-activation-environment --systemd \
+        WAYLAND_DISPLAY XDG_CURRENT_DESKTOP NTW_SOCK
 
-	mako &
+    mako &
+fi
+
+if [ -n "$errs" ]; then
+    notify-send -u critical "ntw init: errors" "$errs"
+elif [ -n "$NTW_RELOAD" ]; then
+    notify-send ntw "init reloaded" -t 2000
 fi
