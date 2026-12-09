@@ -325,6 +325,10 @@ if '+termwinkey'->exists()
   set termwinkey=<C-L>
 endif
 
+if !has('nvim')
+  set autoshelldir
+endif
+
 if '+smoothscroll'->exists()
   set smoothscroll
 endif

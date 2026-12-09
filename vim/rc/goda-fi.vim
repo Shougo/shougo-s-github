@@ -1,6 +1,14 @@
 " hook_add {{{
 let g:goda_fi#config_dir = '$BASE_DIR/goda-fi'->expand()
 
+if has('nvim')
+  lua << trim EOF
+    vim.ui.select = function(...)
+      return require('goda_fi.select').ui_select(...)
+    end
+  EOF
+endif
+
 nnoremap s<Space> <Cmd>call goda_fi#start(#{
       \   name: 'files',
       \   sources: ['filerec'],
