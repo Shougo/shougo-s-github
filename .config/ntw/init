@@ -111,6 +111,11 @@ if [ -z "$NTW_RELOAD" ]; then
         WAYLAND_DISPLAY XDG_CURRENT_DESKTOP NTW_SOCK
 
     mako &
+
+    xwayland-satellite :0 &
+    c setenv DISPLAY :0
+    systemctl --user set-environment DISPLAY=:0
+    dbus-update-activation-environment --systemd DISPLAY=:0
 fi
 
 if [ -n "$errs" ]; then
