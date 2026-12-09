@@ -112,10 +112,12 @@ if [ -z "$NTW_RELOAD" ]; then
 
     mako &
 
-    xwayland-satellite :0 &
-    c setenv DISPLAY :0
-    systemctl --user set-environment DISPLAY=:0
-    dbus-update-activation-environment --systemd DISPLAY=:0
+    if command -v xwayland-satellite >/dev/null; then
+        xwayland-satellite :0 &
+        c setenv DISPLAY :0
+        systemctl --user set-environment DISPLAY=:0
+        dbus-update-activation-environment --systemd DISPLAY=:0
+    fi
 fi
 
 if [ -n "$errs" ]; then
