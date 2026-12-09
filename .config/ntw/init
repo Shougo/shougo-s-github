@@ -95,7 +95,14 @@ c rule app_id=^$ title=^$ floating
 # c bindswitch lid:off output eDP-1 enable
 
 c bind mod+Shift+c reload
-c bind mod+Shift+e exit
+#c bind mod+Shift+e exit
+c bind mod+Shift+e spawn \
+    'case $(printf "Shutdown\nReboot\nLogout\n" |
+            wofi --dmenu --prompt "Power menu") in
+    Shutdown) systemctl poweroff ;;
+    Reboot) systemctl reboot ;;
+    Logout) ntwctl exit ;;
+    esac'
 
 # Special keys
 c bind XF86MonBrightnessDown spawn 'brightnessctl set 5%-'
