@@ -34,14 +34,11 @@ libxkbcommon
 libinput
 
 # --- Build dependencies of dtty (SDL3, cgo) ---
-# Zig is also needed once to build libghostty-vt, in one exact minor
-# version. It is not listed here because the zig package may be another
-# version: install.sh downloads the official tarball instead.
+zig                 # libghostty-vt; must be 0.17.x (ZIG_MINOR in install.sh)
 sdl3
 freetype2
 fontconfig
 pkgconf
-jq                  # reads the Zig download index (install.sh)
 
 # --- Applications ---
 ghostty             # rescue session (cage + ghostty)

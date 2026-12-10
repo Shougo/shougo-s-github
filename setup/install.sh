@@ -21,9 +21,8 @@ SUDO="${SUDO-sudo}"
 # Versions needed to build libghostty-vt for dtty. libghostty-vt fails to
 # build with any other minor version of Zig. Keep these in sync with the
 # dtty README.
-ZIG_VERSION="${ZIG_VERSION:-0.17.1}"
+ZIG_MINOR="0.17"
 GHOSTTY_VT_REF="${GHOSTTY_VT_REF:-vt-1.0.2}"
-ZIG_DIR="$HOME/.local/opt/zig-$ZIG_VERSION"
 GHOSTTY_VT_PREFIX="$HOME/.local/libghostty-vt"
 NTW_SRC="${NTW_SRC:-$HOME/work/ntw}"
 
@@ -206,52 +205,7 @@ install_go_tools() {
   go install github.com/Shougo/ng/cmd/ng@latest
 }
 
-# --- 7. Zig ---------------------------------------------------------------------
-# dtty needs libghostty-vt, which builds only with one minor version of
-# Zig ($ZIG_VERSION). The zig package may be another version, so the
-# official tarball is unpacked into $ZIG_DIR (not added to PATH).
-# zig_path prints the zig binary to use, or nothing.
-zig_path() {
-  if command -v zig >/dev/null &&
-    [ "$(zig version)" = "$ZIG_VERSION" ]; then
-    command -v zig
-  elif [ -x "$ZIG_DIR/zig" ]; then
-    printf '%s\n' "$ZIG_DIR/zig"
-  fi
-}
-
-install_zig() {
-  [ -n "$(zig_path)" ] && return
-  local tool
-  for tool in curl jq sha256sum tar; do
-    command -v "$tool" >/dev/null ||
-      { warn "$tool not found; skipping Zig $ZIG_VERSION"; return; }
-  done
-
-  log "Installing Zig $ZIG_VERSION into $ZIG_DIR"
-  local arch info url sum tmp
-  arch="$(uname -m)-linux"
-  if ! info="$(curl -fsSL https://ziglang.org/download/index.json |
-    jq -er --arg v "$ZIG_VERSION" --arg a "$arch" \
-      '.[$v][$a] | .tarball + " " + .shasum')"; then
-    warn "Zig $ZIG_VERSION for $arch not found in the download index"
-    return
-  fi
-  read -r url sum <<<"$info"
-
-  tmp="$(mktemp -d)"
-  if curl -fsSL -o "$tmp/zig.tar.xz" "$url" &&
-    printf '%s  %s\n' "$sum" "$tmp/zig.tar.xz" | sha256sum -c --quiet; then
-    mkdir -p "$tmp/zig" "$(dirname "$ZIG_DIR")"
-    tar -xJf "$tmp/zig.tar.xz" -C "$tmp/zig" --strip-components=1
-    mv "$tmp/zig" "$ZIG_DIR"
-  else
-    warn "Failed to download or verify $url"
-  fi
-  rm -rf "$tmp"
-}
-
-# --- 8. ntw and dtty ------------------------------------------------------------
+# --- 7. ntw and dtty ------------------------------------------------------------
 # Both are built from source. ntw is installed into /usr/local/bin and its
 # session file into /usr/share/wayland-sessions, because the login manager
 # does not read ~/go/bin. dtty goes to ~/go/bin/dtty, the path that
@@ -288,17 +242,23 @@ build_dtty() {
 
   # libghostty-vt is built once; delete $GHOSTTY_VT_PREFIX to rebuild it.
   if [ ! -f "$pc/libghostty-vt.pc" ]; then
-    local zig tmp
-    zig="$(zig_path)"
-    if [ -z "$zig" ]; then
-      warn "Zig $ZIG_VERSION not found; skipping libghostty-vt and dtty"
+    local tmp
+    if ! command -v zig >/dev/null; then
+      warn "zig not found; skipping libghostty-vt and dtty"
       return
     fi
+    case "$(zig version)" in
+      "$ZIG_MINOR".*) ;;
+      *)
+        warn "zig $(zig version) found, $ZIG_MINOR.x needed; skipping dtty"
+        return
+        ;;
+    esac
     log "Building libghostty-vt $GHOSTTY_VT_REF (this takes a while)"
     tmp="$(mktemp -d)"
     if ! git clone --quiet --depth 1 --branch "$GHOSTTY_VT_REF" \
       https://github.com/ghostty-org/ghostty "$tmp/ghostty" ||
-      ! (cd "$tmp/ghostty" && "$zig" build -Demit-lib-vt \
+      ! (cd "$tmp/ghostty" && zig build -Demit-lib-vt \
         -Doptimize=ReleaseFast --prefix "$GHOSTTY_VT_PREFIX"); then
       warn "Failed to build libghostty-vt"
       rm -rf "$tmp"
@@ -319,7 +279,7 @@ build_dtty() {
     warn "Failed to build dtty"
 }
 
-# --- 9. Login shell -------------------------------------------------------------
+# --- 8. Login shell -------------------------------------------------------------
 set_login_shell() {
   local zsh_path
   zsh_path="$(command -v zsh || true)"
@@ -341,7 +301,6 @@ main() {
   install_zsh_plugins
   install_go_tools
   if [ "${SKIP_BUILD:-0}" != 1 ]; then
-    install_zig
     build_ntw
     build_dtty
   fi

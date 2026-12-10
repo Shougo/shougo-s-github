@@ -93,29 +93,24 @@ adding a directory under `.config/`.
 6. **Go tools**
    - Installs `ng` with `go install github.com/Shougo/ng/cmd/ng@latest`.
    - Skipped if `go` is not installed.
-7. **Zig** (skipped with `SKIP_BUILD=1`)
-   - libghostty-vt (needed by dtty) builds only with one minor version of
-     Zig: `ZIG_VERSION` in `install.sh` (0.17.1).
-   - If `zig` on `PATH` is not that version, the official tarball is
-     downloaded, checked against the SHA-256 in
-     https://ziglang.org/download/index.json, and unpacked into
-     `~/.local/opt/zig-<version>`. It is not added to `PATH`.
-   - Skipped if that directory already exists.
-8. **ntw and dtty** (skipped with `SKIP_BUILD=1`)
+7. **ntw and dtty** (skipped with `SKIP_BUILD=1`)
    - ntw: cloned into `~/work/ntw` (or `git pull --ff-only` if it is
      already there) and built with `go build`. `ntw` and `ntwctl` are
      copied to `/usr/local/bin`, `ntw.desktop` to
      `/usr/share/wayland-sessions`, because the login manager does not
      read `~/go/bin`. Identical files are skipped.
    - libghostty-vt: built once from the ghostty tag `GHOSTTY_VT_REF`
-     (`vt-1.0.2`) into `~/.local/libghostty-vt`. This takes a while.
-     Delete that directory to build it again.
+     (`vt-1.0.2`) into `~/.local/libghostty-vt` with `zig` from
+     `packages.txt`. This takes a while. Delete that directory to build
+     it again. It builds only with one minor version of Zig
+     (`ZIG_MINOR`, 0.17); with another version, libghostty-vt and dtty
+     are skipped with a warning.
    - dtty: `go install github.com/Shougo/dtty/cmd/dtty@latest`, which
      puts it at `~/go/bin/dtty`, the path `.config/ntw/init` starts.
      libghostty-vt is linked statically, so `PKG_CONFIG_PATH` is set only
      while building.
-   - Keep `ZIG_VERSION` and `GHOSTTY_VT_REF` in sync with the dtty README.
-9. **Login shell**
+   - Keep `ZIG_MINOR` and `GHOSTTY_VT_REF` in sync with the dtty README.
+8. **Login shell**
    - Does not change the login shell. If it is not zsh, it prints the
      `chsh` command to run.
 
