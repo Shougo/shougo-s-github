@@ -10,7 +10,9 @@ neovim
 deno
 go
 
-# --- sway ---
+# --- Window managers ---
+# ntw (main) is built from source; see "ntw and dtty" in README.md.
+# The tools below are started from .config/ntw/init and .config/sway/config.
 sway
 swaylock
 mako
@@ -22,9 +24,25 @@ wf-recorder
 brightnessctl
 libpulse            # pactl
 i3status-rust
+libnotify           # notify-send (ntw init)
+xwayland-satellite  # X11 applications under ntw
+
+# --- Build dependencies of ntw (wlroots 0.20 through cgo) ---
+wlroots0.20
+wayland
+libxkbcommon
+libinput
+
+# --- Build dependencies of dtty (SDL3, cgo) ---
+# Zig 0.17.x is also needed once to build libghostty-vt. It is not listed
+# here because the zig package may be another version; see README.md.
+sdl3
+freetype2
+fontconfig
+pkgconf
 
 # --- Applications ---
-ghostty
+ghostty             # rescue session (cage + ghostty)
 foot
 thunar
 gvfs
@@ -34,9 +52,9 @@ yazi
 zathura
 
 # --- Fonts (referenced by the dotfiles) ---
-xorg-fonts-type1    # Courier 10 Pitch (ghostty, foot, goneovim, gvim)
+xorg-fonts-type1    # Courier 10 Pitch (dtty, ghostty, foot, gvim)
 noto-fonts          # Noto Sans Mono (rofi)
-noto-fonts-cjk      # Noto Sans Mono CJK JP (ghostty, neovim)
+noto-fonts-cjk      # Noto Sans Mono CJK JP (dtty, ghostty, neovim)
 ttf-droid           # Droid Sans Mono (sway, i3)
 ttf-dejavu          # DejaVu Sans Mono (neovim fallback)
 ttf-vlgothic        # VL Gothic (vim guifontwide)
@@ -47,7 +65,6 @@ networkmanager      # nmtui
 wdisplays
 
 # --- Login manager and VT ---
-greetd
-greetd-tuigreet
+emptty              # configured by hand; see README.md
 terminus-font
-cage
+cage                # rescue session (cage + ghostty)

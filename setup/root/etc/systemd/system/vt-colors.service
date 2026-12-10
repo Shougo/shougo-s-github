@@ -1,6 +1,6 @@
 [Unit]
 Description=Set VT color palette
-Before=greetd.service emptty.service
+Before=emptty.service
 
 [Service]
 Type=oneshot

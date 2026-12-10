@@ -108,13 +108,115 @@ adding a directory under `.config/`.
   plugin to the list in `install_zsh_plugins` in `install.sh`.
 - If the lists drift too far from the actual configuration, regenerate
   them from the current contents of this repository (for example the
-  `exec` lines in `.config/sway/config`).
+  `spawn` lines in `.config/ntw/init` and the `exec` lines in
+  `.config/sway/config`).
 
 ## Not covered
 
-Set these up by hand:
+These are set up by hand, after `install.sh` has installed the packages.
 
-- Login manager: greetd and tuigreet (`/etc/greetd/config.toml`), PAM for
-  gnome-keyring (`/etc/pam.d/greetd`), and switching the enabled display
-  manager service
-- Rescue session (`/usr/local/share/wayland-sessions/rescue.desktop`)
+### ntw and dtty
+
+ntw (the window manager) and dtty (the terminal) are built from source.
+Their build dependencies are in `packages.txt`. `.config/ntw/init` starts
+dtty as `~/go/bin/dtty`.
+
+1. ntw. The login manager does not read `~/go/bin`, so ntw is installed
+   into `/usr/local/bin`, and its session file into
+   `/usr/share/wayland-sessions/`:
+
+   ```sh
+   git clone https://github.com/Shougo/ntw ~/work/ntw
+   cd ~/work/ntw
+   go build && go build ./cmd/ntwctl
+   sudo install -m 755 ntw ntwctl /usr/local/bin/
+   sudo install -m 644 contrib/ntw.desktop /usr/share/wayland-sessions/
+   ```
+
+   `~/.config/ntw` is already linked by `install.sh`.
+   To update: `git pull` and repeat the last three commands.
+
+2. libghostty-vt (once). dtty needs it, and it must be built with
+   Zig 0.17.x. Check `zig version`; if the `zig` package is another
+   version, use the 0.17.x tarball from https://ziglang.org/download/.
+
+   ```sh
+   git clone --depth 1 --branch vt-1.0.2 https://github.com/ghostty-org/ghostty ~/work/ghostty
+   cd ~/work/ghostty
+   zig build -Demit-lib-vt -Doptimize=ReleaseFast --prefix "$HOME/.local/libghostty-vt"
+   ```
+
+3. dtty. libghostty-vt is linked statically, so the variable is only
+   needed while building:
+
+   ```sh
+   PKG_CONFIG_PATH="$HOME/.local/libghostty-vt/lib/pkgconfig" \
+     go install github.com/Shougo/dtty/cmd/dtty@latest
+   ```
+
+   Run the same command to update.
+
+The exact versions (Zig, the libghostty-vt tag) follow the READMEs of
+ntw and dtty. Check them there if a build fails.
+
+### Login manager: emptty
+
+emptty is a login manager that runs on a VT (TTY 7 by default). It
+replaces greetd and tuigreet.
+
+1. Edit `/etc/emptty/conf` (installed by the `emptty` package). Only
+   these lines differ from the defaults:
+
+   ```sh
+   TTY_NUMBER=7
+   # Preselects the user name at the prompt.
+   DEFAULT_USER=<user name>
+   # The systemd user bus already exists; ntw init passes its environment
+   # to it with dbus-update-activation-environment.
+   DBUS_LAUNCH=false
+   ```
+
+   Sessions are read from `/usr/share/wayland-sessions/` (ntw, sway),
+   `/usr/share/xsessions/` (i3, if installed) and `/etc/emptty/custom-sessions/`
+   (the rescue session below). `WAYLAND_SESSIONS_PATH` takes one
+   directory only, so do not put session files in
+   `/usr/local/share/wayland-sessions/`.
+
+2. Check `/etc/pam.d/emptty` (installed by the package). It must
+   contain these lines, so that gnome-keyring is unlocked at login:
+
+   ```
+   -auth           optional        pam_gnome_keyring.so
+   -session        optional        pam_gnome_keyring.so auto_start
+   ```
+
+3. Rescue session: a terminal in cage, for when ntw or the dotfiles are
+   broken. Create `/etc/emptty/custom-sessions/rescue.desktop`:
+
+   ```ini
+   [Desktop Entry]
+   Name=Rescue (cage + ghostty)
+   Exec=cage -- ghostty
+   Environment=wayland
+   ```
+
+   `Environment=wayland` is required: without it emptty starts the
+   session as Xorg.
+
+4. Switch the display manager service. emptty.service is installed as
+   `display-manager.service`, so the old one must be disabled first:
+
+   ```sh
+   sudo systemctl disable greetd.service   # or the current one
+   sudo systemctl enable emptty.service
+   ```
+
+   Reboot, or switch from a VT that is not TTY 7:
+   `sudo systemctl stop greetd.service && sudo systemctl start emptty.service`.
+
+5. Check: emptty appears on TTY 7. The session list shows ntw, sway,
+   i3 and the rescue session. After logging in to ntw, `journalctl -t ntw`
+   shows the log of ntw.
+
+If emptty does not start, log in on another VT (Ctrl+Alt+F2) and read
+`journalctl -b -u emptty` and `/var/log/emptty/7.log`.
