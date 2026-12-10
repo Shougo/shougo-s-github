@@ -18,3 +18,9 @@ palette = [
 
 [cursor]
 style = "block"
+
+[link]
+url = true
+osc8 = true
+modifiers = ""
+command = "xdg-open"
