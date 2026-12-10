@@ -1,0 +1,11 @@
+[Unit]
+Description=Set VT color palette
+Before=greetd.service emptty.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/setvtrgb /etc/vtrgb
+ExecStart=/bin/sh -c 'echo 0 > /sys/class/graphics/fbcon/cursor_blink'
+
+[Install]
+WantedBy=multi-user.target

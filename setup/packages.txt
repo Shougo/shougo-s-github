@@ -33,6 +33,13 @@ tumbler
 yazi
 zathura
 
+# --- Fonts (referenced by the dotfiles) ---
+xorg-fonts-type1    # Courier 10 Pitch (ghostty, foot, goneovim, gvim)
+noto-fonts          # Noto Sans Mono (rofi)
+noto-fonts-cjk      # Noto Sans Mono CJK JP (ghostty, neovim)
+ttf-droid           # Droid Sans Mono (sway, i3)
+ttf-dejavu          # DejaVu Sans Mono (neovim fallback)
+
 # --- Laptop / on the go ---
 networkmanager      # nmtui
 wdisplays

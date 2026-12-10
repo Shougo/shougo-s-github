@@ -4,13 +4,18 @@
 # Idempotent: installed packages and existing links are skipped.
 #
 #   ./setup/install.sh                   # everything
-#   SKIP_PACKAGES=1 ./setup/install.sh   # links etc. only, no packages
+#   SKIP_PACKAGES=1 ./setup/install.sh   # skip package installation
+#   SKIP_SYSTEM=1 ./setup/install.sh     # skip system files (setup/root)
 #
 set -euo pipefail
 
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 SETUP="$REPO/setup"
 STAMP="$(date +%Y%m%d-%H%M%S)"
+
+# For testing: install system files under DESTDIR, run without sudo.
+DESTDIR="${DESTDIR:-}"
+SUDO="${SUDO-sudo}"
 
 log() { printf '\033[1;34m==>\033[0m %s\n' "$*"; }
 warn() { printf '\033[1;33m!!\033[0m %s\n' "$*" >&2; }
@@ -57,7 +62,36 @@ install_packages() {
   fi
 }
 
-# --- 2. Dotfile links -----------------------------------------------------------
+# --- 2. System files ------------------------------------------------------------
+# Files under setup/root are copied (not linked) to the same path under /.
+# They are read at boot, before $HOME may be available, so links into the
+# repository are not safe here.
+install_system_files() {
+  log "Installing system files from setup/root"
+  local src rel dst changed=0
+  while IFS= read -r -d '' src; do
+    rel="${src#"$SETUP/root/"}"
+    dst="$DESTDIR/$rel"
+    if [ -f "$dst" ] && cmp -s "$src" "$dst"; then
+      continue
+    fi
+    if [ -e "$dst" ]; then
+      warn "Backup: $dst -> $dst.bak.$STAMP"
+      $SUDO cp -a "$dst" "$dst.bak.$STAMP"
+    fi
+    $SUDO install -D -m 644 "$src" "$dst"
+    log "Installed: /$rel"
+    changed=1
+  done < <(find "$SETUP/root" -type f -print0 | sort -z)
+
+  # Enable the VT palette service on a real system only.
+  if [ -z "$DESTDIR" ]; then
+    [ "$changed" = 1 ] && $SUDO systemctl daemon-reload
+    $SUDO systemctl enable --quiet vt-colors.service
+  fi
+}
+
+# --- 3. Dotfile links -----------------------------------------------------------
 link_dotfiles() {
   log "Linking dotfiles into the home directory"
 
@@ -79,7 +113,7 @@ link_dotfiles() {
   link "$REPO/vim" "$HOME/.config/nvim"
 }
 
-# --- 3. zsh plugins -------------------------------------------------------------
+# --- 4. zsh plugins -------------------------------------------------------------
 install_zsh_plugins() {
   log "Fetching zsh plugins into ~/.zsh"
   local dir="$HOME/.zsh"
@@ -100,14 +134,14 @@ zsh-autosuggestions https://github.com/zsh-users/zsh-autosuggestions
 EOF
 }
 
-# --- 4. Go tools ----------------------------------------------------------------
+# --- 5. Go tools ----------------------------------------------------------------
 install_go_tools() {
   command -v go >/dev/null || { warn "go not found; skipping"; return; }
   log "Installing ng with go install"
   go install github.com/Shougo/ng@latest
 }
 
-# --- 5. Login shell -------------------------------------------------------------
+# --- 6. Login shell -------------------------------------------------------------
 set_login_shell() {
   local zsh_path
   zsh_path="$(command -v zsh || true)"
@@ -120,6 +154,9 @@ set_login_shell() {
 main() {
   if [ "${SKIP_PACKAGES:-0}" != 1 ]; then
     install_packages
+  fi
+  if [ "${SKIP_SYSTEM:-0}" != 1 ]; then
+    install_system_files
   fi
   link_dotfiles
   install_zsh_plugins

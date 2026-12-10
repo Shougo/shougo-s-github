@@ -3,3 +3,7 @@
 # only lists them. Move a package to packages.txt once it is official.
 
 wl-mirror
+
+# Fonts referenced by vim/rc (package names not verified)
+ttf-firge           # Firge
+ttf-vlgothic        # VL Gothic
