@@ -26,11 +26,12 @@ read_list() {
 }
 
 # Make $2 a symlink to $1.
-# Does nothing if it already is. Anything else at $2 is moved to
+# Does nothing if it already points to $1 (compared after resolving, so
+# "dir" and "dir/" are the same). Anything else at $2 is moved to
 # $2.bak.<timestamp> first.
 link() {
   local src="$1" dst="$2"
-  if [ -L "$dst" ] && [ "$(readlink "$dst")" = "$src" ]; then
+  if [ -L "$dst" ] && [ "$(readlink -f "$dst")" = "$(readlink -f "$src")" ]; then
     return
   fi
   if [ -e "$dst" ] || [ -L "$dst" ]; then
@@ -149,8 +150,9 @@ link_dotfiles() {
     link "$d" "$HOME/.config/$(basename "$d")"
   done
 
-  # Vim reads ~/.vim/vimrc, Neovim reads ~/.config/nvim/init.vim
-  link "$REPO/vim" "$HOME/.vim"
+  # Vim reads ~/.config/vim/vimrc (XDG, when ~/.vimrc and ~/.vim do not
+  # exist), Neovim reads ~/.config/nvim/init.vim. ~/.vim is not used.
+  link "$REPO/vim" "$HOME/.config/vim"
   link "$REPO/vim" "$HOME/.config/nvim"
 }
 

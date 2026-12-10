@@ -71,11 +71,13 @@ adding a directory under `.config/`.
      into `$HOME`.
    - Each directory under `.config/` is linked into `~/.config/`
      (`~/.config` itself is not a link).
-   - `vim/` is linked to both `~/.vim` (Vim) and `~/.config/nvim`
-     (Neovim).
+   - `vim/` is linked to both `~/.config/vim` (Vim) and `~/.config/nvim`
+     (Neovim). `~/.vim` is not created: Vim reads `~/.config/vim/vimrc`
+     only when `~/.vimrc` and `~/.vim` do not exist.
    - If something else already exists at a destination, it is moved to
      `<destination>.bak.<timestamp>` before the link is created.
-     Existing correct links are left untouched.
+     Existing links that already point to the same place are left
+     untouched.
 5. **zsh plugins**
    - Clones the plugins loaded by `.config/zsh/plugins.zsh` into `~/.zsh/`:
      - `fast-syntax-highlighting` (zdharma-continuum/fast-syntax-highlighting)
