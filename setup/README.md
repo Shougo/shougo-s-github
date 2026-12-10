@@ -60,7 +60,13 @@ adding a directory under `.config/`.
 
    - For a dry run into a scratch directory:
      `DESTDIR=/tmp/root SUDO= SKIP_PACKAGES=1 ./setup/install.sh`
-3. **Dotfile links**
+3. **Generated fonts**
+   - Courier 10 Pitch is shipped as Type 1 (`xorg-fonts-type1`), which
+     GTK4/Pango cannot use. The four styles are converted with
+     `fontforge` to `~/.local/share/fonts/Courier10PitchOT-*.otf`
+     (family name `Courier 10 Pitch OT`), then `fc-cache` is run.
+   - Skipped if the four files already exist or `fontforge` is missing.
+4. **Dotfile links**
    - `.zshenv`, `.Xresources`, `.gtkrc-2.0.mine`, `.goneovim` are linked
      into `$HOME`.
    - Each directory under `.config/` is linked into `~/.config/`
@@ -70,16 +76,16 @@ adding a directory under `.config/`.
    - If something else already exists at a destination, it is moved to
      `<destination>.bak.<timestamp>` before the link is created.
      Existing correct links are left untouched.
-4. **zsh plugins**
+5. **zsh plugins**
    - Clones the plugins loaded by `.config/zsh/plugins.zsh` into `~/.zsh/`:
      - `fast-syntax-highlighting` (zdharma-continuum/fast-syntax-highlighting)
      - `git-prompt.zsh` (woefe/git-prompt.zsh)
      - `zsh-autosuggestions` (zsh-users/zsh-autosuggestions)
    - Already cloned plugins are updated with `git pull --ff-only`.
-5. **Go tools**
+6. **Go tools**
    - Installs `ng` with `go install github.com/Shougo/ng@latest`.
    - Skipped if `go` is not installed.
-6. **Login shell**
+7. **Login shell**
    - Does not change the login shell. If it is not zsh, it prints the
      `chsh` command to run.
 
@@ -105,6 +111,3 @@ Set these up by hand:
   gnome-keyring (`/etc/pam.d/greetd`), and switching the enabled display
   manager service
 - Rescue session (`/usr/local/share/wayland-sessions/rescue.desktop`)
-- Fonts that are not packaged: `Courier 10 Pitch OT` (`*.otf`) used by
-  `vim/rc` is kept in `~/.local/share/fonts` and is not in this
-  repository

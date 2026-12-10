@@ -91,7 +91,48 @@ install_system_files() {
   fi
 }
 
-# --- 3. Dotfile links -----------------------------------------------------------
+# --- 3. Generated fonts ---------------------------------------------------------
+# Courier 10 Pitch ships as Type 1 (xorg-fonts-type1), which GTK4/Pango
+# cannot use. Convert it to OpenType as "Courier 10 Pitch OT".
+install_fonts() {
+  local out="$HOME/.local/share/fonts"
+  local existing=(
+    "$out"/Courier10PitchOT-{Roman,Bold,Italic,BoldItalic}.otf
+  )
+  local f missing=0
+  for f in "${existing[@]}"; do
+    [ -f "$f" ] || missing=1
+  done
+  if [ "$missing" = 0 ]; then
+    return
+  fi
+  if ! command -v fontforge >/dev/null; then
+    warn "fontforge not found; skipping Courier 10 Pitch OT"
+    return
+  fi
+
+  log "Converting Courier 10 Pitch to OpenType"
+  mkdir -p "$out"
+  local src
+  for src in /usr/share/fonts/Type1/c0{419,582,583,611}bt_.pfb; do
+    if [ ! -f "$src" ]; then
+      warn "Not found: $src (install xorg-fonts-type1)"
+      continue
+    fi
+    fontforge -quiet -lang=py -c '
+import fontforge, sys
+f = fontforge.open(sys.argv[1])
+style = f.fontname.split("-")[-1]
+f.familyname = "Courier 10 Pitch OT"
+f.fontname = "Courier10PitchOT-" + style
+f.fullname = "Courier 10 Pitch OT " + style
+f.generate(sys.argv[2] + "/" + f.fontname + ".otf")
+' "$src" "$out"
+  done
+  fc-cache -f "$out"
+}
+
+# --- 4. Dotfile links -----------------------------------------------------------
 link_dotfiles() {
   log "Linking dotfiles into the home directory"
 
@@ -113,7 +154,7 @@ link_dotfiles() {
   link "$REPO/vim" "$HOME/.config/nvim"
 }
 
-# --- 4. zsh plugins -------------------------------------------------------------
+# --- 5. zsh plugins -------------------------------------------------------------
 install_zsh_plugins() {
   log "Fetching zsh plugins into ~/.zsh"
   local dir="$HOME/.zsh"
@@ -134,14 +175,14 @@ zsh-autosuggestions https://github.com/zsh-users/zsh-autosuggestions
 EOF
 }
 
-# --- 5. Go tools ----------------------------------------------------------------
+# --- 6. Go tools ----------------------------------------------------------------
 install_go_tools() {
   command -v go >/dev/null || { warn "go not found; skipping"; return; }
   log "Installing ng with go install"
   go install github.com/Shougo/ng@latest
 }
 
-# --- 6. Login shell -------------------------------------------------------------
+# --- 7. Login shell -------------------------------------------------------------
 set_login_shell() {
   local zsh_path
   zsh_path="$(command -v zsh || true)"
@@ -158,6 +199,7 @@ main() {
   if [ "${SKIP_SYSTEM:-0}" != 1 ]; then
     install_system_files
   fi
+  install_fonts
   link_dotfiles
   install_zsh_plugins
   install_go_tools
