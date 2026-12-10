@@ -40,6 +40,3 @@ set fish_pager_color_progress '00afff'  'cyan'
 
 
 alias vim='nvim'
-#alias nvim-qt='nvim-qt --geometry 1800x1200'
-alias gonvim='~/Downloads/gonvim/gonvim.sh'
-alias lock='i3exit lock'
