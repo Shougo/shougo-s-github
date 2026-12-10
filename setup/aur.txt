@@ -1,0 +1,5 @@
+# Packages installed from the AUR (not in the official repositories).
+# install.sh installs them with paru or yay if available, otherwise it
+# only lists them. Move a package to packages.txt once it is official.
+
+wl-mirror

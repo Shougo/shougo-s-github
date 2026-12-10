@@ -82,7 +82,7 @@ fi
 #     ~/.zsh/zsh-autosuggestions
 #   git clone https://github.com/zdharma-continuum/fast-syntax-highlighting \
 #     ~/.zsh/fast-syntax-highlighting
-#   git clone https://github.com/olivierverdier/zsh-git-prompt \
+#   git clone https://github.com/woefe/git-prompt.zsh \
 #     ~/.zsh/git-prompt.zsh
 #
 # Update plugins:

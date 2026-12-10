@@ -1,0 +1,44 @@
+# Packages installed with pacman (one per line; text after # is ignored).
+# install.sh runs `pacman -S --needed`, so installed packages are skipped.
+
+# --- Base ---
+base-devel
+git
+zsh
+vim
+neovim
+deno
+go
+
+# --- sway ---
+sway
+swaylock
+mako
+wofi
+rofi
+grim
+slurp
+wf-recorder
+brightnessctl
+libpulse            # pactl
+i3status-rust
+
+# --- Applications ---
+ghostty
+foot
+thunar
+gvfs
+gvfs-smb
+tumbler
+yazi
+zathura
+
+# --- Laptop / on the go ---
+networkmanager      # nmtui
+wdisplays
+
+# --- Login manager and VT ---
+greetd
+greetd-tuigreet
+terminus-font
+cage
