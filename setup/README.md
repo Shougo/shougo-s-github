@@ -36,6 +36,22 @@ SKIP_BUILD=1 ./setup/install.sh      # do not build ntw and dtty
 The script is idempotent. Run it again after editing `packages.txt` or
 adding a directory under `.config/`.
 
+## New machine
+
+sway is the bootstrap environment: it is available from the installer,
+while ntw and dtty have to be built first. It stays installed as the
+fallback session, with its config in `.config/sway`.
+
+1. Install CachyOS and select sway as the desktop. This gives a working
+   graphical session with the installer's login manager.
+2. Log in to sway, clone this repository and run `./setup/install.sh`
+   (see Usage). It installs the packages, links the dotfiles (including
+   `.config/sway`), and builds ntw and dtty.
+3. Set up emptty and switch the display manager to it
+   ("Login manager: emptty" below).
+4. Reboot and log in to ntw from emptty. sway and the rescue session
+   remain in the session list.
+
 ## What install.sh does
 
 1. **Packages**
@@ -137,7 +153,7 @@ installed and ntw is in `/usr/local/bin`).
 ### Login manager: emptty
 
 emptty is a login manager that runs on a VT (TTY 7 by default). It
-replaces greetd and tuigreet.
+replaces the login manager that the installer set up.
 
 1. Edit `/etc/emptty/conf` (installed by the `emptty` package). Only
    these lines differ from the defaults:
@@ -182,12 +198,13 @@ replaces greetd and tuigreet.
    `display-manager.service`, so the old one must be disabled first:
 
    ```sh
-   sudo systemctl disable greetd.service   # or the current one
+   systemctl status display-manager.service   # shows the current one
+   sudo systemctl disable <current>.service
    sudo systemctl enable emptty.service
    ```
 
    Reboot, or switch from a VT that is not TTY 7:
-   `sudo systemctl stop greetd.service && sudo systemctl start emptty.service`.
+   `sudo systemctl stop <current>.service && sudo systemctl start emptty.service`.
 
 5. Check: emptty appears on TTY 7. The session list shows ntw, sway,
    i3 and the rescue session. After logging in to ntw, `journalctl -t ntw`
