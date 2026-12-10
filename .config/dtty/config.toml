@@ -1,0 +1,20 @@
+command = "zsh"
+
+[font]
+family = ["Courier 10 Pitch", "Noto Sans Mono CJK JP"]
+size = 15
+
+[colors]
+background = "#2c2c2c"
+foreground = "#cccccc"
+cursor = "#a0a0a0"
+cursor_text = "#2c2c2c"
+palette = [
+  "#383838", "#ff4444", "#44ff44", "#ffb30a",
+  "#6699ff", "#f820ff", "#4ae2e2", "#fdf6e3",
+  "#585858", "#ff4444", "#44ff44", "#ffb30a",
+  "#6699ff", "#f820ff", "#4ae2e2", "#fdf6e3",
+]
+
+[cursor]
+style = "block"

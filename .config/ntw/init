@@ -26,7 +26,7 @@ c set mod super
 c bar status-command i3status-rs
 
 # Start a terminal
-c bind mod+Return       spawn ghostty
+c bind mod+Return       spawn ~/go/bin/dtty
 
 c bind mod+q            close
 c bind mod+j            tab next
