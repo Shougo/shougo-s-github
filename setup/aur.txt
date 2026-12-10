@@ -4,6 +4,5 @@
 
 wl-mirror
 
-# Fonts referenced by vim/rc (package names not verified)
+# Fonts referenced by vim/rc
 ttf-firge           # Firge
-ttf-vlgothic        # VL Gothic

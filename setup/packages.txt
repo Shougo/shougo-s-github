@@ -39,6 +39,7 @@ noto-fonts          # Noto Sans Mono (rofi)
 noto-fonts-cjk      # Noto Sans Mono CJK JP (ghostty, neovim)
 ttf-droid           # Droid Sans Mono (sway, i3)
 ttf-dejavu          # DejaVu Sans Mono (neovim fallback)
+ttf-vlgothic        # VL Gothic (vim guifontwide)
 
 # --- Laptop / on the go ---
 networkmanager      # nmtui
