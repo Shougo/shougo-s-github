@@ -143,11 +143,26 @@ link_dotfiles() {
     [ -e "$REPO/$f" ] && link "$REPO/$f" "$HOME/$f"
   done
 
-  # Link each directory under ~/.config (not ~/.config itself)
-  local d
+  # Link each directory under ~/.config (not ~/.config itself).
+  # Directories in FILE_LINKED_CONFIGS also hold machine-local state
+  # (packages, history, variables), so only the files tracked here are
+  # linked into a real directory.
+  local FILE_LINKED_CONFIGS=" emacs fish "
+  local d name f
   for d in "$REPO"/.config/*/; do
     d="${d%/}"
-    link "$d" "$HOME/.config/$(basename "$d")"
+    name="$(basename "$d")"
+    if [[ "$FILE_LINKED_CONFIGS" == *" $name "* ]]; then
+      if [ -L "$HOME/.config/$name" ]; then
+        warn "Backup: $HOME/.config/$name -> $HOME/.config/$name.bak.$STAMP"
+        mv "$HOME/.config/$name" "$HOME/.config/$name.bak.$STAMP"
+      fi
+      while IFS= read -r -d '' f; do
+        link "$f" "$HOME/.config/$name/${f#"$d/"}"
+      done < <(find "$d" -type f -print0 | sort -z)
+    else
+      link "$d" "$HOME/.config/$name"
+    fi
   done
 
   # Vim reads ~/.config/vim/vimrc (XDG, when ~/.vimrc and ~/.vim do not

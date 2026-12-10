@@ -71,6 +71,11 @@ adding a directory under `.config/`.
      into `$HOME`.
    - Each directory under `.config/` is linked into `~/.config/`
      (`~/.config` itself is not a link).
+   - Exception: `emacs` and `fish` keep machine-local state next to their
+     config (`elpa/`, `straight/`, `fish_variables`, `functions/`, ...).
+     For these, `~/.config/<name>` stays a real directory and only the
+     files tracked in this repository are linked into it. The list is
+     `FILE_LINKED_CONFIGS` in `install.sh`.
    - `vim/` is linked to both `~/.config/vim` (Vim) and `~/.config/nvim`
      (Neovim). `~/.vim` is not created: Vim reads `~/.config/vim/vimrc`
      only when `~/.vimrc` and `~/.vim` do not exist.
