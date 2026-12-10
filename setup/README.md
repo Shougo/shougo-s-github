@@ -67,7 +67,7 @@ adding a directory under `.config/`.
      (family name `Courier 10 Pitch OT`), then `fc-cache` is run.
    - Skipped if the four files already exist or `fontforge` is missing.
 4. **Dotfile links**
-   - `.zshenv`, `.Xresources`, `.gtkrc-2.0.mine`, `.goneovim` are linked
+   - `.zshenv`, `.gtkrc-2.0.mine`, `.goneovim` are linked
      into `$HOME`.
    - Each directory under `.config/` is linked into `~/.config/`
      (`~/.config` itself is not a link).
@@ -83,7 +83,7 @@ adding a directory under `.config/`.
      - `zsh-autosuggestions` (zsh-users/zsh-autosuggestions)
    - Already cloned plugins are updated with `git pull --ff-only`.
 6. **Go tools**
-   - Installs `ng` with `go install github.com/Shougo/ng@latest`.
+   - Installs `ng` with `go install github.com/Shougo/ng/cmd/ng@latest`.
    - Skipped if `go` is not installed.
 7. **Login shell**
    - Does not change the login shell. If it is not zsh, it prints the

@@ -138,7 +138,7 @@ link_dotfiles() {
 
   # Files directly under $HOME
   local f
-  for f in .zshenv .Xresources .gtkrc-2.0.mine .goneovim; do
+  for f in .zshenv .gtkrc-2.0.mine .goneovim; do
     [ -e "$REPO/$f" ] && link "$REPO/$f" "$HOME/$f"
   done
 
@@ -179,7 +179,7 @@ EOF
 install_go_tools() {
   command -v go >/dev/null || { warn "go not found; skipping"; return; }
   log "Installing ng with go install"
-  go install github.com/Shougo/ng@latest
+  go install github.com/Shougo/ng/cmd/ng@latest
 }
 
 # --- 7. Login shell -------------------------------------------------------------
