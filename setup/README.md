@@ -67,7 +67,7 @@ adding a directory under `.config/`.
      (family name `Courier 10 Pitch OT`), then `fc-cache` is run.
    - Skipped if the four files already exist or `fontforge` is missing.
 4. **Dotfile links**
-   - `.zshenv`, `.gtkrc-2.0.mine`, `.goneovim` are linked
+   - `.zshenv` is linked
      into `$HOME`.
    - Each directory under `.config/` is linked into `~/.config/`
      (`~/.config` itself is not a link).

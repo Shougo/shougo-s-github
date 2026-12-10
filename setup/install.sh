@@ -138,10 +138,7 @@ link_dotfiles() {
   log "Linking dotfiles into the home directory"
 
   # Files directly under $HOME
-  local f
-  for f in .zshenv .gtkrc-2.0.mine .goneovim; do
-    [ -e "$REPO/$f" ] && link "$REPO/$f" "$HOME/$f"
-  done
+  link "$REPO/.zshenv" "$HOME/.zshenv"
 
   # Link each directory under ~/.config (not ~/.config itself).
   # Directories in FILE_LINKED_CONFIGS also hold machine-local state
