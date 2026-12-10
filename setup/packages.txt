@@ -11,7 +11,7 @@ deno
 go
 
 # --- Window managers ---
-# ntw (main) is built from source; see "ntw and dtty" in README.md.
+# ntw (main) is built from source by install.sh.
 # The tools below are started from .config/ntw/init and .config/sway/config.
 sway
 swaylock
@@ -34,12 +34,14 @@ libxkbcommon
 libinput
 
 # --- Build dependencies of dtty (SDL3, cgo) ---
-# Zig 0.17.x is also needed once to build libghostty-vt. It is not listed
-# here because the zig package may be another version; see README.md.
+# Zig is also needed once to build libghostty-vt, in one exact minor
+# version. It is not listed here because the zig package may be another
+# version: install.sh downloads the official tarball instead.
 sdl3
 freetype2
 fontconfig
 pkgconf
+jq                  # reads the Zig download index (install.sh)
 
 # --- Applications ---
 ghostty             # rescue session (cage + ghostty)

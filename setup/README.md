@@ -9,7 +9,7 @@ No extra tools are required: everything is plain shell and text files.
 
 | File          | Purpose                                                    |
 | ------------- | ---------------------------------------------------------- |
-| `install.sh`  | Installs packages, links dotfiles and fetches zsh plugins  |
+| `install.sh`  | Installs packages, links dotfiles, builds ntw and dtty     |
 | `packages.txt`| Packages installed with `pacman`                           |
 | `aur.txt`     | Packages installed from the AUR (with `paru` or `yay`)     |
 | `root/`       | System files copied to the same path under `/`             |
@@ -30,6 +30,7 @@ Parts can be skipped with environment variables:
 ```sh
 SKIP_PACKAGES=1 ./setup/install.sh   # do not install packages
 SKIP_SYSTEM=1 ./setup/install.sh     # do not touch files under /
+SKIP_BUILD=1 ./setup/install.sh      # do not build ntw and dtty
 ```
 
 The script is idempotent. Run it again after editing `packages.txt` or
@@ -92,7 +93,29 @@ adding a directory under `.config/`.
 6. **Go tools**
    - Installs `ng` with `go install github.com/Shougo/ng/cmd/ng@latest`.
    - Skipped if `go` is not installed.
-7. **Login shell**
+7. **Zig** (skipped with `SKIP_BUILD=1`)
+   - libghostty-vt (needed by dtty) builds only with one minor version of
+     Zig: `ZIG_VERSION` in `install.sh` (0.17.1).
+   - If `zig` on `PATH` is not that version, the official tarball is
+     downloaded, checked against the SHA-256 in
+     https://ziglang.org/download/index.json, and unpacked into
+     `~/.local/opt/zig-<version>`. It is not added to `PATH`.
+   - Skipped if that directory already exists.
+8. **ntw and dtty** (skipped with `SKIP_BUILD=1`)
+   - ntw: cloned into `~/work/ntw` (or `git pull --ff-only` if it is
+     already there) and built with `go build`. `ntw` and `ntwctl` are
+     copied to `/usr/local/bin`, `ntw.desktop` to
+     `/usr/share/wayland-sessions`, because the login manager does not
+     read `~/go/bin`. Identical files are skipped.
+   - libghostty-vt: built once from the ghostty tag `GHOSTTY_VT_REF`
+     (`vt-1.0.2`) into `~/.local/libghostty-vt`. This takes a while.
+     Delete that directory to build it again.
+   - dtty: `go install github.com/Shougo/dtty/cmd/dtty@latest`, which
+     puts it at `~/go/bin/dtty`, the path `.config/ntw/init` starts.
+     libghostty-vt is linked statically, so `PKG_CONFIG_PATH` is set only
+     while building.
+   - Keep `ZIG_VERSION` and `GHOSTTY_VT_REF` in sync with the dtty README.
+9. **Login shell**
    - Does not change the login shell. If it is not zsh, it prints the
      `chsh` command to run.
 
@@ -113,51 +136,8 @@ adding a directory under `.config/`.
 
 ## Not covered
 
-These are set up by hand, after `install.sh` has installed the packages.
-
-### ntw and dtty
-
-ntw (the window manager) and dtty (the terminal) are built from source.
-Their build dependencies are in `packages.txt`. `.config/ntw/init` starts
-dtty as `~/go/bin/dtty`.
-
-1. ntw. The login manager does not read `~/go/bin`, so ntw is installed
-   into `/usr/local/bin`, and its session file into
-   `/usr/share/wayland-sessions/`:
-
-   ```sh
-   git clone https://github.com/Shougo/ntw ~/work/ntw
-   cd ~/work/ntw
-   go build && go build ./cmd/ntwctl
-   sudo install -m 755 ntw ntwctl /usr/local/bin/
-   sudo install -m 644 contrib/ntw.desktop /usr/share/wayland-sessions/
-   ```
-
-   `~/.config/ntw` is already linked by `install.sh`.
-   To update: `git pull` and repeat the last three commands.
-
-2. libghostty-vt (once). dtty needs it, and it must be built with
-   Zig 0.17.x. Check `zig version`; if the `zig` package is another
-   version, use the 0.17.x tarball from https://ziglang.org/download/.
-
-   ```sh
-   git clone --depth 1 --branch vt-1.0.2 https://github.com/ghostty-org/ghostty ~/work/ghostty
-   cd ~/work/ghostty
-   zig build -Demit-lib-vt -Doptimize=ReleaseFast --prefix "$HOME/.local/libghostty-vt"
-   ```
-
-3. dtty. libghostty-vt is linked statically, so the variable is only
-   needed while building:
-
-   ```sh
-   PKG_CONFIG_PATH="$HOME/.local/libghostty-vt/lib/pkgconfig" \
-     go install github.com/Shougo/dtty/cmd/dtty@latest
-   ```
-
-   Run the same command to update.
-
-The exact versions (Zig, the libghostty-vt tag) follow the READMEs of
-ntw and dtty. Check them there if a build fails.
+These are set up by hand, after `install.sh` has run (so that emptty is
+installed and ntw is in `/usr/local/bin`).
 
 ### Login manager: emptty
 
