@@ -106,7 +106,19 @@ fallback session, with its config in `.config/sway`.
      - `git-prompt.zsh` (woefe/git-prompt.zsh)
      - `zsh-autosuggestions` (zsh-users/zsh-autosuggestions)
    - Already cloned plugins are updated with `git pull --ff-only`.
-6. **Go tools**
+6. **Default file manager**
+   - Makes luciole (noctalia-dev/luciole, from `packages.txt`) the handler
+     of `inode/directory` with
+     `xdg-mime default dev.noctalia.luciole.desktop inode/directory`
+     (written to `~/.config/mimeapps.list`). The luciole package does not
+     do this itself. `mimeapps.list` is not linked from this repository,
+     because applications add their own entries to it.
+   - Links luciole's `dev.noctalia.luciole.FileManager1.service` to
+     `~/.local/share/dbus-1/services/org.freedesktop.FileManager1.service`,
+     so "Show in folder" in browsers and other applications opens
+     luciole even if another file manager is installed.
+   - Skipped if `xdg-mime` or the luciole desktop file is missing.
+7. **Go tools**
    - Sets `GOAMD64` for this machine with `go env -w` (written to
      `~/.config/go/env`): `local` with Go 1.28 or later, otherwise the
      highest x86-64 level that `ld.so --help` reports as supported. It is
@@ -114,7 +126,7 @@ fallback session, with its config in `.config/sway`.
      machines with older CPUs.
    - Installs `ng` with `go install github.com/Shougo/ng/cmd/ng@latest`.
    - Skipped if `go` is not installed.
-7. **ntw and dtty** (skipped with `SKIP_BUILD=1`)
+8. **ntw and dtty** (skipped with `SKIP_BUILD=1`)
    - ntw: cloned into `~/work/ntw` (or `git pull --ff-only` if it is
      already there) and built with `go build`. `ntw` and `ntwctl` are
      copied to `/usr/local/bin`, `ntw.desktop` to

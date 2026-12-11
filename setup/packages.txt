@@ -43,10 +43,10 @@ pkgconf
 # --- Applications ---
 ghostty             # rescue session (cage + ghostty)
 foot
-thunar
-gvfs
+luciole             # default file manager (ntw mod+w); set by install.sh
+gvfs                # luciole: trash, mounts
 gvfs-smb
-tumbler
+xdg-utils           # xdg-mime (install.sh)
 yazi
 zathura
 

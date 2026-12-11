@@ -205,6 +205,3 @@ client.urgent    #274D01 #900000 #FFFFFF #900000
 # Enable mako
 # https://github.com/emersion/mako
 exec mako
-
-# Thunar daemon mode
-exec thunar --daemon

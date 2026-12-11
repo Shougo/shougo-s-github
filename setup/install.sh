@@ -198,7 +198,47 @@ zsh-autosuggestions https://github.com/zsh-users/zsh-autosuggestions
 EOF
 }
 
-# --- 6. Go tools ----------------------------------------------------------------
+# --- 6. Default file manager ----------------------------------------------------
+# luciole (packages.txt) opens directories (inode/directory in
+# ~/.config/mimeapps.list) and answers org.freedesktop.FileManager1 ("Show in
+# folder" in browsers and other applications). The luciole package selects
+# neither. mimeapps.list is changed with xdg-mime, not linked from this
+# repository, because applications write their own entries into it.
+FILE_MANAGER_DESKTOP="dev.noctalia.luciole.desktop"
+FILE_MANAGER_DBUS="dev.noctalia.luciole.FileManager1.service"
+
+set_file_manager() {
+  if ! command -v xdg-mime >/dev/null; then
+    warn "xdg-mime not found; skipping file manager"
+    return
+  fi
+  local data="${XDG_DATA_HOME:-$HOME/.local/share}" dir found=""
+  for dir in "$data" /usr/local/share /usr/share; do
+    if [ -f "$dir/applications/$FILE_MANAGER_DESKTOP" ]; then
+      found="$dir"
+      break
+    fi
+  done
+  if [ -z "$found" ]; then
+    warn "$FILE_MANAGER_DESKTOP not found; skipping file manager"
+    return
+  fi
+
+  local mime=inode/directory
+  if [ "$(xdg-mime query default "$mime")" != "$FILE_MANAGER_DESKTOP" ]; then
+    xdg-mime default "$FILE_MANAGER_DESKTOP" "$mime"
+    log "Default file manager: $FILE_MANAGER_DESKTOP"
+  fi
+
+  # A file in ~/.local/share/dbus-1/services takes precedence over the
+  # services of other file managers in the system directories.
+  local svc="$found/dbus-1/services/$FILE_MANAGER_DBUS"
+  if [ -f "$svc" ]; then
+    link "$svc" "$data/dbus-1/services/org.freedesktop.FileManager1.service"
+  fi
+}
+
+# --- 7. Go tools ----------------------------------------------------------------
 # Print the GOAMD64 value for this machine: "local" (Go 1.28 and later pick
 # the highest level of the CPU themselves), or else the highest x86-64 level
 # that ld.so reports as supported. Prints nothing if it cannot be detected.
@@ -240,7 +280,7 @@ install_go_tools() {
   go install github.com/Shougo/ng/cmd/ng@latest
 }
 
-# --- 7. ntw and dtty ------------------------------------------------------------
+# --- 8. ntw and dtty ------------------------------------------------------------
 # Both are built from source. ntw is installed into /usr/local/bin and its
 # session file into /usr/share/wayland-sessions, because the login manager
 # does not read ~/go/bin. dtty goes to ~/go/bin/dtty, the path that
@@ -324,6 +364,7 @@ main() {
   install_fonts
   link_dotfiles
   install_zsh_plugins
+  set_file_manager
   set_goamd64
   install_go_tools
   if [ "${SKIP_BUILD:-0}" != 1 ]; then
