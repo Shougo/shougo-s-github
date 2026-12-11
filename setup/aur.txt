@@ -4,5 +4,4 @@
 
 wl-mirror
 
-# Fonts referenced by vim/rc
-ttf-firge           # Firge
+# Firge (vim/rc guifont) is used only on Windows; not installed here.
