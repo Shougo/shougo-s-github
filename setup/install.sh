@@ -199,6 +199,41 @@ EOF
 }
 
 # --- 6. Go tools ----------------------------------------------------------------
+# Print the GOAMD64 value for this machine: "local" (Go 1.28 and later pick
+# the highest level of the CPU themselves), or else the highest x86-64 level
+# that ld.so reports as supported. Prints nothing if it cannot be detected.
+detect_goamd64() {
+  local minor ldso
+  [ "$(uname -m)" = x86_64 ] || return 0
+  minor="$(go env GOVERSION | sed -n 's/^go1\.\([0-9]*\).*/\1/p')"
+  if [ -n "$minor" ] && [ "$minor" -ge 28 ]; then
+    echo local
+    return
+  fi
+  for ldso in /lib64/ld-linux-x86-64.so.2 /lib/ld-linux-x86-64.so.2; do
+    [ -x "$ldso" ] || continue
+    "$ldso" --help 2>/dev/null |
+      sed -n 's/^ *x86-64-\(v[1-4]\) (supported.*/\1/p' | sort -r | head -n 1
+    return
+  done
+  return 0
+}
+
+# Build Go programs for this CPU. The value is written with "go env -w"
+# (~/.config/go/env), not in the shared shell files, because this
+# repository is also used on machines with older CPUs.
+set_goamd64() {
+  command -v go >/dev/null || return 0
+  local want have
+  want="$(detect_goamd64)"
+  [ -z "$want" ] && return
+  # Ignore GOAMD64 from the environment: only the go env file is changed.
+  have="$(env -u GOAMD64 go env GOAMD64)"
+  [ "$have" = "$want" ] && return
+  env -u GOAMD64 go env -w GOAMD64="$want"
+  log "GOAMD64: $have -> $want"
+}
+
 install_go_tools() {
   command -v go >/dev/null || { warn "go not found; skipping"; return; }
   log "Installing ng with go install"
@@ -299,6 +334,7 @@ main() {
   install_fonts
   link_dotfiles
   install_zsh_plugins
+  set_goamd64
   install_go_tools
   if [ "${SKIP_BUILD:-0}" != 1 ]; then
     build_ntw
