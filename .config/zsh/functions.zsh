@@ -40,6 +40,3 @@ ssh() {
       command ssh "$@" ;;
   esac
 }
-
-# Surf browser
-surf() { env -u WAYLAND_DISPLAY GDK_BACKEND=x11 surf "$@" }

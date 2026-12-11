@@ -82,10 +82,12 @@ c bind mod+Print spawn \
 #c bind mod+Next spawn \
 #    'pkill -INT -x wf-recorder || wf-recorder -g "$(slurp)" -f ~/Videos/rec-$(date +%Y%m%d-%H%M%S).mp4'
 
-# Window rules, like sway's for_window and assign. They are cleared and
-# set again on every reload. From the sway config: windows with neither
-# app_id nor title (splash screens, helpers) float.
+# Window rules, like sway's for_window and assign.
+# Windows with neither app_id nor title (splash screens, helpers) float.
 c rule app_id=^$ title=^$ floating
+# File choosers and other dialogs of xdg-desktop-portal-gtk: some apps
+# (Electron) do not give the portal their window as the parent.
+c rule app_id=^xdg-desktop-portal-gtk$ floating
 # c rule app_id=^firefox$ workspace 2
 # c workspace 2 name web
 
