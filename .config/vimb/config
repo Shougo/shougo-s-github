@@ -1,0 +1,74 @@
+# vimb configuration (~/.config/vimb/config)
+
+# Page opened when vimb starts without a URI.
+set home-page=https://fanglingsu.github.io/vimb/man.html
+
+# Default download directory.
+set download-path=/home/shougo/Downloads
+
+# Command used to edit form fields in an external editor ('%s' is the file).
+set editor-command=dtty -e nvim %s
+
+# Hide the input box when it is empty.
+set input-autohide=true
+
+# English spell checking (needs a hunspell dictionary such as hunspell-en_us).
+set spell-checking=true
+set spell-checking-languages=en
+
+# WebGL is not needed for light browsing; use Firefox for heavy pages.
+set webgl=false
+
+# Highlight matches while typing a search.
+set incsearch=true
+
+# Font family for monospace content (see `fc-list : family`).
+set monospace-font=monospace
+
+# Font sizes for page content.
+set font-size=20
+set monospace-font-size=16
+set minimum-font-size=12
+
+# Font sizes for UI content.
+set status-css=status-css=color:#fff;background-color:#000;font:bold 12pt monospace;
+set input-css=background-color:#fff;color:#000;font:12pt monospace;
+set completion-css=color:#fff;background-color:#656565;font:12pt monospace;
+
+# Full-content zoom level in percent (scales images and layout too).
+set default-zoom=110
+
+# Search shortcuts, e.g. `:open g word`.
+shortcut-add duck=https://duckduckgo.com/?q=$0
+shortcut-add g=https://www.google.com/search?q=$0
+shortcut-add gh=https://github.com/search?q=$0&type=repositories
+shortcut-add aw=https://wiki.archlinux.org/index.php?search=$0
+shortcut-default duck
+
+# Zoom keys common to other applications.
+nmap + zI
+nmap - zO
+nmap = zz
+
+# Reject third-party cookies.
+set cookie-accept=origin
+
+# Tell pages that a dark color scheme is preferred.
+set dark-mode=on
+
+# Do not load pages with invalid TLS certificates.
+set strict-ssl=on
+
+# Keys used for hint labels (home row).
+set hint-keys=asdfghjkl;
+
+# Always deny geolocation and notifications; no autoplay.
+set geolocation=never
+set notification=never
+set media-playback-requires-user-gesture=on
+
+# Enable site-specific compatibility quirks.
+set site-specific-quirks=on
+
+# `;x` opens the hinted link in mpv.
+set x-hint-command=:sh! mpv <C-R>; <CR>
