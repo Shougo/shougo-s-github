@@ -314,16 +314,6 @@ build_dtty() {
     warn "Failed to build dtty"
 }
 
-# --- 8. Login shell -------------------------------------------------------------
-set_login_shell() {
-  local zsh_path
-  zsh_path="$(command -v zsh || true)"
-  [ -z "$zsh_path" ] && return
-  [ "$(getent passwd "$USER" | cut -d: -f7)" = "$zsh_path" ] && return
-  warn "Login shell is still $(getent passwd "$USER" | cut -d: -f7)."
-  warn "To switch to zsh: chsh -s $zsh_path"
-}
-
 main() {
   if [ "${SKIP_PACKAGES:-0}" != 1 ]; then
     install_packages
@@ -340,7 +330,6 @@ main() {
     build_ntw
     build_dtty
   fi
-  set_login_shell
   log "Done"
 }
 

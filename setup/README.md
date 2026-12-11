@@ -107,6 +107,11 @@ fallback session, with its config in `.config/sway`.
      - `zsh-autosuggestions` (zsh-users/zsh-autosuggestions)
    - Already cloned plugins are updated with `git pull --ff-only`.
 6. **Go tools**
+   - Sets `GOAMD64` for this machine with `go env -w` (written to
+     `~/.config/go/env`): `local` with Go 1.28 or later, otherwise the
+     highest x86-64 level that `ld.so --help` reports as supported. It is
+     not set in the shell files, because the same files are used on
+     machines with older CPUs.
    - Installs `ng` with `go install github.com/Shougo/ng/cmd/ng@latest`.
    - Skipped if `go` is not installed.
 7. **ntw and dtty** (skipped with `SKIP_BUILD=1`)
@@ -126,9 +131,6 @@ fallback session, with its config in `.config/sway`.
      libghostty-vt is linked statically, so `PKG_CONFIG_PATH` is set only
      while building.
    - Keep `ZIG_MINOR` and `GHOSTTY_VT_REF` in sync with the dtty README.
-8. **Login shell**
-   - Does not change the login shell. If it is not zsh, it prints the
-     `chsh` command to run.
 
 ## Maintenance
 
