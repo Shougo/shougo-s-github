@@ -50,6 +50,8 @@ func main() {
 	b.AddSource(rg.New(
 		rg.Params{
 			Args: []string{
+				"--hidden",
+				"--glob=!.git",
 				"--smart-case",
 				"--json",
 			},
