@@ -55,7 +55,19 @@ link() {
 # --- 1. Packages ----------------------------------------------------------------
 install_packages() {
   log "Installing packages with pacman"
-  read_list "$SETUP/packages.txt" | sudo pacman -S --needed --noconfirm -
+  # Packages that this distribution does not have yet (luciole on Manjaro)
+  # are skipped with a warning; otherwise pacman would install nothing.
+  # Groups such as base-devel are not in "pacman -Slq", so they are added.
+  local known want missing
+  known="$({ pacman -Slq; pacman -Sg | cut -d' ' -f1; } | sort -u)"
+  want="$(read_list "$SETUP/packages.txt" | sed 's/[[:space:]].*//' | sort -u)"
+  missing="$(comm -23 <(printf '%s\n' "$want") <(printf '%s\n' "$known"))"
+  if [ -n "$missing" ]; then
+    warn "Not in the pacman repositories; skipping:"
+    printf '%s\n' "$missing" | sed 's/^/   /' >&2
+  fi
+  comm -12 <(printf '%s\n' "$want") <(printf '%s\n' "$known") |
+    sudo pacman -S --needed --noconfirm -
 
   local aur
   aur="$(read_list "$SETUP/aur.txt")"

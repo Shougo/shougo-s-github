@@ -57,6 +57,10 @@ fallback session, with its config in `.config/sway`.
 1. **Packages**
    - Installs `packages.txt` with `sudo pacman -S --needed --noconfirm`.
      Installed packages are skipped.
+   - Packages that are not in the pacman repositories of this
+     distribution are skipped with a warning, so that one missing package
+     does not stop the others. For example, `luciole` is in Arch but not
+     yet in Manjaro; install `luciole-git` from the AUR there by hand.
    - Installs `aur.txt` with `paru` or `yay` if one of them exists.
      Otherwise it prints the package names and skips them.
 2. **System files** (`setup/root/`)
