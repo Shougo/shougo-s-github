@@ -14,3 +14,15 @@ settings.webview.enable_webgl = false
 
 -- Enable site-specific compatibility quirks.
 settings.webview.enable_site_specific_quirks = true
+
+-- Disable JavaScript by default; allow it per domain with noscript's keybindings.
+local noscript = require "noscript"
+noscript.enable_scripts = false
+
+-- Use the JavaScript-free HTML version of DuckDuckGo as the default search.
+settings.window.search_engines.ddg = "https://html.duckduckgo.com/html/?q=%s"
+settings.window.default_search_engine = "ddg"
+
+-- Remove follow (hint) bindings; they are unreliable with the current WebKitGTK.
+local modes = require "modes"
+modes.remove_binds("normal", { "f", "F" })

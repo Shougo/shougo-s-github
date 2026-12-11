@@ -27,12 +27,12 @@ set monospace-font=monospace
 # Font sizes for page content.
 set font-size=20
 set monospace-font-size=16
-set minimum-font-size=12
+set minimum-font-size=14
 
 # Font sizes for UI content.
-set status-css=color:#fff;background-color:#000;font:bold 12pt monospace;
-set input-css=background-color:#fff;color:#000;font:12pt monospace;
-set completion-css=color:#fff;background-color:#656565;font:12pt monospace;
+set status-css=color:#fff;background-color:#000;font:bold 16pt monospace;
+set input-css=background-color:#fff;color:#000;font:16pt monospace;
+set completion-css=color:#fff;background-color:#656565;font:16pt monospace;
 
 # Full-content zoom level in percent (scales images and layout too).
 set default-zoom=110
@@ -43,6 +43,10 @@ shortcut-add g=https://www.google.com/search?q=$0
 shortcut-add gh=https://github.com/search?q=$0&type=repositories
 shortcut-add aw=https://wiki.archlinux.org/index.php?search=$0
 shortcut-default duck
+
+# History
+nmap H <C-o>
+nmap L <C-i>
 
 # Zoom keys common to other applications.
 nmap + zI
@@ -70,7 +74,7 @@ set media-playback-requires-user-gesture=on
 set site-specific-quirks=on
 
 # `;x` opens the hinted link in mpv.
-set x-hint-command=:sh! mpv <C-R>; <CR>
+set x-hint-command=:sh! mpv <C-r>; <CR>
 
 # Enable JavaScript by default; toggle it manually when not needed.
 set scripts=on
