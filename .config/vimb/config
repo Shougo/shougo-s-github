@@ -71,3 +71,13 @@ set site-specific-quirks=on
 
 # `;x` opens the hinted link in mpv.
 set x-hint-command=:sh! mpv <C-R>; <CR>
+
+# Enable JavaScript by default; toggle it manually when not needed.
+set scripts=on
+set javascript-enable-markup=off
+
+# Show setting flags (including scripts) on the right of the status bar.
+set status-bar-show-settings=true
+
+# Toggle JavaScript, then reload the page with `r`.
+nmap ,j :set javascript-enable-markup!<CR>
