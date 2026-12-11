@@ -29,6 +29,7 @@ c bar status-command i3status-rs
 c bind mod+Return       spawn ~/go/bin/dtty
 
 c bind mod+q            close
+
 c bind mod+j            tab next
 c bind mod+k            tab prev
 c bind mod+Left         tab prev
@@ -65,6 +66,9 @@ c bind mod+Tab spawn rofi -i -show window
 
 # Start dmenu (a program launcher)
 c bind mod+d spawn wofi --show drun --allow-images
+
+# Start file manager
+c bind mod+w spawn luciole
 
 ## Screenshot
 # Take a screenshot with all output and save it into screenshots

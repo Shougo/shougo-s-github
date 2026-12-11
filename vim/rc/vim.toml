@@ -1,11 +1,4 @@
 [[plugins]]
-repo = 'mattn/vim-notification'
-hook_source = '''
-vim9script
-	echo 'hello ' .. 'shougo' .. ', how are you?'
-'''
-
-[[plugins]]
 repo = 'utubo/vim-zenmode'
 
 # NOTE: The default haskell syntax is not good.

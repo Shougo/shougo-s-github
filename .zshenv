@@ -13,13 +13,14 @@ export LC_CTYPE=en_US.UTF-8
 PATH_ENTRIES=(
   "$HOME/bin"
   "$HOME/.local/bin"
-  "$GOPATH/bin"
+  "${GOPATH:-$HOME/go}/bin"
   "$HOME/.cargo/bin"
   "$HOME/.deno/bin"
   "/usr/local/bin"
   "$PATH"
 )
 IFS=":" PATH="${PATH_ENTRIES[*]}" IFS=" "
+typeset -U path   # drop duplicate entries
 export PATH
 
 export XDG_CONFIG_HOME=$HOME/.config

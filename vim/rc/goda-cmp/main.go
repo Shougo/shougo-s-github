@@ -112,6 +112,9 @@ func main() {
 		Keymaps: map[string]map[string]string{
 			"input": {
 				"<C-g>": "kakuteiUndo",
+				"<C-f>": "pin",
+				"<C-b>": "demote",
+				"<C-x>": "purgeCandidate",
 			},
 			"henkan": {
 				"p": "pin",

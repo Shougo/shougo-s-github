@@ -58,6 +58,7 @@ inoremap <expr> <C-e>
       \ ? goda_cmp#map#insert_item(0)
       \ : '<End>'
 inoremap <expr> <C-l>  goda_cmp#map#manual_complete()
+inoremap <C-q>  <Cmd>call pum#map#cancel()<CR>
 
 cnoremap <expr> <Tab>
       \   goda_cmp#ui#inline#visible()
@@ -71,6 +72,7 @@ cnoremap <expr> <C-e>
       \ : pum#visible()
       \ ? '<Cmd>call pum#map#cancel()<CR>'
       \ : '<End>'
+cnoremap <C-q>  <Cmd>call pum#map#cancel()<CR>
 
 xnoremap <Tab>   "_R<Cmd>call goda_cmp#map#manual_complete()<CR>
 snoremap <Tab>   <C-o>"_di<Cmd>call goda_cmp#map#manual_complete()<CR>
