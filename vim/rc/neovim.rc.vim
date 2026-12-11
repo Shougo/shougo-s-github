@@ -40,6 +40,7 @@ let g:treesitter_filetypes = [
       \   'c',
       \   'python',
       \   'rust',
+      \   'toml',
       \   'typescript',
       \   'vim',
       \ ]
