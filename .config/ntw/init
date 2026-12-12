@@ -97,8 +97,11 @@ c rule app_id=^xdg-desktop-portal-gtk$ floating
 # c output HDMI-A-1 primary
 # Stop using the laptop screen while the lid is closed. Disabling the
 # last output in use is refused, so without a monitor nothing happens.
-# c bindswitch lid:on output eDP-1 disable
-# c bindswitch lid:off output eDP-1 enable
+c bindswitch lid:on output eDP-1 disable
+c bindswitch lid:off output eDP-1 enable
+# Mirror outputs
+c bind mod+p spawn \
+    'pkill -x wl-mirror || wl-mirror --fullscreen-output HDMI-A-1 eDP-1'
 
 c bind mod+Shift+c reload
 #c bind mod+Shift+e exit
