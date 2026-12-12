@@ -45,6 +45,8 @@ func main() {
 				"noSaveHistoryCommands": []string{"history"},
 				"userPrompt":            userPrompt,
 				"shellHistoryPath":      "~/.cache/goda-term-shell-history",
+				// The same as SAVEHIST of zsh (default: 500).
+				"shellHistoryMax": 10000,
 			},
 			"terminal": {
 				"command":       []string{"zsh"},
