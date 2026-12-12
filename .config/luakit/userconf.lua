@@ -3,6 +3,9 @@
 
 local settings = require "settings"
 
+local downloads = require "downloads"
+downloads.default_dir = os.getenv("HOME") .. "/Downloads"
+
 -- Font sizes for page content.
 settings.webview.default_font_size = 20
 settings.webview.default_monospace_font_size = 16
@@ -26,3 +29,9 @@ settings.window.default_search_engine = "ddg"
 -- Remove follow (hint) bindings; they are unreliable with the current WebKitGTK.
 local modes = require "modes"
 modes.remove_binds("normal", { "f", "F" })
+
+modes.remap_binds("normal", {
+    {"<C-n>", "gt", true},
+    {"<C-p>", "gT", true},
+})
+
