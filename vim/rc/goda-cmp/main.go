@@ -36,8 +36,8 @@ import (
 
 	"github.com/Shougo/goda-skk.vim/cmp/source/skk"
 
-	//"github.com/Shougo/goda-skk.vim/dictionary/karukan"
-	"github.com/Shougo/goda-skk.vim/dictionary/sweet"
+	"github.com/Shougo/goda-skk.vim/dictionary/karukan"
+	//"github.com/Shougo/goda-skk.vim/dictionary/sweet"
 	"github.com/Shougo/goda-skk.vim/engine"
 )
 
@@ -75,20 +75,24 @@ func main() {
 			),
 
 			// karukan
+			engine.Rerank(karukan.New(karukan.Params{
+				Model:    "zenz-v3.2-small",
+				OkuriAri: true,
+			}), 3),
+			engine.Fallback(engine.NoLearn(
+				karukan.New(karukan.Params{
+					Model:      "zenz-v3.2-small",
+					Candidates: 10,
+				})
+			)),
+
+			// sweet-ime
 			//	engine.Fallback(engine.NoLearn(
-			//		karukan.New(karukan.Params{
+			//		sweet.New(sweet.Params{
 			//			Candidates: 10,
 			//			OkuriAri:   false,
 			//		}),
 			//	)),
-
-			// sweet-ime
-			engine.Fallback(engine.NoLearn(
-				sweet.New(sweet.Params{
-					Candidates: 10,
-					OkuriAri:   false,
-				}),
-			)),
 		},
 
 		// No markers
@@ -99,9 +103,9 @@ func main() {
 		RegisterConvertResult: true,
 		MaxLearnLength:        10,
 
-		ConvertLog: "~/.cache/goda-skk-convert.log",
-		StudyFile:  "~/.cache/goda-skk-jisyo.study",
-		UserDictionary:      "~/.cache/goda-skk-jisyo",
+		ConvertLog:     "~/.cache/goda-skk-convert.log",
+		StudyFile:      "~/.cache/goda-skk-jisyo.study",
+		UserDictionary: "~/.cache/goda-skk-jisyo",
 
 		KanaTable: engine.RomTable.With(
 			engine.Rule{From: "jj", Func: "escape"},
@@ -159,7 +163,7 @@ func main() {
 		Filetypes:   []string{"go"},
 		RootMarkers: []string{"go.work", "go.mod", ".git"},
 	}))
-	b.AddSource(skk.New(p))      // skkeleton
+	b.AddSource(skk.New(p)) // skkeleton
 
 	b.AddFilter(matcherhead.New(matcherhead.Params{}))
 	b.AddFilter(matcherprefix.New(matcherprefix.Params{}))
