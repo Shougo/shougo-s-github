@@ -121,7 +121,7 @@ func configure(b *cmp.Builder) {
 		SourceParams: map[string]cmp.Params{
 			"skk": {
 				"showReading": true,
-				"okuri": true,
+				"okuri":       true,
 			},
 		},
 		PostFilters: []string{"sorterhead"},
@@ -151,11 +151,16 @@ func configure(b *cmp.Builder) {
 		"goda-term-shell",
 		"goda-term-terminal",
 	}, cmp.Config{
-		SpecialBufferCompletion: new(true),
+		Sources: []string{shellSource, "shellhistory", "around"},
 		SourceOptions: map[string]cmp.SourceOption{
 			"_": {KeywordPattern: `[0-9a-zA-Z_./#:-]*`},
 		},
-		Sources: []string{shellSource, "shellhistory", "around"},
+		SourceParams: map[string]cmp.Params{
+			"around": {
+				"subwordPattern": "[0-9a-zA-Z_-]+",
+			},
+		},
+		SpecialBufferCompletion: new(true),
 	})
 
 	// "#" in TypeScript identifiers.

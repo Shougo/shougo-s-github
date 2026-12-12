@@ -83,7 +83,7 @@ func main() {
 				karukan.New(karukan.Params{
 					Model:      "zenz-v3.2-small",
 					Candidates: 10,
-				})
+				}),
 			)),
 
 			// sweet-ime

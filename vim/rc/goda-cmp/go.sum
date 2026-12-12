@@ -1,5 +1,5 @@
-github.com/Shougo/goda-cmp-ext v0.2.0 h1:lzDTLXLgzld53WOYoG9tVc0iCT/dhXWugS8U5ZJU3FQ=
-github.com/Shougo/goda-cmp-ext v0.2.0/go.mod h1:lgJoeimojMLX3MQlqulF4upgf9kmmUw3iMnvtWIGRAI=
+github.com/Shougo/goda-cmp-ext v0.3.0 h1:Gw7s5WOHUTHfZpONq6fqnCvqgw+dDQrN2BhTMwIFt2s=
+github.com/Shougo/goda-cmp-ext v0.3.0/go.mod h1:607Uu8U1bAs4D2fUBnjAyxRtSDqiymWJtTsi9VvEb7w=
 github.com/Shougo/goda-cmp-ui-inline.vim v0.1.0 h1:hgQ4wGrzcUQ2qojnB9OQbDuCuJKhLa6A2zz/GKI3GnY=
 github.com/Shougo/goda-cmp-ui-inline.vim v0.1.0/go.mod h1:Fro0kJW/R8nYk3WTv8i7cJ7S+AcO0ZaPY+7/Rbs2rCM=
 github.com/Shougo/goda-cmp-ui-native.vim v0.1.0 h1:TE8/8bAOoU0K/OT7p0g9CFBbIKVhzc8kGDZG8ufxYvE=
@@ -8,8 +8,8 @@ github.com/Shougo/goda-cmp-ui-pum.vim v0.1.0 h1:LjHdZYkyK+60KuZQVQTyv/6ALNVeGv4N
 github.com/Shougo/goda-cmp-ui-pum.vim v0.1.0/go.mod h1:wtp0SCCOE43P6wB1HYrSFvkvjFZF25m5DRqBMVS07Ns=
 github.com/Shougo/goda-cmp.vim v0.10.5 h1:Vb7CWp+3F+JbRsRdEfwSLY1CU9mO7t+MNVbm3VDv3Ns=
 github.com/Shougo/goda-cmp.vim v0.10.5/go.mod h1:IgCJqFqO/9i7fwz+Y9CUu4PM+n9eeXNO5sGjUTPdQ1k=
-github.com/Shougo/goda-skk.vim v0.28.0 h1:osQNAEkgL/peL2vq/AwFMkq4tPjuDQr9l19P52WUCrM=
-github.com/Shougo/goda-skk.vim v0.28.0/go.mod h1:ej9r5Jcz/1gLIvWG75ugOuwYR7ZBJEZd7AYI1TH4dTU=
+github.com/Shougo/goda-skk.vim v0.29.0 h1:w1HaCBXjGRrCyoKWGIKYFiklGIYvI1NEO22Bd/dDpd0=
+github.com/Shougo/goda-skk.vim v0.29.0/go.mod h1:ej9r5Jcz/1gLIvWG75ugOuwYR7ZBJEZd7AYI1TH4dTU=
 github.com/Shougo/goda.vim v0.18.1 h1:Rj6XuEofrDzgy43n9AzfGCXvl4b1RLKenXfRjvKMakI=
 github.com/Shougo/goda.vim v0.18.1/go.mod h1:ohGPksso9XrqpdVRLS3TzoUtz2x3yMT8x+x+MnMpbM8=
 golang.org/x/text v0.45.0 h1:cld7bVBlRl50y3P0xk8sJHwwJGrV9w1Nl2dBJV9SHvs=
