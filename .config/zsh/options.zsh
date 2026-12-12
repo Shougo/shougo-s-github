@@ -73,17 +73,6 @@ setopt hash_cmds                  # Hash command paths
 unsetopt promptcr                 # Don't print carriage return before prompt
 
 # ============================================================================
-# History Configuration
-# ============================================================================
-
-HISTFILE=$HOME/.zsh-history
-HISTSIZE=3000
-SAVEHIST=8000
-
-# Commands to exclude from history
-export HISTORY_IGNORE="(cd|pwd|ls|la|ll|rm|mv|shutdown|exit|rmdir)"
-
-# ============================================================================
 # Modules & Extensions
 # ============================================================================
 
