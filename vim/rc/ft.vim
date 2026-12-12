@@ -51,7 +51,7 @@ function! s:run(cmd, lines) abort
 endfunction
 
 function! s:goimports() abort
-  if !'goimports'->executable()
+  if !'gofmt'->executable()
     return
   endif
 
@@ -62,9 +62,13 @@ function! s:goimports() abort
   let out = s:run(['gofmt', '-s'], lines)
   if out is v:null | return | endif
 
-  let out = s:run(
-        \ ['goimports', '-srcdir', '%:p'->expand()->shellescape()], out)
-  if out is v:null || out ==# lines | return | endif
+  " Without goimports (not in $PATH), still format with gofmt.
+  if 'goimports'->executable()
+    " NOTE: The arguments are a list, so the path must not be shell-escaped.
+    let out = s:run(['goimports', '-srcdir', '%:p'->expand()], out)
+    if out is v:null | return | endif
+  endif
+  if out ==# lines | return | endif
 
   let view = winsaveview()
   call setline(1, out->split("\n"))
