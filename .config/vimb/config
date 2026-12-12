@@ -48,6 +48,10 @@ shortcut-default duck
 nmap H <C-o>
 nmap L <C-i>
 
+# Tab
+nmap <C-n> gt
+nmap <C-p> gT
+
 # Zoom keys common to other applications.
 nmap + zI
 nmap - zO
