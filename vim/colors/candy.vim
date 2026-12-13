@@ -57,6 +57,7 @@ highlight DiffText      gui=NONE guibg=#802860 guifg=#ff78f0
 " Cursor
 highlight Cursor        gui=NONE guibg=#a0a0a0 guifg=bg
 highlight CmdlineCursor gui=NONE guibg=#a0a0a0 guifg=bg
+highlight TermCursor    gui=NONE guibg=#a0a0a0 guifg=bg
 highlight lCursor       gui=NONE guibg=#80403f guifg=fg
 highlight MCursor       gui=NONE guibg=#404040 guifg=fg
 highlight CursorIM      gui=NONE guibg=#bb00aa guifg=fg
