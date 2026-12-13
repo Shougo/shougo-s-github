@@ -11,9 +11,6 @@ repo = 'Shougo/goda-cmp.vim'
 on_event = ['InsertEnter', 'CmdlineEnter']
 on_source = 'goda-term.vim'
 hooks_file = '$BASE_DIR/goda-cmp.vim'
-hook_post_update = '''
-  call goda_cmp#build()
-'''
 
 [[plugins]]
 repo = 'Shougo/goda-cmp-ui-inline.vim'
@@ -36,9 +33,6 @@ hooks_file = '$BASE_DIR/goda-skk.vim'
 [[plugins]]
 repo = 'Shougo/goda-fi.vim'
 hooks_file = '$BASE_DIR/goda-fi.vim'
-hook_post_update = '''
-  call goda_fi#build()
-'''
 
 [[plugins]]
 repo = 'Shougo/goda-fi-ui-ff.vim'
@@ -51,9 +45,6 @@ on_source = 'goda-fi.vim'
 [[plugins]]
 repo = 'Shougo/goda-term.vim'
 hooks_file = '$BASE_DIR/goda-term.vim'
-hook_post_update = '''
-  call goda_term#build()
-'''
 
 [[plugins]]
 repo = 'Shougo/goda-term-ui-shell.vim'
@@ -78,6 +69,3 @@ hooks_file = '$BASE_DIR/goda-rogue.vim'
 [[plugins]]
 repo = 'raa0121/goda-preview.vim'
 on_ft = ['markdown', 'rst']
-hook_post_update = '''
-  GodaPreviewBuild
-'''
