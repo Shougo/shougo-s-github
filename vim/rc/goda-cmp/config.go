@@ -114,7 +114,7 @@ func configure(b *cmp.Builder) {
 				Mark:                  "skk",
 				Matchers:              []string{},
 				Sorters:               []string{},
-				MaxAutoCompleteLength: new(6),
+				MaxAutoCompleteLength: new(20),
 			},
 			"vim": {Mark: "vim", IsVolatile: new(true)},
 		},
