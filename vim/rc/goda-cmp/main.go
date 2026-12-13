@@ -95,7 +95,9 @@ func main() {
 			),
 			engine.Fallback(engine.NoLearn(
 				sweet.New(sweet.Params{
-					Candidates: 10}),
+					Candidates:     10,
+					CompleteLength: 3,
+				}),
 			)),
 		},
 
