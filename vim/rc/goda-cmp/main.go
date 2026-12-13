@@ -36,8 +36,8 @@ import (
 
 	"github.com/Shougo/goda-skk.vim/cmp/source/skk"
 
-	"github.com/Shougo/goda-skk.vim/dictionary/karukan"
-	//"github.com/Shougo/goda-skk.vim/dictionary/sweet"
+	//"github.com/Shougo/goda-skk.vim/dictionary/karukan"
+	"github.com/Shougo/goda-skk.vim/dictionary/sweet"
 	"github.com/Shougo/goda-skk.vim/engine"
 )
 
@@ -75,24 +75,28 @@ func main() {
 			),
 
 			// karukan
-			engine.Rerank(karukan.New(karukan.Params{
-				Model:    "zenz-v3.2-small",
-				OkuriAri: true,
-			}), 3),
-			engine.Fallback(engine.NoLearn(
-				karukan.New(karukan.Params{
-					Model:      "zenz-v3.2-small",
-					Candidates: 10,
-				}),
-			)),
+			//engine.Rerank(karukan.New(karukan.Params{
+			//	Model:    "zenz-v3.2-small",
+			//	OkuriAri: true,
+			//}), 3),
+			//engine.Fallback(engine.NoLearn(
+			//	karukan.New(karukan.Params{
+			//		Model:      "zenz-v3.2-small",
+			//		Candidates: 10,
+			//	}),
+			//)),
 
 			// sweet-ime
-			//	engine.Fallback(engine.NoLearn(
-			//		sweet.New(sweet.Params{
-			//			Candidates: 10,
-			//			OkuriAri:   false,
-			//		}),
-			//	)),
+			engine.Rerank(
+				sweet.New(sweet.Params{
+					OkuriAri: true,
+				}),
+				3,
+			),
+			engine.Fallback(engine.NoLearn(
+				sweet.New(sweet.Params{
+					Candidates: 10}),
+			)),
 		},
 
 		// No markers
