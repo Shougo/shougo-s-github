@@ -18,13 +18,22 @@ if [ -z "$GUISE_ADDRESS" ]; then
   fi
 fi
 
-if locale -a | grep -q en_US.utf8; then
-  export LANG=en_US.UTF-8
-elif locale -a | grep -q C.UTF-8; then
-  export LANG=C.UTF-8
-else
+# Use the first UTF-8 locale that is installed.  Try each one in a local
+# LC_ALL and read the codeset with zsh/langinfo instead of running
+# "locale -a", which forks two processes on every startup.
+zmodload zsh/langinfo
+() {
+  local LC_ALL lang
+  for lang in en_US.UTF-8 C.UTF-8; do
+    LC_ALL=C          # reset first: a failed setlocale keeps the old locale
+    LC_ALL=$lang
+    if [[ $langinfo[CODESET] == UTF-8 ]]; then
+      export LANG=$lang
+      return
+    fi
+  done
   export LANG=C
-fi
+}
 
 umask 022
 
