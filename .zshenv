@@ -19,7 +19,9 @@ PATH_ENTRIES=(
   "/usr/local/bin"
   "$PATH"
 )
-IFS=":" PATH="${PATH_ENTRIES[*]}" IFS=" "
+# Join with ":" without touching IFS.  IFS=" " broke compdump: the
+# autoload line in .zcompdump became empty and printed every function.
+PATH="${(j.:.)PATH_ENTRIES}"
 typeset -U path   # drop duplicate entries
 export PATH
 
