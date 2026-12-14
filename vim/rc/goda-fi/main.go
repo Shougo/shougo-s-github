@@ -193,7 +193,9 @@ func main() {
 					"matcherfiles",
 				},
 			},
-			"term_shell_history": {DefaultAction: "execute"},
+			"term_shell_history": {
+				DefaultAction: "execute",
+			},
 		},
 		KindOptions: map[string]fi.KindOptions{
 			"file":     {DefaultAction: "open"},
@@ -216,8 +218,15 @@ func main() {
 			"undo":         {Quit: new(false)},
 		},
 
+		SourceParams: map[string]fi.Params{
+			"register": {
+				"ClipboardHistory": 100,
+			},
+		},
 		ActionParams: map[string]fi.Params{
-			"tabopen": {"command": "tabedit"},
+			"tabopen": {
+				"command": "tabedit",
+			},
 		},
 	})
 
