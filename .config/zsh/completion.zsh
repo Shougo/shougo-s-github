@@ -34,6 +34,15 @@ compinit -C 2>/dev/null || compinit 2>/dev/null || {
   echo "Warning: compinit initialization failed" >&2
 }
 
+# Compile the dump.  compinit sources it, and "source" reads the .zwc
+# instead when it is newer, which is several times faster.
+() {
+  local dump="${ZDOTDIR:-$HOME}/.zcompdump"
+  if [[ -f $dump && ( ! -f $dump.zwc || $dump -nt $dump.zwc ) ]]; then
+    zcompile -- "$dump" 2>/dev/null
+  fi
+}
+
 zstyle ':completion:*' group-name ''
 zstyle ':completion:*:messages' format '%d'
 zstyle ':completion:*:descriptions' format '%d'
