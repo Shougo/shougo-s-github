@@ -49,8 +49,9 @@ func main() {
 				"shellHistoryMax": 10000,
 			},
 			"terminal": {
-				"command":       []string{"zsh"},
-				"promptPattern": prompt,
+				"command":          []string{"zsh"},
+				"promptPattern":    prompt,
+				"shellIntegration": true,
 			},
 		},
 	})

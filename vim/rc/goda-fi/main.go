@@ -220,7 +220,7 @@ func main() {
 
 		SourceParams: map[string]fi.Params{
 			"register": {
-				"ClipboardHistory": 100,
+				"clipboardHistory": 100,
 			},
 		},
 		ActionParams: map[string]fi.Params{

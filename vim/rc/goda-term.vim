@@ -332,6 +332,19 @@ augroup goda-term-ui-terminal
   autocmd! * <buffer>
   autocmd DirChanged <buffer> call GodaTermDirChanged()
 augroup END
+
+tnoremap <buffer><expr> <Esc>
+      \ goda_term#ui#terminal#command_line#escape()
+for key in ['i', 'a', 'I', 'A']
+  execute 'nnoremap <buffer>' key
+        \ '<Cmd>call goda_term#ui#terminal#command_line#insert('
+        \ .. string(key) .. ')<CR>'
+endfor
+for key in ['c', 'd', 'x', 'X', 's', 'S', 'C', 'D', 'r', 'p', 'P', '~']
+  execute 'nnoremap <buffer>' key
+        \ '<Cmd>call goda_term#ui#terminal#command_line#edit('
+        \ .. string(key) .. ')<CR>'
+endfor
 " }}}
 
 " goda-term-shell {{{
