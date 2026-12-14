@@ -191,24 +191,15 @@ link_dotfiles() {
 
 # --- 5. zsh plugins -------------------------------------------------------------
 install_zsh_plugins() {
+  # The list lives in .config/zsh/plugin-manager.zsh (ZSH_PLUGINS).
   log "Fetching zsh plugins into ~/.zsh"
-  local dir="$HOME/.zsh"
-  mkdir -p "$dir"
-
-  local name url
-  while read -r name url; do
-    if [ -d "$dir/$name/.git" ]; then
-      git -C "$dir/$name" pull --ff-only --quiet
-    else
-      git clone --depth 1 --quiet "$url" "$dir/$name"
-      log "Fetched: $name"
-    fi
-  done <<'EOF'
-fast-syntax-highlighting https://github.com/zdharma-continuum/fast-syntax-highlighting
-git-prompt.zsh https://github.com/woefe/git-prompt.zsh
-zsh-autosuggestions https://github.com/zsh-users/zsh-autosuggestions
-zsh-completions https://github.com/zsh-users/zsh-completions
-EOF
+  if ! command -v zsh >/dev/null; then
+    log "zsh not found; skipping zsh plugins"
+    return 0
+  fi
+  mkdir -p "$HOME/.zsh"
+  PLUGIN_DIR="$HOME/.zsh" zsh -fc \
+    'source "$1" && zsh_plugin_update' zsh "$REPO/.config/zsh/plugin-manager.zsh"
 }
 
 # --- 6. Default file manager ----------------------------------------------------

@@ -2,7 +2,7 @@
 # Zsh Plugin Manager
 # ============================================================================
 
-# Ensure PLUGIN_DIR is available (exported from init.zsh)
+# Ensure PLUGIN_DIR is available (set in init.zsh)
 : "${PLUGIN_DIR:=$HOME/.zsh}"
 
 # ============================================================================
@@ -77,17 +77,5 @@ fi
 # Plugin Management Notes
 # ============================================================================
 
-# Manual installation:
-#   git clone https://github.com/zsh-users/zsh-autosuggestions \
-#     ~/.zsh/zsh-autosuggestions
-#   git clone https://github.com/zdharma-continuum/fast-syntax-highlighting \
-#     ~/.zsh/fast-syntax-highlighting
-#   git clone https://github.com/woefe/git-prompt.zsh \
-#     ~/.zsh/git-prompt.zsh
-#   git clone https://github.com/zsh-users/zsh-completions \
-#     ~/.zsh/zsh-completions    # added to fpath in completion.zsh
-#
-# Update plugins:
-#   for plugin in ~/.zsh/*/; do
-#     (cd "$plugin" && git pull)
-#   done
+# The plugins are listed in plugin-manager.zsh (ZSH_PLUGINS).  Missing ones
+# are cloned when zsh starts.  Update them with zsh_plugin_update.

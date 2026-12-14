@@ -8,7 +8,7 @@ if type compaudit >/dev/null 2>&1; then
   fi
 fi
 
-# zsh-completions (cloned into $PLUGIN_DIR by setup/install.sh).
+# zsh-completions (cloned into $PLUGIN_DIR by plugin-manager.zsh).
 # Added before compinit so that its functions are in the dump.
 if [[ -d ${PLUGIN_DIR:-$HOME/.zsh}/zsh-completions/src ]]; then
   fpath=("${PLUGIN_DIR:-$HOME/.zsh}/zsh-completions/src" $fpath)

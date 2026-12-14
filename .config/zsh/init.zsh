@@ -12,7 +12,7 @@ PLUGIN_DIR="${HOME}/.zsh"   # keep external plugins here
 #setopt xtrace prompt_subst
 
 for f in \
-    env completion plugins options history aliases \
+    env plugin-manager completion plugins options history aliases \
     keybinds functions colors prompt others compile local \
     ; do
   [ -f "${XDG_ZSH}/${f}.zsh" ] && source "${XDG_ZSH}/${f}.zsh"

@@ -105,13 +105,15 @@ fallback session, with its config in `.config/sway`.
      Existing links that already point to the same place are left
      untouched.
 5. **zsh plugins**
-   - Clones the plugins loaded by `.config/zsh/plugins.zsh` and
-     `.config/zsh/completion.zsh` into `~/.zsh/`:
+   - Runs `zsh_plugin_update` from `.config/zsh/plugin-manager.zsh`,
+     which clones the plugins in `ZSH_PLUGINS` into `~/.zsh/`:
      - `fast-syntax-highlighting` (zdharma-continuum/fast-syntax-highlighting)
      - `git-prompt.zsh` (woefe/git-prompt.zsh)
      - `zsh-autosuggestions` (zsh-users/zsh-autosuggestions)
      - `zsh-completions` (zsh-users/zsh-completions; added to `fpath`)
    - Already cloned plugins are updated with `git pull --ff-only`.
+   - zsh also clones missing plugins when it starts, so a machine
+     without this script (e.g. Ubuntu) gets them too.
 6. **Default file manager**
    - Makes luciole (noctalia-dev/luciole, from `packages.txt`) the handler
      of `inode/directory` with
@@ -158,8 +160,8 @@ fallback session, with its config in `.config/sway`.
   it from `aur.txt` to `packages.txt`.
 - When adding a system file, put it under `setup/root/` at its target
   path (for example `setup/root/etc/foo.conf` for `/etc/foo.conf`).
-- When adding a zsh plugin to `.config/zsh/plugins.zsh`, add the same
-  plugin to the list in `install_zsh_plugins` in `install.sh`.
+- When adding a zsh plugin, add it to `ZSH_PLUGINS` in
+  `.config/zsh/plugin-manager.zsh` and load it in `.config/zsh/plugins.zsh`.
 - If the lists drift too far from the actual configuration, regenerate
   them from the current contents of this repository (for example the
   `spawn` lines in `.config/ntw/init` and the `exec` lines in
