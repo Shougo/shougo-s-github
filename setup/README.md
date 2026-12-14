@@ -105,10 +105,12 @@ fallback session, with its config in `.config/sway`.
      Existing links that already point to the same place are left
      untouched.
 5. **zsh plugins**
-   - Clones the plugins loaded by `.config/zsh/plugins.zsh` into `~/.zsh/`:
+   - Clones the plugins loaded by `.config/zsh/plugins.zsh` and
+     `.config/zsh/completion.zsh` into `~/.zsh/`:
      - `fast-syntax-highlighting` (zdharma-continuum/fast-syntax-highlighting)
      - `git-prompt.zsh` (woefe/git-prompt.zsh)
      - `zsh-autosuggestions` (zsh-users/zsh-autosuggestions)
+     - `zsh-completions` (zsh-users/zsh-completions; added to `fpath`)
    - Already cloned plugins are updated with `git pull --ff-only`.
 6. **Default file manager**
    - Makes luciole (noctalia-dev/luciole, from `packages.txt`) the handler

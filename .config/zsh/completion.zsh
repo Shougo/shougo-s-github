@@ -8,6 +8,12 @@ if type compaudit >/dev/null 2>&1; then
   fi
 fi
 
+# zsh-completions (cloned into $PLUGIN_DIR by setup/install.sh).
+# Added before compinit so that its functions are in the dump.
+if [[ -d ${PLUGIN_DIR:-$HOME/.zsh}/zsh-completions/src ]]; then
+  fpath=("${PLUGIN_DIR:-$HOME/.zsh}/zsh-completions/src" $fpath)
+fi
+
 # compinit -C reuses the dump without looking for new completion
 # functions.  Remove the dump when a directory in $fpath is newer than it
 # (e.g. a package added files to /usr/share/zsh/site-functions), so that

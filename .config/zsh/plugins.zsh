@@ -84,6 +84,8 @@ fi
 #     ~/.zsh/fast-syntax-highlighting
 #   git clone https://github.com/woefe/git-prompt.zsh \
 #     ~/.zsh/git-prompt.zsh
+#   git clone https://github.com/zsh-users/zsh-completions \
+#     ~/.zsh/zsh-completions    # added to fpath in completion.zsh
 #
 # Update plugins:
 #   for plugin in ~/.zsh/*/; do

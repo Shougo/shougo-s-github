@@ -5,7 +5,6 @@
 base-devel
 git
 zsh
-zsh-completions     # extra completion functions (/usr/share/zsh/site-functions)
 vim
 neovim
 deno

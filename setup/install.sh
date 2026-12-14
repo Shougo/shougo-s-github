@@ -207,6 +207,7 @@ install_zsh_plugins() {
 fast-syntax-highlighting https://github.com/zdharma-continuum/fast-syntax-highlighting
 git-prompt.zsh https://github.com/woefe/git-prompt.zsh
 zsh-autosuggestions https://github.com/zsh-users/zsh-autosuggestions
+zsh-completions https://github.com/zsh-users/zsh-completions
 EOF
 }
 
