@@ -8,6 +8,21 @@ if type compaudit >/dev/null 2>&1; then
   fi
 fi
 
+# compinit -C reuses the dump without looking for new completion
+# functions.  Remove the dump when a directory in $fpath is newer than it
+# (e.g. a package added files to /usr/share/zsh/site-functions), so that
+# compinit -C rebuilds it.
+() {
+  local dump="${ZDOTDIR:-$HOME}/.zcompdump" dir
+  [[ -f $dump ]] || return 0
+  for dir in $fpath; do
+    if [[ $dir -nt $dump ]]; then
+      rm -f -- "$dump" "$dump.zwc"
+      return 0
+    fi
+  done
+}
+
 autoload -Uz compinit
 compinit -C 2>/dev/null || compinit 2>/dev/null || {
   echo "Warning: compinit initialization failed" >&2
