@@ -6,15 +6,24 @@ on_ft = 'help'
 external_commands = 'tree-sitter'
 hook_post_update = 'TSUpdate'
 lua_source = '''
-  -- Install parsers
-  require'nvim-treesitter'.install {
+  -- Install the missing parsers: install() loads the parser list and
+  -- the installer, which takes time on every startup.
+  -- The installed ones are updated by TSUpdate (hook_post_update).
+  -- NOTE: Neovim has its own parsers (c): look in the install directory.
+  local parser_dir = require'nvim-treesitter.config'.get_install_dir('parser')
+  local missing = vim.tbl_filter(function(lang)
+    return not vim.uv.fs_stat(vim.fs.joinpath(parser_dir, lang .. '.so'))
+  end, {
     'c',
     'javascript',
     'rust',
     'python',
     'toml',
     'typescript',
-  }
+  })
+  if #missing > 0 then
+    require'nvim-treesitter'.install(missing)
+  end
 
   -- Enable highlight
   vim.api.nvim_create_autocmd('FileType', {
