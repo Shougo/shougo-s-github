@@ -26,6 +26,9 @@ GHOSTTY_VT_REF="${GHOSTTY_VT_REF:-vt-1.0.2}"
 GHOSTTY_VT_PREFIX="$HOME/.local/libghostty-vt"
 NTW_SRC="${NTW_SRC:-$HOME/work/ntw}"
 
+# VT that runs kmscon instead of getty.
+KMSCON_TTY="tty5"
+
 log() { printf '\033[1;34m==>\033[0m %s\n' "$*"; }
 warn() { printf '\033[1;33m!!\033[0m %s\n' "$*" >&2; }
 
@@ -106,24 +109,38 @@ install_system_files() {
     changed=1
   done < <(find "$SETUP/root" -type f -print0 | sort -z)
 
-  # Enable the VT palette service on a real system only.
+  # Enable the services on a real system only.
   if [ -z "$DESTDIR" ]; then
     [ "$changed" = 1 ] && $SUDO systemctl daemon-reload
     $SUDO systemctl enable --quiet vt-colors.service
+    # kmscon (packages.txt) on TTY 5, configured by /etc/kmscon/kmscon.conf.
+    if systemctl cat kmsconvt@.service >/dev/null 2>&1; then
+      $SUDO systemctl enable --quiet "kmsconvt@$KMSCON_TTY.service"
+    else
+      warn "kmsconvt@.service not found (install kmscon); skipping"
+    fi
   fi
 }
 
 # --- 3. Generated fonts ---------------------------------------------------------
 # Courier 10 Pitch ships as Type 1 (xorg-fonts-type1), which GTK4/Pango
 # cannot use. Convert it to OpenType as "Courier 10 Pitch OT".
+# The fonts are also copied to /usr/local/share/fonts, because kmscon runs
+# as root and does not read ~/.local/share/fonts.
+COURIER_OT_FILES=(Courier10PitchOT-{Roman,Bold,Italic,BoldItalic}.otf)
+
 install_fonts() {
+  generate_fonts
+  if [ "${SKIP_SYSTEM:-0}" != 1 ]; then
+    install_system_fonts
+  fi
+}
+
+generate_fonts() {
   local out="$HOME/.local/share/fonts"
-  local existing=(
-    "$out"/Courier10PitchOT-{Roman,Bold,Italic,BoldItalic}.otf
-  )
   local f missing=0
-  for f in "${existing[@]}"; do
-    [ -f "$f" ] || missing=1
+  for f in "${COURIER_OT_FILES[@]}"; do
+    [ -f "$out/$f" ] || missing=1
   done
   if [ "$missing" = 0 ]; then
     return
@@ -152,6 +169,22 @@ f.generate(sys.argv[2] + "/" + f.fontname + ".otf")
 ' "$src" "$out"
   done
   fc-cache -f "$out"
+}
+
+install_system_fonts() {
+  local src="$HOME/.local/share/fonts"
+  local dst="$DESTDIR/usr/local/share/fonts"
+  local f changed=0
+  for f in "${COURIER_OT_FILES[@]}"; do
+    [ -f "$src/$f" ] || continue
+    cmp -s "$src/$f" "$dst/$f" && continue
+    $SUDO install -D -m 644 "$src/$f" "$dst/$f"
+    log "Installed: /usr/local/share/fonts/$f"
+    changed=1
+  done
+  if [ "$changed" = 1 ] && [ -z "$DESTDIR" ]; then
+    $SUDO fc-cache -f /usr/local/share/fonts
+  fi
 }
 
 # --- 4. Dotfile links -----------------------------------------------------------

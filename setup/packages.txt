@@ -66,4 +66,5 @@ wdisplays
 # --- Login manager and VT ---
 emptty              # configured by hand; see README.md
 terminus-font
+kmscon              # TTY 5 (kmsconvt@tty5, enabled by install.sh)
 cage                # rescue session (cage + ghostty)

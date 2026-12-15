@@ -69,7 +69,9 @@ fallback session, with its config in `.config/sway`.
      read at boot when `$HOME` may not be available yet.
    - Identical files are skipped. A different existing file is copied to
      `<file>.bak.<timestamp>` first.
-   - Enables `vt-colors.service`.
+   - Enables `vt-colors.service`, and `kmsconvt@tty5.service` if kmscon is
+     installed (`KMSCON_TTY` in `install.sh`). kmscon then runs on TTY 5
+     (Ctrl+Alt+F5) instead of getty.
    - Current contents (console only):
 
      | File | Purpose |
@@ -78,6 +80,7 @@ fallback session, with its config in `.config/sway`.
      | `/usr/local/share/kbd/keymaps/personal.map` | US keymap with Caps Lock as Control |
      | `/etc/vtrgb` | Console color palette (same colors as ghostty) |
      | `/etc/systemd/system/vt-colors.service` | Applies `/etc/vtrgb` with `setvtrgb` at boot |
+     | `/etc/kmscon/kmscon.conf` | kmscon font (`Courier 10 Pitch OT`, Pango), palette, Caps Lock as Control |
 
    - For a dry run into a scratch directory:
      `DESTDIR=/tmp/root SUDO= SKIP_PACKAGES=1 ./setup/install.sh`
@@ -87,6 +90,10 @@ fallback session, with its config in `.config/sway`.
      `fontforge` to `~/.local/share/fonts/Courier10PitchOT-*.otf`
      (family name `Courier 10 Pitch OT`), then `fc-cache` is run.
    - Skipped if the four files already exist or `fontforge` is missing.
+   - The four files are also copied to `/usr/local/share/fonts` (then
+     `sudo fc-cache` is run), because kmscon runs as root and does not
+     read `~/.local/share/fonts`. Identical files are skipped; skipped
+     with `SKIP_SYSTEM=1`.
 4. **Dotfile links**
    - `.zshenv` is linked
      into `$HOME`.
