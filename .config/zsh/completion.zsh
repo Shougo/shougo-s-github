@@ -1,13 +1,5 @@
 # Safe compinit wrapper + zstyle
 
-# safer compaudit check
-if type compaudit >/dev/null 2>&1; then
-  insecure_dirs="$(compaudit 2>/dev/null)"
-  if [ -n "$insecure_dirs" ]; then
-    echo "compinit: insecure directories detected. Run: compaudit | xargs chmod g-w"
-  fi
-fi
-
 # zsh-completions (cloned into $PLUGIN_DIR by plugin-manager.zsh).
 # Added before compinit so that its functions are in the dump.
 if [[ -d ${PLUGIN_DIR:-$HOME/.zsh}/zsh-completions/src ]]; then
@@ -18,15 +10,27 @@ fi
 # functions.  Remove the dump when a directory in $fpath is newer than it
 # (e.g. a package added files to /usr/share/zsh/site-functions), so that
 # compinit -C rebuilds it.
+#
+# compinit -C also skips the security check of $fpath (compaudit), which
+# is slow.  Run it only when the dump is about to be rebuilt, which is
+# when new completion functions would be read.
 () {
   local dump="${ZDOTDIR:-$HOME}/.zcompdump" dir
-  [[ -f $dump ]] || return 0
-  for dir in $fpath; do
-    if [[ $dir -nt $dump ]]; then
-      rm -f -- "$dump" "$dump.zwc"
-      return 0
-    fi
-  done
+  if [[ -f $dump ]]; then
+    for dir in $fpath; do
+      if [[ $dir -nt $dump ]]; then
+        rm -f -- "$dump" "$dump.zwc"
+        break
+      fi
+    done
+  fi
+  [[ -f $dump ]] && return 0
+
+  autoload -Uz compaudit
+  if [[ -n "$(compaudit 2>/dev/null)" ]]; then
+    echo "compinit: insecure directories detected." \
+      "Run: compaudit | xargs chmod g-w" >&2
+  fi
 }
 
 autoload -Uz compinit
