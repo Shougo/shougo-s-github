@@ -47,6 +47,8 @@ luciole             # default file manager (ntw mod+w); set by install.sh
 gvfs                # luciole: trash, mounts
 gvfs-smb
 xdg-utils           # xdg-mime (install.sh)
+wl-clipboard        # clipboard of vim/neovim (clipboard=unnamedplus) on Wayland
+xclip               # clipboard of vim/neovim on X11 (i3)
 yazi
 zathura
 
