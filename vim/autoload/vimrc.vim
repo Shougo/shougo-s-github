@@ -125,6 +125,11 @@ function! vimrc#on_filetype() abort
         vim.cmd('syntax enable')
       end
 END
+    elseif has('nvim') && luaeval(
+          \ '(package.loaded["vim.treesitter.highlighter"] or {active = {}})'
+          \ .. '.active[_A] ~= nil', bufnr())
+      " The ftplugin of the filetype started treesitter (markdown and lua
+      " of Neovim): the syntax would highlight the buffer twice.
     else
       syntax enable
     endif
