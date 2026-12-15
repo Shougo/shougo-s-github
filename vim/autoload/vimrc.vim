@@ -119,15 +119,20 @@ function! vimrc#on_filetype() abort
     if has('nvim') && bufnr()->bufloaded()
           \ && g:->get('treesitter_filetypes', [])->index(&l:filetype) >= 0
       lua <<END
-      if vim.treesitter.get_parser(nil, nil, { error = false }) then
+      -- NOTE: Not get_parser(): it parses the injections query, which
+      -- takes long (typescript); start() does it after the screen is drawn.
+      local ft = vim.bo.filetype
+      if vim.treesitter.language.add(
+          vim.treesitter.language.get_lang(ft) or ft) then
         vim.treesitter.start()
       else
         vim.cmd('syntax enable')
       end
 END
-    elseif has('nvim') && luaeval(
-          \ '(package.loaded["vim.treesitter.highlighter"] or {active = {}})'
-          \ .. '.active[_A] ~= nil', bufnr())
+    elseif has('nvim') && (b:->get('treesitter_pending', v:false)
+          \ || luaeval(
+          \   '(package.loaded["vim.treesitter.highlighter"] or {active = {}})'
+          \   .. '.active[_A] ~= nil', bufnr()))
       " The ftplugin of the filetype started treesitter (markdown and lua
       " of Neovim): the syntax would highlight the buffer twice.
     else

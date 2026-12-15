@@ -24,14 +24,6 @@ lua_source = '''
   if #missing > 0 then
     require'nvim-treesitter'.install(missing)
   end
-
-  -- Enable highlight
-  vim.api.nvim_create_autocmd('FileType', {
-    pattern = vim.g.treesitter_filetypes,
-    callback = function()
-      vim.treesitter.start()
-    end,
-  })
 '''
 hook_source = '''
   " Custom colors

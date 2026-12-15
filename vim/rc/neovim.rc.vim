@@ -50,6 +50,8 @@ let g:treesitter_filetypes = [
 function! s:config_treesitter() abort
   lua << END
   vim.treesitter.start = (function(wrapped)
+    -- The languages started already: their queries are parsed.
+    local started = {}
     return function(bufnr, lang)
       local disables_ft = {
         'help',
@@ -74,7 +76,36 @@ function! s:config_treesitter() abort
         end
       end
 
-      wrapped(bufnr, lang)
+      -- The first time of a language, start it after the screen is drawn:
+      -- its queries are parsed then, which takes long (typescript and
+      -- rust).  The text is shown first, without colors for a moment.
+      -- Only for file buffers: floating windows (LSP hover) are drawn
+      -- with it at once.
+      local buf = (bufnr == nil or bufnr == 0)
+          and vim.api.nvim_get_current_buf() or bufnr
+      local language = lang or vim.treesitter.language.get_lang(ft) or ft
+      if started[language] or vim.bo[buf].buftype ~= '' then
+        started[language] = true
+        wrapped(bufnr, lang)
+        return
+      end
+      if vim.b[buf].treesitter_pending then
+        return
+      end
+      vim.b[buf].treesitter_pending = true
+      vim.schedule(function()
+        if not vim.api.nvim_buf_is_valid(buf) then
+          return
+        end
+        vim.b[buf].treesitter_pending = nil
+        if not vim.api.nvim_buf_is_loaded(buf)
+            or vim.bo[buf].filetype ~= ft
+            or vim.treesitter.highlighter.active[buf] then
+          return
+        end
+        started[language] = true
+        wrapped(buf, lang)
+      end)
     end
   end)(vim.treesitter.start)
 END
@@ -82,6 +113,25 @@ endfunction
 " NOTE: FileType, not Syntax: vim.treesitter.start() sets "syntax" to empty
 " and the Syntax event comes after the start.
 autocmd MyAutoCmd FileType * ++once call s:config_treesitter()
+
+" Start treesitter for g:treesitter_filetypes, also in the buffers whose
+" filetype is set without BufRead (vimrc#on_filetype() is not called).
+" NOTE: Not in lua_source of nvim-treesitter: a FileType autocmd added when
+" it is sourced (on BufRead) makes goda-pm fire FileType again.
+lua << END
+vim.api.nvim_create_autocmd('FileType', {
+  group = 'MyAutoCmd',
+  pattern = vim.g.treesitter_filetypes,
+  callback = function()
+    -- (Not get_parser(): see vimrc#on_filetype().)
+    local ft = vim.bo.filetype
+    if vim.treesitter.language.add(
+        vim.treesitter.language.get_lang(ft) or ft) then
+      vim.treesitter.start()
+    end
+  end,
+})
+END
 
 " NOTE: vim.lsp takes long to load: it is loaded after the first screen,
 " not in the FileType of the files of the arguments.
