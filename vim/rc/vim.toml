@@ -4,7 +4,7 @@ repo = 'utubo/vim-zenmode'
 # NOTE: The default haskell syntax is not good.
 [[plugins]]
 repo = 'neovimhaskell/haskell-vim'
-on_ft = 'go'
+on_ft = 'haskell'
 hook_source = '''
   " to enable highlighting of `forall`
   let g:haskell_enable_quantification = 1
