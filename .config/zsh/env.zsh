@@ -1,8 +1,6 @@
 # Environment variables
 
-# Load .zshenv
-local zshenv_file="${ZDOTDIR:-$HOME}/.zshenv"
-[ -f "$zshenv_file" ] && source "$zshenv_file"
+# zsh reads ~/.zshenv before this file, so it is not sourced again here.
 
 # NOTE: check "$GUISE_ADDRESS".
 # It is set by "vim-guise".
