@@ -188,13 +188,21 @@ replaces the login manager that the installer set up.
    these lines differ from the defaults:
 
    ```sh
+   # The default, set explicitly: kmscon uses TTY 5, so they do not clash.
    TTY_NUMBER=7
-   # Preselects the user name at the prompt.
+   # Preselects the user name at the prompt. AUTOLOGIN stays false, so the
+   # password is still asked.
    DEFAULT_USER=<user name>
    # The systemd user bus already exists; ntw init passes its environment
    # to it with dbus-update-activation-environment.
    DBUS_LAUNCH=false
+   # Lists the sessions one per line instead of on a single line.
+   VERTICAL_SELECTION=true
    ```
+
+   The other active lines in the packaged file (`SWITCH_TTY=true`,
+   `PRINT_ISSUE=true`, `PRINT_MOTD=true`, `AUTOLOGIN=false`,
+   `XINITRC_LAUNCH=false`, `IDENTIFY_ENVS=false`) are left as they are.
 
    Sessions are read from `/usr/share/wayland-sessions/` (ntw, sway),
    `/usr/share/xsessions/` (i3, if installed) and `/etc/emptty/custom-sessions/`
