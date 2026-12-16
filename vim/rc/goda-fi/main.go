@@ -99,7 +99,7 @@ func main() {
 			},
 			UpdateItems: 50000,
 		}))
-	b.AddSource(termtab.NewSource())
+	b.AddSource(termtab.NewSource(termtab.Params{}))
 	b.AddSource(shellhistory.New(shellhistory.Params{
 		Paths: []string{"~/.cache/goda-term-shell-history"},
 	}))

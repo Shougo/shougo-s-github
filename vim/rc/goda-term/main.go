@@ -20,9 +20,6 @@ func main() {
 
 	b := term.New()
 
-	b.AddUI(shell.New())
-	b.AddUI(terminal.New())
-
 	var fgs, bgs []string
 	for i := range 16 {
 		fgs = append(fgs, fmt.Sprintf("TerminalFG%d", i))
@@ -31,30 +28,26 @@ func main() {
 
 	const userPrompt = "'| ' .. fnamemodify(getcwd(), ':~') .. GodaShellGitStatus()"
 
-	b.PatchGlobal(term.Options{
-		UIParams: map[string]term.Params{
-			"shell": {
-				"aliases": map[string]string{"ls": "ls --color"},
-				"ansiColorHighlights": shell.ANSIColorHighlights{
-					Bgs:       bgs,
-					Fgs:       fgs,
-					Bold:      "Bold",
-					Italic:    "Italic",
-					Underline: "Underlined",
-				},
-				"noSaveHistoryCommands": []string{"history"},
-				"userPrompt":            userPrompt,
-				"shellHistoryPath":      "~/.cache/goda-term-shell-history",
-				// The same as SAVEHIST of zsh (default: 500).
-				"shellHistoryMax": 10000,
-			},
-			"terminal": {
-				"command":          []string{"zsh"},
-				"promptPattern":    prompt,
-				"shellIntegration": true,
-			},
+	b.AddUI(shell.New(shell.Params{
+		Aliases: map[string]string{"ls": "ls --color"},
+		ANSIColorHighlights: shell.ANSIColorHighlights{
+			Bgs:       bgs,
+			Fgs:       fgs,
+			Bold:      "Bold",
+			Italic:    "Italic",
+			Underline: "Underlined",
 		},
-	})
+		NoSaveHistoryCommands: []string{"history"},
+		UserPrompt:            userPrompt,
+		ShellHistoryPath:      "~/.cache/goda-term-shell-history",
+		// The same as SAVEHIST of zsh (default: 500).
+		ShellHistoryMax: 10000,
+	}))
+	b.AddUI(terminal.New(terminal.Params{
+		Command:          []string{"zsh"},
+		PromptPattern:    prompt,
+		ShellIntegration: true,
+	}))
 
 	b.Main()
 }
