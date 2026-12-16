@@ -65,7 +65,8 @@ c bind mod+g spawn 'cd ~/work && ~/go/bin/ng'
 c bind mod+Tab spawn rofi -i -show window
 
 # Start dmenu (a program launcher)
-c bind mod+d spawn wofi --show drun --allow-images
+c bind mod+d spawn wofi --show drun \
+    -D drun-display_generic=true --allow-images --no-actions
 
 # Start file manager
 c bind mod+w spawn luciole

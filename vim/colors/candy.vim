@@ -43,8 +43,8 @@ else
   highlight StatusLine    gui=underline guibg=#2c2c2c guifg=#c8c8d8
   highlight StatusLineNC  gui=underline guibg=#2c2c2c guifg=#c8c8d8
 endif
-highlight VertSplit     gui=NONE guibg=#1c1c1c guifg=#1c1c1c
-highlight WinSeparator  gui=NONE guibg=#1c1c1c guifg=#1c1c1c
+highlight VertSplit     gui=NONE guibg=#2a2a2a guifg=#2a2a2a
+highlight WinSeparator  gui=NONE guibg=#2a2a2a guifg=#2a2a2a
 highlight WildMenu      gui=NONE guibg=#a0a0ff guifg=#252525
 highlight FloatBorder   gui=NONE guibg=#1c1c1c guifg=#a0d0ff
 
@@ -128,9 +128,8 @@ highlight Conceal       gui=NONE guibg=#a9a9a9 guifg=#d3d3d3
 highlight EndOfBuffer   gui=NONE guifg=#101010
 
 if has('nvim')
-  highlight NormalNC     gui=NONE guibg=#2c2c2c guifg=#bfbfbf
+  highlight NormalNC     gui=NONE guibg=#2c2c2c guifg=#afafaf
   highlight WhiteSpace   gui=NONE guifg=#999999
-  highlight WinSeparator gui=NONE guibg=#2c2c2c guifg=#c8c8d8
 endif
 
 " Terminal colors
