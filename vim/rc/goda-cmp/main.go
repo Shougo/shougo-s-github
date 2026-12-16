@@ -169,7 +169,7 @@ func main() {
 		Filetypes:   []string{"go"},
 		RootMarkers: []string{"go.work", "go.mod", ".git"},
 	}))
-	b.AddSource(skk.New(p)) // skkeleton
+	b.AddSource(skk.New(p, skk.Params{ShowReading: true, Okuri: true})) // skkeleton
 
 	b.AddFilter(matcherhead.New(matcherhead.Params{}))
 	b.AddFilter(matcherprefix.New(matcherprefix.Params{}))

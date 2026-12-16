@@ -118,12 +118,6 @@ func configure(b *cmp.Builder) {
 			},
 			"vim": {Mark: "vim", IsVolatile: new(true)},
 		},
-		SourceParams: map[string]cmp.Params{
-			"skk": {
-				"showReading": true,
-				"okuri":       true,
-			},
-		},
 		PostFilters: []string{"sorterhead"},
 	})
 
