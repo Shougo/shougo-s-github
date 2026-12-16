@@ -20,6 +20,7 @@ wofi
 rofi
 grim
 slurp
+wob
 wf-recorder
 brightnessctl
 libpulse            # pactl

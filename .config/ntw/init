@@ -117,6 +117,18 @@ c bind mod+Shift+e spawn \
 c bind XF86MonBrightnessDown spawn 'brightnessctl set 5%-'
 c bind XF86MonBrightnessUp spawn 'brightnessctl set +5%'
 
+# Volume
+# wob: one per session (RDP sessions have their own XDG_RUNTIME_DIR).
+sock=$XDG_RUNTIME_DIR/wob.sock
+if ! pgrep -f "tail -f $sock" >/dev/null; then
+    rm -f "$sock" && mkfifo "$sock"
+    c spawn "tail -f $sock | wob"
+fi
+c bind XF86AudioRaiseVolume spawn ~/.config/ntw/volume up
+c bind XF86AudioLowerVolume spawn ~/.config/ntw/volume down
+c bind XF86AudioMute spawn ~/.config/ntw/volume mute
+c bind XF86AudioMicMute spawn ~/.config/ntw/volume micmute
+
 # Start programs only once, not on every reload.
 if [ -z "$NTW_RELOAD" ]; then
     # Let systemd user services and D-Bus activated programs (portals,
