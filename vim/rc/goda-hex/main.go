@@ -10,7 +10,7 @@ import (
 func main() {
 	b := hex.New()
 
-	b.AddUI(hexui.New())
+	b.AddUI(hexui.New(hexui.Params{Split: "no"}))
 
 	b.AddAnalyzer(elf.New())
 	b.AddAnalyzer(zip.New())
@@ -18,9 +18,6 @@ func main() {
 	b.PatchGlobal(hex.Options{
 		UI:        "hex",
 		Analyzers: []string{"elf", "zip"},
-		UIParams: map[string]hex.Params{
-			"hex": {"split": "no"},
-		},
 	})
 
 	b.Main()
