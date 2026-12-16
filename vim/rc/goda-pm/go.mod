@@ -3,9 +3,9 @@ module goda-pm-config
 go 1.27.1
 
 require (
-	github.com/Shougo/goda-pm-ext v0.2.1
+	github.com/Shougo/goda-pm-ext v0.3.0
 	github.com/Shougo/goda-pm-ext-lazy.vim v0.2.0
-	github.com/Shougo/goda-pm.vim v0.6.0
+	github.com/Shougo/goda-pm.vim v0.6.1
 )
 
 require (

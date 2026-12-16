@@ -17,9 +17,13 @@ import (
 
 func main() {
 	b := pm.New()
-	b.AddProtocol(git.New())
+	b.AddProtocol(git.New(git.Params{}))
 	b.AddProtocol(http.New())
-	b.AddExt(installer.New())
+	b.AddExt(installer.New(installer.Params{
+		CheckDiff:     true,
+		LogFilePath:   "~/.cache/goda-pm/installer-log.txt",
+		MinCommitDays: 1,
+	}))
 	b.SetConfig(config)
 	b.Main()
 }
@@ -62,11 +66,6 @@ func config(ctx context.Context, c *pm.ConfigArgs) (*pm.ConfigReturn, error) {
 			c.Options.InlineVimrcs,
 			"$BASE_DIR/unix.rc.vim",
 		)
-	}
-	c.Options.ExtParams["installer"] = pm.Params{
-		"checkDiff":     true,
-		"logFilePath":   "~/.cache/goda-pm/installer-log.txt",
-		"minCommitDays": 1,
 	}
 	c.Options.Protocols = []string{"git", "http"}
 
