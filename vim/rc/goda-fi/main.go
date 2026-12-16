@@ -34,8 +34,21 @@ import (
 func main() {
 	b := fi.New()
 
-	b.AddUI(ff.New())
-	b.AddUI(filer.New())
+	b.AddUI(ff.New(ff.Params{
+		AutoAction:     ff.AutoAction{Name: "preview"},
+		FloatingBlend:  20,
+		FloatingBorder: "none",
+		Highlights: map[string]string{
+			"floating":       "Normal",
+			"floatingBorder": "Special",
+		},
+		MaxHighlightItems:     50,
+		OnPreview:             "GodaFiOnPreview",
+		PreviewFloating:       true,
+		PreviewFloatingBorder: "single",
+		WinWidth:              100,
+	}))
+	b.AddUI(filer.New(filer.Params{}))
 
 	b.AddSource(file.New(file.Params{}))
 	b.AddSource(filerec.New(filerec.Params{}))
@@ -44,7 +57,7 @@ func main() {
 	b.AddSource(buffer.New())
 	b.AddSource(filepoint.New())
 	b.AddSource(line.New(line.Params{}))
-	b.AddSource(register.New())
+	b.AddSource(register.New(register.Params{ClipboardHistory: 100}))
 	b.AddSource(pathhistory.New())
 	b.AddSource(junkfile.New())
 	b.AddSource(rg.New(
@@ -109,8 +122,8 @@ func main() {
 			},
 		}))
 
-	b.AddKind(kindfile.New())
-	b.AddKind(url.New())
+	b.AddKind(kindfile.New(kindfile.Params{}))
+	b.AddKind(url.New(url.Params{}))
 	b.AddKind(word.New())
 	b.AddKind(termtab.NewKind())
 
@@ -125,24 +138,6 @@ func main() {
 			"_": {
 				FilterInputFunc:     "cmdline#input",
 				FilterInputOptsFunc: "cmdline#input_opts",
-			},
-		},
-		UIParams: map[string]fi.Params{
-			"ff": {
-				"autoAction": map[string]any{
-					"name": "preview",
-				},
-				"floatingBlend":  20,
-				"floatingBorder": "none",
-				"highlights": map[string]any{
-					"floating":       "Normal",
-					"floatingBorder": "Special",
-				},
-				"maxHighlightItems":     50,
-				"onPreview":             "GodaFiOnPreview",
-				"previewFloating":       true,
-				"previewFloatingBorder": "single",
-				"winWidth":              100,
 			},
 		},
 		SourceOptions: map[string]fi.SourceOptions{
@@ -218,11 +213,6 @@ func main() {
 			"undo":         {Quit: new(false)},
 		},
 
-		SourceParams: map[string]fi.Params{
-			"register": {
-				"clipboardHistory": 100,
-			},
-		},
 		ActionParams: map[string]fi.Params{
 			"tabopen": {
 				"command": "tabedit",
