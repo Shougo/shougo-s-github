@@ -4,12 +4,14 @@
 package main
 
 import (
+	"context"
 	"fmt"
 	"runtime"
 
 	"github.com/Shougo/goda-term-ui-shell.vim/ext/ui/shell"
 	"github.com/Shougo/goda-term-ui-terminal.vim/ext/ui/terminal"
 	"github.com/Shougo/goda-term.vim/term"
+	"github.com/Shougo/goda.vim/sdk"
 )
 
 func main() {
@@ -37,6 +39,29 @@ func main() {
 			Italic:    "Italic",
 			Underline: "Underlined",
 		},
+		Builtins: map[string]shell.Builtin{
+			"vimcall": func(
+				ctx context.Context,
+				h sdk.Host,
+				a shell.BuiltinArgs,
+			) (shell.BuiltinResult, error) {
+				if len(a.Args) == 0 {
+					return shell.BuiltinResult{
+						Errors: []string{"vimcall: no function"},
+						Code:   2,
+					}, nil
+				}
+
+				v, err := h.Call(ctx, a.Args[0], toAny(a.Args[1:])...)
+				if err != nil {
+					return shell.BuiltinResult{}, err
+				}
+
+				return shell.BuiltinResult{
+					Output: []string{fmt.Sprint(v)},
+				}, nil
+			},
+		},
 		NoSaveHistoryCommands: []string{"history"},
 		UserPrompt:            userPrompt,
 		ShellHistoryPath:      "~/.cache/goda-term-shell-history",
@@ -50,4 +75,13 @@ func main() {
 	}))
 
 	b.Main()
+}
+
+// toAny is ss as []any, the args of h.Call.
+func toAny(ss []string) []any {
+	args := make([]any, len(ss))
+	for i, s := range ss {
+		args[i] = s
+	}
+	return args
 }
