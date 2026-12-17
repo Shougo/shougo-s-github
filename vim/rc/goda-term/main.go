@@ -62,6 +62,9 @@ func main() {
 				}, nil
 			},
 		},
+		BuiltinCompletions: map[string][]string{
+			"vimcall": {"function", ""},
+		},
 		NoSaveHistoryCommands: []string{"history"},
 		UserPrompt:            userPrompt,
 		ShellHistoryPath:      "~/.cache/goda-term-shell-history",

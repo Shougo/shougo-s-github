@@ -103,6 +103,9 @@ func configure(b *cmp.Builder) {
 				Mark:    "history",
 				Sorters: []string{},
 			},
+			"shellbuiltin": {
+				Mark: "builtin",
+			},
 			"shellnative": {
 				Mark:                   "sh",
 				ForceCompletionPattern: `\S/\S*`,
@@ -145,7 +148,11 @@ func configure(b *cmp.Builder) {
 		"goda-term-shell",
 		"goda-term-terminal",
 	}, cmp.Config{
-		Sources: []string{shellSource, "shellhistory", "around"},
+		Sources: []string{
+			shellSource,
+			"shellhistory",
+			"around",
+		},
 		SourceOptions: map[string]cmp.SourceOption{
 			"_": {KeywordPattern: `[0-9a-zA-Z_./#:-]*`},
 		},
@@ -155,6 +162,14 @@ func configure(b *cmp.Builder) {
 			},
 		},
 		SpecialBufferCompletion: new(true),
+	})
+	b.PatchFiletype("goda-term-shell", cmp.Config{
+		Sources: []string{
+			"shellbuiltin",
+			shellSource,
+			"shellhistory",
+			"around",
+		},
 	})
 
 	// "#" in TypeScript identifiers.
