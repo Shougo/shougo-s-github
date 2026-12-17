@@ -12,6 +12,9 @@ c() {
 "
 }
 
+# Set font
+c bar font 'Droid Sans Mono, Noto Sans Mono CJK JP, DejaVu Sans 12'
+
 # Input, from the sway config. These apply to keyboards and touchpads that
 # are already there and to those plugged in later.
 c keyboard xkb layout us options ctrl:nocaps,altwin:swap_lalt_lwin
