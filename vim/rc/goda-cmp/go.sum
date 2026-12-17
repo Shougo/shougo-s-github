@@ -1,5 +1,5 @@
-github.com/Shougo/goda-cmp-ext v0.3.0 h1:Gw7s5WOHUTHfZpONq6fqnCvqgw+dDQrN2BhTMwIFt2s=
-github.com/Shougo/goda-cmp-ext v0.3.0/go.mod h1:607Uu8U1bAs4D2fUBnjAyxRtSDqiymWJtTsi9VvEb7w=
+github.com/Shougo/goda-cmp-ext v0.3.2 h1:nyscJOhZJcO3BfcAvxQnKAETJr0yw11nxT4BgQjnoV8=
+github.com/Shougo/goda-cmp-ext v0.3.2/go.mod h1:UeiuMcIhkuAEOEM/gbhgVnCoKrbidB0kZCeR5J8D7Ms=
 github.com/Shougo/goda-cmp-ui-inline.vim v0.1.0 h1:hgQ4wGrzcUQ2qojnB9OQbDuCuJKhLa6A2zz/GKI3GnY=
 github.com/Shougo/goda-cmp-ui-inline.vim v0.1.0/go.mod h1:Fro0kJW/R8nYk3WTv8i7cJ7S+AcO0ZaPY+7/Rbs2rCM=
 github.com/Shougo/goda-cmp-ui-native.vim v0.1.0 h1:TE8/8bAOoU0K/OT7p0g9CFBbIKVhzc8kGDZG8ufxYvE=
@@ -8,9 +8,11 @@ github.com/Shougo/goda-cmp-ui-pum.vim v0.1.0 h1:LjHdZYkyK+60KuZQVQTyv/6ALNVeGv4N
 github.com/Shougo/goda-cmp-ui-pum.vim v0.1.0/go.mod h1:wtp0SCCOE43P6wB1HYrSFvkvjFZF25m5DRqBMVS07Ns=
 github.com/Shougo/goda-cmp.vim v0.11.0 h1:/xNIv7tNiGjkYD5WBRF8iHw30l9LnU0KRkjxEodj98c=
 github.com/Shougo/goda-cmp.vim v0.11.0/go.mod h1:QYzyr04N/1FEckcxUBGOidtoKamvJKPwF883xs5HfL8=
-github.com/Shougo/goda-skk.vim v0.32.0 h1:lf818gDKJSiKWtiyWajqxcPm5sZl6L3XV13IBvMqf70=
-github.com/Shougo/goda-skk.vim v0.32.0/go.mod h1:072OaWnkv8JKJ1ckgHJkkyOmhce5tjJHed6ybxq//sE=
-github.com/Shougo/goda.vim v0.20.0 h1:vGnKPh6qoKB93Zrbwpq37q9OXPfvASIEpEro2lU8OiA=
-github.com/Shougo/goda.vim v0.20.0/go.mod h1:ohGPksso9XrqpdVRLS3TzoUtz2x3yMT8x+x+MnMpbM8=
+github.com/Shougo/goda-skk.vim v0.32.1 h1:+j2yMbOjShuAydvcIR8jPQtkHZWDEEi1SBNWoui6eZ8=
+github.com/Shougo/goda-skk.vim v0.32.1/go.mod h1:G+ScAOgdFCB8KKlVsVsazeTOFcZ5rfaONuLntlpJQw8=
+github.com/Shougo/goda.vim v0.22.0 h1:L7u//+8PJO5dmFU4iUqV6HpVhrpjzfBpwrq+c5DCQO4=
+github.com/Shougo/goda.vim v0.22.0/go.mod h1:DWHjum6Tqu7XOwhFeZqVXloHSgjrI+TsaPaZ8vMnND4=
+go.ymotongpoo.com/pbt v0.8.3 h1:QILJ4qDS8tw2II6MsJn03SD4ESraL4S0lGrnpcsqszw=
+go.ymotongpoo.com/pbt v0.8.3/go.mod h1:8KtxnDSoR8jBmKVtkWMNyqmf3+kjxE7E0A7yBeZD4Y0=
 golang.org/x/text v0.45.0 h1:cld7bVBlRl50y3P0xk8sJHwwJGrV9w1Nl2dBJV9SHvs=
 golang.org/x/text v0.45.0/go.mod h1:HyjXI45nxFL2/k49Jgo8aVuS9htpab6JRFtRaNntmaU=

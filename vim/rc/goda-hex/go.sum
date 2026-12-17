@@ -1,6 +1,8 @@
-github.com/Shougo/goda-hex.vim v0.4.0 h1:hFHXd641L1l087lwg3AUPTNvI+WI/kmdMrghpJbGIzk=
-github.com/Shougo/goda-hex.vim v0.4.0/go.mod h1:jp/WugWvaQlmgvrKEJuRqhSTk10AIO3lf0cl5je0g3g=
-github.com/Shougo/goda.vim v0.20.0 h1:vGnKPh6qoKB93Zrbwpq37q9OXPfvASIEpEro2lU8OiA=
-github.com/Shougo/goda.vim v0.20.0/go.mod h1:ohGPksso9XrqpdVRLS3TzoUtz2x3yMT8x+x+MnMpbM8=
+github.com/Shougo/goda-hex.vim v0.4.1 h1:Af7cZq0JVlUcUMRmI5DzYWdNfREuS6ev56LIIa+45mI=
+github.com/Shougo/goda-hex.vim v0.4.1/go.mod h1:XDCUUOI8e8+YkHsWMS/wD4USrR0Yi1IgHbJx14rPjHs=
+github.com/Shougo/goda.vim v0.22.0 h1:L7u//+8PJO5dmFU4iUqV6HpVhrpjzfBpwrq+c5DCQO4=
+github.com/Shougo/goda.vim v0.22.0/go.mod h1:DWHjum6Tqu7XOwhFeZqVXloHSgjrI+TsaPaZ8vMnND4=
+go.ymotongpoo.com/pbt v0.8.3 h1:QILJ4qDS8tw2II6MsJn03SD4ESraL4S0lGrnpcsqszw=
+go.ymotongpoo.com/pbt v0.8.3/go.mod h1:8KtxnDSoR8jBmKVtkWMNyqmf3+kjxE7E0A7yBeZD4Y0=
 golang.org/x/text v0.45.0 h1:cld7bVBlRl50y3P0xk8sJHwwJGrV9w1Nl2dBJV9SHvs=
 golang.org/x/text v0.45.0/go.mod h1:HyjXI45nxFL2/k49Jgo8aVuS9htpab6JRFtRaNntmaU=
