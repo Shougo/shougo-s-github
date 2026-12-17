@@ -22,7 +22,7 @@ SUDO="${SUDO-sudo}"
 # build with any other minor version of Zig. Keep these in sync with the
 # dtty README.
 ZIG_MINOR="0.17"
-GHOSTTY_VT_REF="${GHOSTTY_VT_REF:-vt-1.0.2}"
+GHOSTTY_VT_REF="${GHOSTTY_VT_REF:-vt-1.1.0}"
 GHOSTTY_VT_PREFIX="$HOME/.local/libghostty-vt"
 NTW_SRC="${NTW_SRC:-$HOME/work/ntw}"
 

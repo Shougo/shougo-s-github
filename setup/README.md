@@ -166,7 +166,7 @@ fallback session, with its config in `.config/sway`.
      `/usr/share/wayland-sessions`, because the login manager does not
      read `~/go/bin`. Identical files are skipped.
    - libghostty-vt: built once from the ghostty tag `GHOSTTY_VT_REF`
-     (`vt-1.0.2`) into `~/.local/libghostty-vt` with `zig` from
+     (`vt-1.1.0`) into `~/.local/libghostty-vt` with `zig` from
      `packages.txt`. This takes a while. Delete that directory to build
      it again. It builds only with one minor version of Zig
      (`ZIG_MINOR`, 0.17); with another version, libghostty-vt and dtty
