@@ -24,3 +24,19 @@ url = true
 osc8 = true
 modifiers = ""
 command = "xdg-open"
+
+[kms]
+dpi = 96
+xkb_options = "ctrl:nocaps"
+repeat_delay = 180
+repeat_rate = 50
+
+[kms.touchpad]
+accel = 0.5
+tap = true
+dwt = true
+natural_scroll = false
+
+[kms.mouse]
+accel = 0.5
+accel_profile = "adaptive"
