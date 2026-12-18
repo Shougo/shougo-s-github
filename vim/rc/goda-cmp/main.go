@@ -109,6 +109,7 @@ func main() {
 		EggLikeNewline:        true,
 		RegisterConvertResult: true,
 		MaxLearnLength:        10,
+		TypoCorrection:        true,
 
 		ConvertLog:     "~/.cache/goda-skk-convert.log",
 		StudyFile:      "~/.cache/goda-skk-jisyo.study",
@@ -170,7 +171,11 @@ func main() {
 		Filetypes:   []string{"go"},
 		RootMarkers: []string{"go.work", "go.mod", ".git"},
 	}))
-	b.AddSource(skk.New(p, skk.Params{ShowReading: true, Okuri: true})) // skkeleton
+	b.AddSource(skk.New(p, skk.Params{
+		ShowReading: true,
+		Okuri:       true,
+		Typo:        true,
+	}))
 	b.AddSource(shellbuiltin.New())
 
 	b.AddFilter(matcherhead.New(matcherhead.Params{}))

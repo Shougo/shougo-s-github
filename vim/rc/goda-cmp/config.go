@@ -119,7 +119,10 @@ func configure(b *cmp.Builder) {
 				Sorters:               []string{},
 				MaxAutoCompleteLength: new(20),
 			},
-			"vim": {Mark: "vim", IsVolatile: new(true)},
+			"vim": {
+				Mark:       "vim",
+				IsVolatile: new(true),
+			},
 		},
 		PostFilters: []string{"sorterhead"},
 	})

@@ -1,5 +1,5 @@
-github.com/Shougo/goda-term-ui-shell.vim v0.14.0 h1:8+Z+GEzdIcIX+dhHQ8BDm4nnOAnX5qv3AIt2w3jhTqo=
-github.com/Shougo/goda-term-ui-shell.vim v0.14.0/go.mod h1:lp3nezJgB4rWoAK9kPwgzfFT64eRt/aDk+8LW0BDiZ0=
+github.com/Shougo/goda-term-ui-shell.vim v0.15.1 h1:ljCDUZC7Uk+KWmRtFbc+g6yi3SyzyukbE7WzYFhQyhQ=
+github.com/Shougo/goda-term-ui-shell.vim v0.15.1/go.mod h1:LeQm3NtJZsGs++uL+QOwLNsWbtPf5fisGrU8yYBsTZo=
 github.com/Shougo/goda-term-ui-terminal.vim v0.7.0 h1:pfLBxMlq/rH3x3RIP+Gcr4vncWnMWk2ERSKC1JIACl8=
 github.com/Shougo/goda-term-ui-terminal.vim v0.7.0/go.mod h1:dgpmxMDyfhI4XUfPJ5MuQjCLOfHvnVHScVaqr0LjWuc=
 github.com/Shougo/goda-term.vim v0.8.0 h1:x8VWLEh0QLr5PEgJwqOxxnx0uJ20vo8JGbjDfI5DDyQ=
