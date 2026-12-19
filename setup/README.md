@@ -81,24 +81,6 @@ fallback session, with its config in `.config/sway`.
      | `/etc/vtrgb` | Console color palette (same colors as ghostty) |
      | `/etc/systemd/system/vt-colors.service` | Applies `/etc/vtrgb` with `setvtrgb` at boot |
      | `/etc/kmscon/kmscon.conf` | kmscon font (`Courier 10 Pitch OT`, Pango), palette, Caps Lock as Control |
-     | `/etc/vtium/vtium.conf` | vtium: the kmscon settings above, with the font set `shougo` at 10 pt |
-     | `/etc/vtium/fonts/shougo.vtfrit` | vtium font set: Courier 10 Pitch OT (Roman, by path), DejaVu Sans Mono, VL Gothic, Noto Sans Mono CJK JP |
-
-   - vtium (AUR `vtium`) is being tried and is not installed or enabled by
-     this script. Its config files above do nothing until it is installed.
-     Installing the package gives vtium every free VT; give it one VT only:
-     `sudo vtium console disable --all`,
-     `sudo vtium console enable --direct 3`,
-     `sudo systemctl start vtium@tty3.service`.
-     vtium renders only fonts listed in `/etc/vtium/batch.conf`, and its
-     family search does not open inactive files, so `activate --needed`
-     misses fonts whose file name differs from the family (Courier 10 Pitch
-     OT, Noto Sans Mono CJK JP). Activate the files by path, then check
-     with `vtium check-config`:
-     `vtium config activate /usr/local/share/fonts/Courier10PitchOT-*.otf
-     /usr/share/fonts/TTF/DejaVuSansMono*.ttf
-     /usr/share/fonts/TTF/VL-Gothic-Regular.ttf
-     /usr/share/fonts/noto-cjk/NotoSansCJK-Regular.ttc --install`.
 
    - For a dry run into a scratch directory:
      `DESTDIR=/tmp/root SUDO= SKIP_PACKAGES=1 ./setup/install.sh`
