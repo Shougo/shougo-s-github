@@ -22,6 +22,7 @@ c keyboard repeat 50 180
 c touchpad accel 0.5 tap on dwt on natural-scroll off
 
 c set mod super
+if [ "$WLR_BACKENDS" = headless ]; then c set mod alt; fi
 
 # Status on the right of the bottom bar, like swaybar's status_command.
 # The same command keeps running across reloads; another command replaces
