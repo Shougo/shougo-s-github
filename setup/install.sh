@@ -93,18 +93,23 @@ install_packages() {
 # repository are not safe here.
 install_system_files() {
   log "Installing system files from setup/root"
-  local src rel dst changed=0
+  local src rel dst mode changed=0
   while IFS= read -r -d '' src; do
     rel="${src#"$SETUP/root/"}"
     dst="$DESTDIR/$rel"
-    if [ -f "$dst" ] && cmp -s "$src" "$dst"; then
+    case "$rel" in
+      # wrdp's operator guide asks for 0640 (root only).
+      etc/wrdp/wrdp.ini) mode=640 ;;
+      *) mode=644 ;;
+    esac
+    if [ -f "$dst" ] && $SUDO cmp -s "$src" "$dst"; then
       continue
     fi
     if [ -e "$dst" ]; then
       warn "Backup: $dst -> $dst.bak.$STAMP"
       $SUDO cp -a "$dst" "$dst.bak.$STAMP"
     fi
-    $SUDO install -D -m 644 "$src" "$dst"
+    $SUDO install -D -m "$mode" "$src" "$dst"
     log "Installed: /$rel"
     changed=1
   done < <(find "$SETUP/root" -type f -print0 | sort -z)

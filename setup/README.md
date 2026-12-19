@@ -72,7 +72,7 @@ fallback session, with its config in `.config/sway`.
    - Enables `vt-colors.service`, and `kmsconvt@tty5.service` if kmscon is
      installed (`KMSCON_TTY` in `install.sh`). kmscon then runs on TTY 5
      (Ctrl+Alt+F5) instead of getty.
-   - Current contents (console only):
+   - Current contents:
 
      | File | Purpose |
      | ---- | ------- |
@@ -81,6 +81,7 @@ fallback session, with its config in `.config/sway`.
      | `/etc/vtrgb` | Console color palette (same colors as ghostty) |
      | `/etc/systemd/system/vt-colors.service` | Applies `/etc/vtrgb` with `setvtrgb` at boot |
      | `/etc/kmscon/kmscon.conf` | kmscon font (`Courier 10 Pitch OT`, Pango), palette, Caps Lock as Control |
+     | `/etc/wrdp/wrdp.ini` | wrdp (RDP server for ntw): H.264 (`codec=avc420`), VA-API, `mode=interactive`, XKB options `ctrl:nocaps,altwin:swap_alt_win`. Installed with mode 640 |
 
    - For a dry run into a scratch directory:
      `DESTDIR=/tmp/root SUDO= SKIP_PACKAGES=1 ./setup/install.sh`
