@@ -30,6 +30,7 @@ dpi = 96
 xkb_options = "ctrl:nocaps"
 repeat_delay = 180
 repeat_rate = 50
+displays = "each"
 
 [kms.touchpad]
 accel = 0.5
