@@ -8,7 +8,7 @@ require (
 	github.com/Shougo/goda-fi-ui-filer.vim v0.2.1
 	github.com/Shougo/goda-fi.vim v0.5.2
 	github.com/Shougo/goda-term.vim v0.8.0
-	github.com/Shougo/junkfile.vim v0.0.0-20261213203818-96887fcda10c
+	github.com/Shougo/junkfile.vim v0.0.0-20261220210500-76de544409e1
 )
 
 require github.com/Shougo/goda.vim v0.22.0 // indirect
