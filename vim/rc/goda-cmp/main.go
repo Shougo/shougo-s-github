@@ -110,7 +110,7 @@ func main() {
 		RegisterConvertResult: true,
 		MaxLearnLength:        10,
 		TypoCorrection:        true,
-		AutoHenkanDelay:       600,
+		AutoHenkanDelay:       800,
 		AutoHenkanLength:      3,
 
 		ConvertLog:     "~/.cache/goda-skk-convert.log",
