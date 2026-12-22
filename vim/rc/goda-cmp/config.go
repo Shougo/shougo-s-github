@@ -16,9 +16,12 @@ func configure(b *cmp.Builder) {
 
 	b.PatchGlobal(cmp.Config{
 		UI: "pum",
-		// A single candidate inline, except in a terminal.
+		// A single candidate inline, except in a terminal and the shell of
+		// goda-term (insert mode): <Tab> would insert it at once.
 		DynamicUI: func(_ context.Context, _ sdk.Host, a cmp.DynamicUIArgs) (string, error) {
-			if a.Context.Mode != "t" && len(a.Items) == 1 {
+			if a.Context.Mode != "t" &&
+				a.Context.Filetype != "goda-term-shell" &&
+				len(a.Items) == 1 {
 				return "inline", nil
 			}
 			return "pum", nil
