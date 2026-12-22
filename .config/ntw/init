@@ -157,3 +157,19 @@ if [ -n "$errs" ]; then
 elif [ -n "$NTW_RELOAD" ]; then
     notify-send ntw "init reloaded" -t 2000
 fi
+
+if [ "$WLR_BACKENDS" != headless ]; then
+    state=${XDG_STATE_HOME:-$HOME/.local/state}/ntw
+    mkdir -p "$state"
+    session=$state/session
+    if [ -e "$state/autosave" ]; then
+        mv -f "$state/autosave" "$state/autosave.crashed"
+        session=$state/autosave.crashed
+    fi
+    if [ -r "$session" ]; then
+        out=$(sh "$session" 2>&1)
+        [ -z "$out" ] || errs="$errs$session: $out
+        "
+    fi
+    c session autosave "$state/autosave"
+fi
