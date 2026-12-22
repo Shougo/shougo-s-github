@@ -44,4 +44,6 @@ nnoremap <buffer> p <Cmd>call goda_rogue#replay_pause()<CR>
 nnoremap <buffer> ] <Cmd>call goda_rogue#replay_step()<CR>
 nnoremap <buffer> } <Cmd>call goda_rogue#replay_step(10)<CR>
 nnoremap <buffer> G <Cmd>call goda_rogue#replay_step(-1)<CR>
+nnoremap <buffer> + <Cmd>call goda_rogue#replay_speed('*2')<CR>
+nnoremap <buffer> - <Cmd>call goda_rogue#replay_speed('/2')<CR>
 "}}}
