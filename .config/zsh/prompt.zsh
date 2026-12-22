@@ -111,7 +111,7 @@ function __prompt_preexec() {
 
 # Enable OSC 133 support (uncomment to enable)
 # Requires compatible terminal (VS Code, iTerm2, kitty, WezTerm, etc.)
-# export ENABLE_OSC133=1
+export ENABLE_OSC133=1
 if [ "${ENABLE_OSC133:-0}" = "1" ]; then
   preexec_functions+=(__prompt_preexec)
   precmd_functions+=(__prompt_precmd)
