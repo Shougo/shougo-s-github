@@ -150,26 +150,29 @@ if [ -z "$NTW_RELOAD" ]; then
         systemctl --user set-environment DISPLAY=:0
         dbus-update-activation-environment --systemd DISPLAY=:0
     fi
+
+    # Start the programs of the saved session, or of the autosave file that
+    # is left when ntw crashed.  Only at startup: ntw keeps the autosave
+    # file while it runs, so on reload every program would start again.
+    if [ "$WLR_BACKENDS" != headless ]; then
+        state=${XDG_STATE_HOME:-$HOME/.local/state}/ntw
+        mkdir -p "$state"
+        session=$state/session
+        if [ -e "$state/autosave" ]; then
+            mv -f "$state/autosave" "$state/autosave.crashed"
+            session=$state/autosave.crashed
+        fi
+        if [ -r "$session" ]; then
+            out=$(sh "$session" 2>&1)
+            [ -z "$out" ] || errs="$errs$session: $out
+"
+        fi
+        c session autosave "$state/autosave"
+    fi
 fi
 
 if [ -n "$errs" ]; then
     notify-send -u critical "ntw init: errors" "$errs"
 elif [ -n "$NTW_RELOAD" ]; then
     notify-send ntw "init reloaded" -t 2000
-fi
-
-if [ "$WLR_BACKENDS" != headless ]; then
-    state=${XDG_STATE_HOME:-$HOME/.local/state}/ntw
-    mkdir -p "$state"
-    session=$state/session
-    if [ -e "$state/autosave" ]; then
-        mv -f "$state/autosave" "$state/autosave.crashed"
-        session=$state/autosave.crashed
-    fi
-    if [ -r "$session" ]; then
-        out=$(sh "$session" 2>&1)
-        [ -z "$out" ] || errs="$errs$session: $out
-        "
-    fi
-    c session autosave "$state/autosave"
 fi
