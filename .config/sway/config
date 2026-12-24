@@ -146,11 +146,11 @@ bindsym $mod+Shift+s exec systemctl suspend
 bindsym XF86MonBrightnessDown exec brightnessctl set 5%-
 bindsym XF86MonBrightnessUp exec brightnessctl set +5%
 bindsym XF86AudioRaiseVolume \
-    exec pactl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+
+    exec wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+
 bindsym XF86AudioLowerVolume \
-    exec pactl set-volume @DEFAULT_AUDIO_SINK@ 5%-
-bindsym XF86AudioMute exec pactl set-mute @DEFAULT_AUDIO_SINK@ toggle
-bindsym XF86AudioMicMute exec pactl set-mute @DEFAULT_AUDIO_SOURCE@ toggle
+    exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-
+bindsym XF86AudioMute exec wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle
+bindsym XF86AudioMicMute exec wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle
 
 ## Screenshot
 # Take a screenshot with all output and save it into screenshots

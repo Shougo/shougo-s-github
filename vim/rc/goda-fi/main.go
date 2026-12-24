@@ -43,7 +43,6 @@ func main() {
 			"floatingBorder": "Special",
 		},
 		MaxHighlightItems:     50,
-		OnPreview:             "GodaFiOnPreview",
 		PreviewFloating:       true,
 		PreviewFloatingBorder: "single",
 		WinWidth:              100,

@@ -163,7 +163,7 @@
 ;; Enrich existing commands with completion annotations
 (use-package consult
   :ensure t
-  :hook (completion-list-mode-hook . consult-preview-at-point-mode))
+  :hook (completion-list-mode . consult-preview-at-point-mode))
 
 ;; Asynchronous Fuzzy Finder for Emacs
 (use-package affe
