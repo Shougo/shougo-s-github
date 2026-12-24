@@ -1,14 +1,11 @@
 #---- Environment variables ------------#
 export FCEDIT=nvim
 export PAGER=less
-export LESS='-RQM'
 export BROWSER='firefox'
 export SHELL=zsh
 export MANPAGER='nvim --clean +Man\!'
 export UNZIP='-I utf8 -O cp932'
 export LANG=en_US.UTF-8
-export LC_ALL=en_US.UTF-8
-export LC_CTYPE=en_US.UTF-8
 
 PATH_ENTRIES=(
   "$HOME/bin"
@@ -28,4 +25,3 @@ export PATH
 export XDG_CONFIG_HOME=$HOME/.config
 
 export MOCWORD_DATA=$HOME/Downloads/mocword.sqlite
-export ELECTRON_OZONE_PLATFORM_HINT=auto

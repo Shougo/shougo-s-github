@@ -30,8 +30,6 @@ endif
 " Modifiable terminal
 autocmd MyAutoCmd TermOpen * setlocal modifiable
 
-let g:terminal_scrollback_buffer_size = 3000
-
 autocmd MyAutoCmd TextYankPost *
       \ lua vim.hl.hl_op { higroup='IncSearch', timeout=200 }
 

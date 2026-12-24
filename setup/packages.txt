@@ -68,6 +68,7 @@ fontforge           # converts Courier 10 Pitch to OpenType (install.sh)
 # --- Laptop / on the go ---
 networkmanager      # nmtui
 wdisplays
+wl-mirror           # mirror the screen (ntw and sway mod+p)
 
 # --- Login manager and VT ---
 emptty              # configured by hand; see README.md
