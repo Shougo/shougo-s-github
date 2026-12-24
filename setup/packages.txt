@@ -9,6 +9,9 @@ vim
 neovim
 deno
 go
+ripgrep             # goda-fi (rg source)
+tree-sitter-cli     # nvim-treesitter builds its parsers with it
+skk-jisyo           # goda-skk (SKK-JISYO.L)
 
 # --- Window managers ---
 # ntw (main) is built from source by install.sh.
@@ -23,7 +26,7 @@ slurp
 wob
 wf-recorder
 brightnessctl
-libpulse            # pactl
+wireplumber         # wpctl (volume keys of ntw and sway)
 i3status-rust
 libnotify           # notify-send (ntw init)
 xwayland-satellite  # X11 applications under ntw

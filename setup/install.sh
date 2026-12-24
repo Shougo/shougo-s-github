@@ -193,11 +193,23 @@ install_system_fonts() {
 }
 
 # --- 4. Dotfile links -----------------------------------------------------------
+# .zshrc only sources .config/zsh/init.zsh.  An existing ~/.zshrc may hold
+# settings of this machine, so it is never replaced.
+link_zshrc() {
+  local dst="$HOME/.zshrc"
+  if [ ! -e "$dst" ] && [ ! -L "$dst" ]; then
+    link "$REPO/.zshrc" "$dst"
+  elif ! grep -qs 'zsh/init\.zsh' "$dst"; then
+    warn "$dst exists and does not source ~/.config/zsh/init.zsh; left as it is"
+  fi
+}
+
 link_dotfiles() {
   log "Linking dotfiles into the home directory"
 
   # Files directly under $HOME
   link "$REPO/.zshenv" "$HOME/.zshenv"
+  link_zshrc
 
   # Link each directory under ~/.config (not ~/.config itself).
   # Directories in FILE_LINKED_CONFIGS also hold machine-local state
@@ -316,10 +328,22 @@ set_goamd64() {
   log "GOAMD64: $have -> $want"
 }
 
+# gopls: goda-cmp and the LSP client of Neovim.  goimports: format on save
+# (vim/rc/ft.vim).
+GO_TOOLS=(
+  github.com/Shougo/ng/cmd/ng
+  golang.org/x/tools/gopls
+  golang.org/x/tools/cmd/goimports
+)
+
 install_go_tools() {
   command -v go >/dev/null || { warn "go not found; skipping"; return; }
-  log "Installing ng with go install"
-  go install github.com/Shougo/ng/cmd/ng@latest
+  local pkg name
+  for pkg in "${GO_TOOLS[@]}"; do
+    name="${pkg##*/}"
+    log "Installing $name with go install"
+    go install "$pkg@latest" || warn "Failed to install $name"
+  done
 }
 
 # --- 8. ntw and dtty ------------------------------------------------------------

@@ -96,8 +96,10 @@ fallback session, with its config in `.config/sway`.
      read `~/.local/share/fonts`. Identical files are skipped; skipped
      with `SKIP_SYSTEM=1`.
 4. **Dotfile links**
-   - `.zshenv` is linked
-     into `$HOME`.
+   - `.zshenv` is linked into `$HOME`.
+   - `.zshrc`, which only sources `.config/zsh/init.zsh`, is linked into
+     `$HOME` if there is no `~/.zshrc` yet. An existing one is never
+     replaced; a warning is printed if it does not source `init.zsh`.
    - Each directory under `.config/` is linked into `~/.config/`
      (`~/.config` itself is not a link).
    - Exception: `emacs` and `fish` keep machine-local state next to their
@@ -140,7 +142,9 @@ fallback session, with its config in `.config/sway`.
      highest x86-64 level that `ld.so --help` reports as supported. It is
      not set in the shell files, because the same files are used on
      machines with older CPUs.
-   - Installs `ng` with `go install github.com/Shougo/ng/cmd/ng@latest`.
+   - Installs the tools in `GO_TOOLS` (`ng`, `gopls`, `goimports`) with
+     `go install`. If one fails, a warning is printed and the script goes
+     on.
    - Skipped if `go` is not installed.
 8. **ntw and dtty** (skipped with `SKIP_BUILD=1`)
    - ntw: cloned into `~/work/ntw` (or `git pull --ff-only` if it is
