@@ -76,7 +76,8 @@ function! s:chmod(file) abort
     return
   endif
 
-  const newperm = printf('%sx%s-%s-', perm[0:1], perm[3:4], perm[6:7])
+  " Add only the owner's "x" and keep the other bits as they are.
+  const newperm = perm[0:1] .. 'x' .. perm[3:]
   if perm !=# newperm
     call setfperm(a:file, newperm)
   endif
