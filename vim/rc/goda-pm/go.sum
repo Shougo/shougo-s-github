@@ -1,5 +1,5 @@
-github.com/Shougo/goda-pm-ext v0.3.0 h1:TDaPila8jr+NjLCotd/geagQSBjx7ATb5VWL1Wl5ySU=
-github.com/Shougo/goda-pm-ext v0.3.0/go.mod h1:nQp4HvbBUYN2+DiM+wL/D5vZkuFMj54lzXcXLKZQRdU=
+github.com/Shougo/goda-pm-ext v0.3.1 h1:/FywYOiO61uKvuMUfBM1z5flJuCNTR/ZYU5pL5CKVDE=
+github.com/Shougo/goda-pm-ext v0.3.1/go.mod h1:YjN0PPsGcUaWKkOZAs+5Eb9a0U9oA6ZSZCEguU85UKo=
 github.com/Shougo/goda-pm-ext-lazy.vim v0.3.0 h1:bh9TQAtt52Al21JwHQycrG7nfTh6yBjuN6ejHkeOJHY=
 github.com/Shougo/goda-pm-ext-lazy.vim v0.3.0/go.mod h1:Y6k04g1a+S0TZ3fPtoE5Q5BXik5iNbMoxighEK8UtMc=
 github.com/Shougo/goda-pm.vim v0.8.0 h1:IhxTK6y37Wts5y8KhUhahbTrZm+6UsGRtGwgSoIf/V0=
