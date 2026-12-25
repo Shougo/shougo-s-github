@@ -15,6 +15,11 @@ def HighlightedYank(hlgroup = 'IncSearch', duration = 300)
     return [v[0][1], col_beg, col_end - col_beg]
   }))
   var winid = win_getid()
-  timer_start(duration, (_) => m->matchdelete(winid))
+  timer_start(duration, (_) => {
+    # The window may be closed already.
+    if !winid->getwininfo()->empty()
+      silent! matchdelete(m, winid)
+    endif
+  })
 enddef
 autocmd MyAutoCmd TextYankPost * HighlightedYank()

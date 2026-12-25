@@ -62,14 +62,14 @@ function! vimrc#add_numbers(num) abort
           \ ..
           \ printf('%0' .. (prev_num .. next_num)->len() .. 'd',
           \    [0, (prev_num .. next_num)
-          \         ->substitute('^0\+', '', '') + a:num]->max())
+          \         ->str2nr() + a:num]->max())
           \ .. next_line[next_num->len():]
   else
     const new_line = prev_line
           \ .. (next_line->substitute('\d\+',
           \     "\\=printf($'%0{submatch(0)->len()}d',
           \         [0, submatch(0)
-          \             ->substitute('^0\+', '', '') + a:num]->max())", ''))
+          \             ->str2nr() + a:num]->max())", ''))
   endif
 
   if '.'->getline() !=# new_line
