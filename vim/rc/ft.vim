@@ -55,11 +55,11 @@ function! s:goimports() abort
     return
   endif
 
-  let lines = 1->getline('$')->join("\n")
+  const lines = 1->getline('$')
 
   " goimports has no -s, so run 'gofmt -s' separately (not as a pipe:
   " a failing gofmt would feed empty input to goimports and wipe the buffer).
-  let out = s:run(['gofmt', '-s'], lines)
+  let out = s:run(['gofmt', '-s'], lines->join("\n") .. "\n")
   if out is v:null | return | endif
 
   " Without goimports (not in $PATH), still format with gofmt.
@@ -68,16 +68,20 @@ function! s:goimports() abort
     let out = s:run(['goimports', '-srcdir', '%:p'->expand()], out)
     if out is v:null | return | endif
   endif
-  if out ==# lines | return | endif
 
-  let view = winsaveview()
-  call setline(1, out->split("\n"))
-  if '$'->line() > out->len()
-    silent execute (out->len() + 1) .. ',$delete _'
+  const new_lines = out->split("\n")
+  if new_lines->empty() || new_lines ==# lines | return | endif
+
+  const view = winsaveview()
+  call setline(1, new_lines)
+  if '$'->line() > new_lines->len()
+    call deletebufline('%', new_lines->len() + 1, '$')
   endif
   call winrestview(view)
 endfunction
 
+" Clear it first: FileType comes again on ":edit".
+autocmd! MyAutoCmd BufWritePre <buffer>
 autocmd MyAutoCmd BufWritePre <buffer> call s:goimports()
 " }}}
 
