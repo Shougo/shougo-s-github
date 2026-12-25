@@ -17,6 +17,8 @@ unalias nvim 2>/dev/null
 nvim() {
   local pipe=$HOME/.cache/nvim/server.pipe
   local -a opts=(-V0 -n --noplugin -u $HOME/.config/nvim/init.vim)
+  # --listen fails if the directory does not exist (new machine).
+  [[ -d ${pipe:h} ]] || command mkdir -p -- ${pipe:h}
   if [[ ! -e $pipe ]]; then
     opts+=(--listen $pipe)
   elif [[ -S $pipe ]]; then

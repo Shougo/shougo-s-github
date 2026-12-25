@@ -25,9 +25,13 @@ if [ -x "$HOME/.local/bin/mise" ]; then
 
     # Regenerate cache if missing or mise binary is newer
     if [ ! -f "$mise_cache" ] || [ "$mise_bin" -nt "$mise_cache" ]; then
-        if "$mise_bin" activate zsh > "$mise_cache" 2>/dev/null; then
+        # Write to a temporary file: a failure must not leave an empty cache,
+        # which would be used from the next start.
+        if "$mise_bin" activate zsh > "$mise_cache.$$" 2>/dev/null; then
+            mv -f "$mise_cache.$$" "$mise_cache"
             zcompile "$mise_cache" 2>/dev/null || true
         else
+            rm -f "$mise_cache.$$"
             echo "Warning: mise activation failed" >&2
         fi
     fi
@@ -51,7 +55,11 @@ fi
 # OSC 7 cwd support
 # ============================================================================
 
+# Percent-encode each byte that is not allowed in the path of a URL.
 function __osc7_cwd() {
-  printf '\033]7;file://%s%s\033\\' "${HOST}" "${PWD// /%20}"
+  setopt local_options extended_glob no_multibyte
+  local MATCH MBEGIN MEND
+  printf '\033]7;file://%s%s\033\\' "${HOST}" \
+    "${PWD//(#m)[^a-zA-Z0-9\/._~-]/%${(l:2::0:)$(( [##16] #MATCH ))}}"
 }
 precmd_functions+=(__osc7_cwd)

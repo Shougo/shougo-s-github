@@ -54,6 +54,9 @@ else
       PROMPT=""
     fi
 
+    # git-prompt.zsh may be missing (its clone failed, e.g. offline).
+    (( ${+functions[gitprompt]} )) || gitprompt() { :; }
+
     # Path with git prompt
     PROMPT+=$'%F{yellow}[%35<..<%~]%f$(gitprompt)'
 
