@@ -34,7 +34,7 @@ font-thicken = true
 keybind = ctrl+enter=text:\r
 
 copy-on-select = primary
-clipboard-read = allow
+clipboard-read = ask
 clipboard-write = allow
 mouse-hide-while-typing = true
 confirm-close-surface = false
