@@ -171,7 +171,7 @@ f.familyname = "Courier 10 Pitch OT"
 f.fontname = "Courier10PitchOT-" + style
 f.fullname = "Courier 10 Pitch OT " + style
 f.generate(sys.argv[2] + "/" + f.fontname + ".otf")
-' "$src" "$out"
+' "$src" "$out" || warn "Failed to convert $src"
   done
   fc-cache -f "$out"
 }
@@ -249,7 +249,9 @@ install_zsh_plugins() {
   fi
   mkdir -p "$HOME/.zsh"
   PLUGIN_DIR="$HOME/.zsh" zsh -fc \
-    'source "$1" && zsh_plugin_update' zsh "$REPO/.config/zsh/plugin-manager.zsh"
+    'source "$1" && zsh_plugin_update' zsh \
+    "$REPO/.config/zsh/plugin-manager.zsh" ||
+    warn "Failed to update some zsh plugins"
 }
 
 # --- 6. Default file manager ----------------------------------------------------
@@ -354,10 +356,14 @@ install_go_tools() {
 build_ntw() {
   command -v go >/dev/null || { warn "go not found; skipping ntw"; return; }
   if [ -d "$NTW_SRC/.git" ]; then
-    git -C "$NTW_SRC" pull --ff-only --quiet
+    # Local commits in the checkout or no network must not stop the rest of
+    # the script.
+    git -C "$NTW_SRC" pull --ff-only --quiet ||
+      warn "Failed to update $NTW_SRC; building it as it is"
   else
     log "Cloning ntw into $NTW_SRC"
-    git clone --quiet https://github.com/Shougo/ntw "$NTW_SRC"
+    git clone --quiet https://github.com/Shougo/ntw "$NTW_SRC" ||
+      { warn "Failed to clone ntw"; return; }
   fi
   (cd "$NTW_SRC" && go build && go build ./cmd/ntwctl) ||
     { warn "Failed to build ntw"; return; }

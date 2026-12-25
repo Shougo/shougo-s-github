@@ -121,7 +121,8 @@ fallback session, with its config in `.config/sway`.
      - `git-prompt.zsh` (woefe/git-prompt.zsh)
      - `zsh-autosuggestions` (zsh-users/zsh-autosuggestions)
      - `zsh-completions` (zsh-users/zsh-completions; added to `fpath`)
-   - Already cloned plugins are updated with `git pull --ff-only`.
+   - Already cloned plugins are updated with `git pull --ff-only`. If one
+     fails, a warning is printed and the script goes on.
    - zsh also clones missing plugins when it starts, so a machine
      without this script (e.g. Ubuntu) gets them too.
 6. **Default file manager**
@@ -151,7 +152,8 @@ fallback session, with its config in `.config/sway`.
      already there) and built with `go build`. `ntw` and `ntwctl` are
      copied to `/usr/local/bin`, `ntw.desktop` to
      `/usr/share/wayland-sessions`, because the login manager does not
-     read `~/go/bin`. Identical files are skipped.
+     read `~/go/bin`. Identical files are skipped. If the pull fails
+     (local commits, no network), the checkout is built as it is.
    - libghostty-vt: built once from the ghostty tag `GHOSTTY_VT_REF`
      (`vt-1.1.0`) into `~/.local/libghostty-vt` with `zig` from
      `packages.txt`. This takes a while. Delete that directory to build
