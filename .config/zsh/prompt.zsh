@@ -58,7 +58,7 @@ else
     (( ${+functions[gitprompt]} )) || gitprompt() { :; }
 
     # Path with git prompt
-    PROMPT+=$'%F{yellow}[%35<..<%~]%f$(gitprompt)'
+    PROMPT+=$'%F{yellow}[%35<..<%~%<<]%f$(gitprompt)'
 
     # Exit status indicator and command prompt
     PROMPT+=$'%(?.%F{green}.%F{red})%f\n'
