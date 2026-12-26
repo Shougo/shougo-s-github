@@ -8,7 +8,7 @@ require (
 	github.com/Shougo/goda-cmp-ui-native.vim v0.1.0
 	github.com/Shougo/goda-cmp-ui-pum.vim v0.1.0
 	github.com/Shougo/goda-cmp.vim v0.12.1
-	github.com/Shougo/goda-skk.vim v0.37.0
+	github.com/Shougo/goda-skk.vim v0.37.1
 	github.com/Shougo/goda-term-ui-shell.vim v0.16.0
 	github.com/Shougo/goda.vim v0.23.0
 )
