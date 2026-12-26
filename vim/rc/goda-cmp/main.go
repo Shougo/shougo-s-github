@@ -35,6 +35,7 @@ import (
 	"github.com/Shougo/goda-cmp.vim/cmp"
 
 	"github.com/Shougo/goda-skk.vim/cmp/source/skk"
+	"github.com/Shougo/goda-skk.vim/dictionary/stats"
 	//"github.com/Shougo/goda-skk.vim/dictionary/karukan"
 	"github.com/Shougo/goda-skk.vim/dictionary/sweet"
 	"github.com/Shougo/goda-skk.vim/engine"
@@ -88,12 +89,14 @@ func main() {
 			//)),
 
 			// sweet-ime
-			engine.Rerank(
+			engine.Blend(
 				sweet.New(sweet.Params{
 					OkuriAri: true,
 				}),
-				3,
+				1,
 			),
+			engine.Blend(stats.New(stats.Params{}), 0.5),
+
 			engine.Fallback(engine.NoLearn(
 				sweet.New(sweet.Params{
 					Candidates:     10,
