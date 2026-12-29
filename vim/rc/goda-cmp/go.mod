@@ -15,7 +15,5 @@ require (
 
 require (
 	github.com/Shougo/goda-term.vim v0.9.2 // indirect
-	github.com/goccy/go-llama v0.6.0 // indirect
-	github.com/goccy/llamawasm2go v0.5.0 // indirect
 	golang.org/x/text v0.45.0 // indirect
 )

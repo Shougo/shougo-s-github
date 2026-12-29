@@ -16,10 +16,6 @@ github.com/Shougo/goda-term.vim v0.9.2 h1:O+pAgEnXFuBkgFcNbN97K0XxXT1nTz9OPsVRvb
 github.com/Shougo/goda-term.vim v0.9.2/go.mod h1:zMoUQQS826kJPIfjospZrktMvxI4rMUfvfiuTZoeyko=
 github.com/Shougo/goda.vim v0.23.0 h1:WIU8UUdUh7f1Jkkaa3nAgwPHg+5VC4/wsFq8turQY24=
 github.com/Shougo/goda.vim v0.23.0/go.mod h1:DWHjum6Tqu7XOwhFeZqVXloHSgjrI+TsaPaZ8vMnND4=
-github.com/goccy/go-llama v0.6.0 h1:SDdFBabAKyoUDIlAHXPVtALFVKPw0r1gn7uiFBgk/AA=
-github.com/goccy/go-llama v0.6.0/go.mod h1:/Fy0z6JaKeUp/E59KyKc8YDmzUk6EBv4RICGJEB0EjA=
-github.com/goccy/llamawasm2go v0.5.0 h1:NCYh0wSY6QOEKLiPwFF+i+XBaIEcQEi+KvI185PFaLg=
-github.com/goccy/llamawasm2go v0.5.0/go.mod h1:2RraXBB/RS2RBlIol/M/rNvIcdtatKWzt8g7q63MPm0=
 go.ymotongpoo.com/pbt v0.8.4 h1:4ZnYhE5PlyL/dnnYsUkw40lPKfw/ly5LfamDy3yRnNg=
 go.ymotongpoo.com/pbt v0.8.4/go.mod h1:8KtxnDSoR8jBmKVtkWMNyqmf3+kjxE7E0A7yBeZD4Y0=
 golang.org/x/text v0.45.0 h1:cld7bVBlRl50y3P0xk8sJHwwJGrV9w1Nl2dBJV9SHvs=
