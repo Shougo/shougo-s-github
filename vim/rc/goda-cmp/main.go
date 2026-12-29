@@ -35,8 +35,9 @@ import (
 	"github.com/Shougo/goda-cmp.vim/cmp"
 
 	"github.com/Shougo/goda-skk.vim/cmp/source/skk"
+	"github.com/Shougo/goda-skk.vim/dictionary/convserver"
 	//"github.com/Shougo/goda-skk.vim/dictionary/gollama"
-	"github.com/Shougo/goda-skk.vim/dictionary/llama"
+	//"github.com/Shougo/goda-skk.vim/dictionary/llama"
 	"github.com/Shougo/goda-skk.vim/dictionary/stats"
 	//"github.com/Shougo/goda-skk.vim/dictionary/karukan"
 	"github.com/Shougo/goda-skk.vim/dictionary/sweet"
@@ -99,8 +100,17 @@ func main() {
 			//),
 
 			// llama
+			//engine.Blend(
+			//	llama.New(llama.Params{}),
+			//	1,
+			//),
+
+			// mitsume
 			engine.Blend(
-				llama.New(llama.Params{}),
+				convserver.New(convserver.Params{
+					Name: "mitsume",
+					URL:  "http://127.0.0.1:3100",
+				}),
 				1,
 			),
 
