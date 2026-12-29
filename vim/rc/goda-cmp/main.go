@@ -35,6 +35,7 @@ import (
 	"github.com/Shougo/goda-cmp.vim/cmp"
 
 	"github.com/Shougo/goda-skk.vim/cmp/source/skk"
+	//"github.com/Shougo/goda-skk.vim/dictionary/gollama"
 	"github.com/Shougo/goda-skk.vim/dictionary/llama"
 	"github.com/Shougo/goda-skk.vim/dictionary/stats"
 	//"github.com/Shougo/goda-skk.vim/dictionary/karukan"
