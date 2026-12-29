@@ -8,6 +8,7 @@ xnoremap <Space> <Plug>(goda-skk-reconvert)
 " }}}
 
 " hook_source {{{
+let $GOAMD64 = 'v3'
 
 " Use pum.vim backend
 let g:goda_skk#completion_backend = #{
@@ -19,7 +20,8 @@ let g:goda_skk#completion_backend = #{
       \ }
 
 " skkeleton-henkan-highlight
-highlight GodaSkkHenkan gui=underline term=underline cterm=underline
+highlight GodaSkkHenkan
+      \ gui=underline term=underline cterm=underline
 highlight GodaSkkHenkanSelect
       \ gui=underline,reverse term=underline,reverse cterm=underline,reverse
 
