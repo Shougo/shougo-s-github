@@ -73,6 +73,20 @@ func main() {
 		Dictionaries: []engine.Dictionary{
 			engine.NewJisyo(jisyo, ""),
 
+			// https://github.com/KeenS/SKK_JISYO.wiktionary
+			engine.NewJisyo(
+				"~/src/SKK_JISYO.wiktionary/SKK-JISYO.jmdict",
+				"",
+			),
+			engine.NewJisyo(
+				"~/src/SKK_JISYO.wiktionary/SKK-JISYO.jmnedict",
+				"",
+			),
+			engine.Fallback(engine.NewJisyo(
+				"~/src/SKK_JISYO.wiktionary/SKK-JISYO.wiktionary",
+				"",
+			)),
+
 			// https://github.com/NI57721/skk-verb-adjective-dictionary
 			engine.NewJisyo(
 				"~/.config/skk/SKK-JISYO.verb-adjective",
@@ -116,12 +130,12 @@ func main() {
 
 			engine.Blend(stats.New(stats.Params{}), 0.5),
 
-			engine.Fallback(engine.NoLearn(
+			engine.Fallback(
 				sweet.New(sweet.Params{
 					Candidates:     10,
 					CompleteLength: 3,
 				}),
-			)),
+			),
 		},
 
 		// No markers

@@ -6,5 +6,5 @@ require (
 	github.com/Shougo/goda-term-ui-shell.vim v0.16.2
 	github.com/Shougo/goda-term-ui-terminal.vim v0.8.1
 	github.com/Shougo/goda-term.vim v0.9.2
-	github.com/Shougo/goda.vim v0.23.0
+	github.com/Shougo/goda.vim v0.24.0
 )

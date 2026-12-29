@@ -2,10 +2,10 @@ github.com/Shougo/goda-pm-ext v0.3.1 h1:/FywYOiO61uKvuMUfBM1z5flJuCNTR/ZYU5pL5CK
 github.com/Shougo/goda-pm-ext v0.3.1/go.mod h1:YjN0PPsGcUaWKkOZAs+5Eb9a0U9oA6ZSZCEguU85UKo=
 github.com/Shougo/goda-pm-ext-lazy.vim v0.3.0 h1:bh9TQAtt52Al21JwHQycrG7nfTh6yBjuN6ejHkeOJHY=
 github.com/Shougo/goda-pm-ext-lazy.vim v0.3.0/go.mod h1:Y6k04g1a+S0TZ3fPtoE5Q5BXik5iNbMoxighEK8UtMc=
-github.com/Shougo/goda-pm.vim v0.8.0 h1:IhxTK6y37Wts5y8KhUhahbTrZm+6UsGRtGwgSoIf/V0=
-github.com/Shougo/goda-pm.vim v0.8.0/go.mod h1:p3hGqtDTTlTtOoupw+fCr+YORCqrQ4YMXdURPZ42yVk=
-github.com/Shougo/goda.vim v0.23.0 h1:WIU8UUdUh7f1Jkkaa3nAgwPHg+5VC4/wsFq8turQY24=
-github.com/Shougo/goda.vim v0.23.0/go.mod h1:DWHjum6Tqu7XOwhFeZqVXloHSgjrI+TsaPaZ8vMnND4=
+github.com/Shougo/goda-pm.vim v0.9.0 h1:W96vh/vVLSDo/ahvoDhHcuFLcI6ghC8TFjI1J1VeYwk=
+github.com/Shougo/goda-pm.vim v0.9.0/go.mod h1:p3hGqtDTTlTtOoupw+fCr+YORCqrQ4YMXdURPZ42yVk=
+github.com/Shougo/goda.vim v0.24.0 h1:WkhZuI7YKyKs7wAYlpxOuXR74VAujOKcVmuQT0TLw0o=
+github.com/Shougo/goda.vim v0.24.0/go.mod h1:DWHjum6Tqu7XOwhFeZqVXloHSgjrI+TsaPaZ8vMnND4=
 github.com/pelletier/go-toml/v2 v2.4.3 h1:GTRvJQutkOSftxIFD5xw9aepkYNuPWmVJpffdDPYVpY=
 github.com/pelletier/go-toml/v2 v2.4.3/go.mod h1:2gIqNv+qfxSVS7cM2xJQKtLSTLUE9V8t9Stt+h56mCY=
 go.ymotongpoo.com/pbt v0.8.3 h1:QILJ4qDS8tw2II6MsJn03SD4ESraL4S0lGrnpcsqszw=

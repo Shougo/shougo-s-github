@@ -10,7 +10,7 @@ require (
 	github.com/Shougo/goda-cmp.vim v0.12.1
 	github.com/Shougo/goda-skk.vim v0.42.0
 	github.com/Shougo/goda-term-ui-shell.vim v0.16.2
-	github.com/Shougo/goda.vim v0.23.0
+	github.com/Shougo/goda.vim v0.24.0
 )
 
 require (
