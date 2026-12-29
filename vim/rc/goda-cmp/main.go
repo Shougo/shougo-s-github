@@ -35,6 +35,7 @@ import (
 	"github.com/Shougo/goda-cmp.vim/cmp"
 
 	"github.com/Shougo/goda-skk.vim/cmp/source/skk"
+	"github.com/Shougo/goda-skk.vim/dictionary/llama"
 	"github.com/Shougo/goda-skk.vim/dictionary/stats"
 	//"github.com/Shougo/goda-skk.vim/dictionary/karukan"
 	"github.com/Shougo/goda-skk.vim/dictionary/sweet"
@@ -89,12 +90,19 @@ func main() {
 			//)),
 
 			// sweet-ime
+			//engine.Blend(
+			//	sweet.New(sweet.Params{
+			//		OkuriAri: true,
+			//	}),
+			//	1,
+			//),
+
+			// llama
 			engine.Blend(
-				sweet.New(sweet.Params{
-					OkuriAri: true,
-				}),
+				llama.New(llama.Params{}),
 				1,
 			),
+
 			engine.Blend(stats.New(stats.Params{}), 0.5),
 
 			engine.Fallback(engine.NoLearn(
@@ -113,8 +121,9 @@ func main() {
 		RegisterConvertResult: true,
 		MaxLearnLength:        10,
 		TypoCorrection:        true,
-		AutoHenkanDelay:       800,
-		AutoHenkanLength:      3,
+		//AutoHenkanDelay:       800,
+		//AutoHenkanLength:      3,
+		DoubtMargin: 1,
 
 		ConvertLog:     "~/.cache/goda-skk-convert.log",
 		StudyFile:      "~/.cache/goda-skk-jisyo.study",

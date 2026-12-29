@@ -4,6 +4,7 @@ cnoremap <C-j> <Plug>(goda-skk-toggle)
 tnoremap <C-j> <Plug>(goda-skk-toggle)
 nnoremap <C-j> <Plug>(goda-skk-reconvert)
 xnoremap <C-j> <Plug>(goda-skk-reconvert)
+xnoremap <Space> <Plug>(goda-skk-reconvert)
 " }}}
 
 " hook_source {{{
