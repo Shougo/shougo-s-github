@@ -145,6 +145,7 @@ function! s:skk_pre_cmp() abort
   let b:prev_buffer_skk_config = goda_cmp#get_buffer()
 
   call goda_cmp#patch_buffer(#{
+        \   autoCompleteDelay: 100,
         \   cmdlineSources: {
         \     ':': ['skk'],
         \     '@': ['skk'],
