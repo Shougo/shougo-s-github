@@ -40,7 +40,8 @@ import (
 	//"github.com/Shougo/goda-skk.vim/dictionary/llama"
 	"github.com/Shougo/goda-skk.vim/dictionary/stats"
 	//"github.com/Shougo/goda-skk.vim/dictionary/karukan"
-	"github.com/Shougo/goda-skk.vim/dictionary/sweet"
+	"github.com/Shougo/goda-skk.vim/dictionary/setsuna"
+	//"github.com/Shougo/goda-skk.vim/dictionary/sweet"
 	"github.com/Shougo/goda-skk.vim/engine"
 
 	"github.com/Shougo/goda-term-ui-shell.vim/ext/source/shellbuiltin"
@@ -131,7 +132,7 @@ func main() {
 			engine.Blend(stats.New(stats.Params{}), 0.5),
 
 			engine.Fallback(
-				sweet.New(sweet.Params{
+				setsuna.New(setsuna.Params{
 					Candidates:     10,
 					CompleteLength: 3,
 				}),
