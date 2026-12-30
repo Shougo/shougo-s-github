@@ -133,7 +133,7 @@ func main() {
 
 			engine.Fallback(
 				setsuna.New(setsuna.Params{
-					Candidates:     10,
+					Candidates:     5,
 					CompleteLength: 3,
 				}),
 			),
