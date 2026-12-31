@@ -53,7 +53,9 @@ c bind mod+h workspace prev
 # Hide the bottom bar; while hidden, holding mod shows it over the window.
 c bind mod+m bar mode toggle
 # Lock the screen (ext-session-lock). Key bindings do not run while locked.
-c bind mod+Shift+l spawn 'swaylock -f -c 1e1e2e'
+# -e: an empty Enter must not count as a failure (faillock locks the account
+# after 3). -F: show the number of failed attempts.
+c bind mod+Shift+l spawn 'swaylock -e -F -f -c 1e1e2e'
 c bind mod+f fullscreen toggle
 c bind mod+Shift+space floating toggle
 # A VM viewer or remote desktop may take all keys (shortcuts inhibit);
